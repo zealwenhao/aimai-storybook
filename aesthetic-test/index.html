@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>你的灵魂栖在哪种美学里？ · 美学风格测试</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F1E7; --paper2:#EFE7D8; --card:#FFFEF9; --ink:#2B2620; --ink2:#6B6257; --line:#DDD3BE;
+  --accent:#9A6B4F; --accent2:#7A8B6F;
+  --blob1:#E8CFC0; --blob2:#DCE3D2; --blob3:#EADFC2; --blob4:#D8CFC4;
+  --shadow:0 12px 32px rgba(60,45,25,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#1E1B17; --paper2:#26221D; --card:#2A2620; --ink:#EFE8DA; --ink2:#B9AE9C; --line:#453E33; --accent:#D2A679; --accent2:#A9BC9B; --blob1:#4A352A; --blob2:#333D2F; --blob3:#4A4030; --blob4:#3A342C; --shadow:0 12px 32px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC",serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.en{font-family:"Cormorant Garamond",serif;letter-spacing:.18em;text-transform:uppercase}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 56px;position:relative}
+/* watercolor blobs */
+.blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.85}
+.b1{width:340px;height:340px;background:radial-gradient(circle at 40% 40%, var(--blob1), transparent 68%);top:-90px;right:-110px}
+.b2{width:300px;height:300px;background:radial-gradient(circle at 50% 50%, var(--blob2), transparent 68%);top:180px;left:-130px}
+.b3{width:280px;height:280px;background:radial-gradient(circle at 50% 50%, var(--blob3), transparent 68%);top:520px;right:-120px}
+.b4{width:260px;height:260px;background:radial-gradient(circle at 50% 50%, var(--blob4), transparent 68%);bottom:-80px;left:-90px}
+.view{display:none;position:relative;z-index:1}
+.view.active{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.view.active{animation:none}}
+
+/* ---------- HOME / COVER ---------- */
+.cover{padding:44px 6px 8px;text-align:center}
+.cover .en{font-size:11px;color:var(--ink2)}
+.cover h1{font-size:40px;line-height:1.28;font-weight:900;margin:18px 0 6px;letter-spacing:.02em}
+.cover h1 .thin{font-weight:400}
+.cover .sub{color:var(--ink2);font-size:15px;line-height:1.9;margin:14px auto 0;max-width:420px}
+.rule{width:56px;height:1px;background:var(--accent);margin:22px auto;opacity:.7}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.meta span{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:0 34px;font-size:16px;font-weight:600;letter-spacing:.06em}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.start{margin:28px auto 6px;display:flex}
+.note{font-size:12px;color:var(--ink2);text-align:center;line-height:1.8}
+.preview{margin-top:36px;text-align:left}
+.preview h3{font-size:13px;letter-spacing:.28em;color:var(--ink2);font-weight:600;text-align:center;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{font-size:13.5px;padding:9px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.how{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 8px;box-shadow:var(--shadow)}
+.how h4{margin:0 0 6px;font-size:16px}
+.how p{margin:0 0 12px;font-size:14px;line-height:1.9;color:var(--ink2)}
+.how b{color:var(--ink)}
+
+/* ---------- QUIZ ---------- */
+.qtop{display:flex;align-items:center;gap:12px;padding:22px 0 6px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.qcount{font-size:13px;color:var(--ink2);white-space:nowrap}
+.progress{flex:1;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .35s ease}
+.qcard{padding:26px 2px 0}
+.qcard .en{font-size:11px;color:var(--ink2);text-align:center}
+.qcard h2{font-size:24px;line-height:1.55;font-weight:600;text-align:center;margin:14px 4px 6px}
+.qhint{text-align:center;font-size:13px;color:var(--ink2);margin:0 0 26px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 18px;font-size:16px;line-height:1.6;color:var(--ink);transition:border-color .15s, background .15s;min-height:56px}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- RESULT ---------- */
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:34px 26px 28px;margin-top:22px;position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;top:-70px;right:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,var(--blob1),transparent 70%);opacity:.8}
+.rnum{position:absolute;top:20px;right:22px;font-size:13px;color:var(--ink2);letter-spacing:.12em}
+.rlabel{text-align:center;font-size:14px;color:var(--ink2);letter-spacing:.3em;margin-top:8px}
+.rname{text-align:center;font-size:42px;font-weight:900;margin:14px 0 4px;line-height:1.25}
+.ren{text-align:center;font-size:13px;color:var(--ink2)}
+.rtags{display:flex;gap:8px;justify-content:center;margin:20px 0 4px;flex-wrap:wrap}
+.rtag{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13.5px;background:var(--paper)}
+.palette{display:flex;gap:8px;justify-content:center;margin:16px 0 2px}
+.palette i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.08);display:block}
+.rsec{border-top:1px solid var(--line);padding:22px 2px 2px;margin-top:22px;position:relative}
+.rsec h4{text-align:center;font-size:17px;margin:0 0 12px;letter-spacing:.14em}
+.rsec p{font-size:15.5px;line-height:2.05;color:var(--ink);margin:0;text-align:justify}
+.subbox{background:var(--paper2);border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.95;margin-top:20px}
+.subbox b{font-size:15.5px}
+.rbtns{display:flex;gap:12px;margin-top:24px}
+.rbtns .btn{flex:1;padding:0 10px;font-size:15px}
+.disclaimer{font-size:12px;color:var(--ink2);line-height:1.9;text-align:center;margin-top:20px}
+.brandfoot{text-align:center;margin-top:26px;font-size:12px;color:var(--ink2);letter-spacing:.2em}
+
+/* ---------- GALLERY ---------- */
+.ghead{padding:30px 0 4px;text-align:center}
+.ghead h2{font-size:28px;margin:10px 0 4px;font-weight:900}
+.ghead p{color:var(--ink2);font-size:14px;line-height:1.9;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.gitem{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:44px}
+.gitem .no{font-size:11px;color:var(--ink2);letter-spacing:.15em}
+.gitem .nm{font-size:20px;font-weight:900;margin:6px 0 2px}
+.gitem .en2{font-size:11px;color:var(--ink2);letter-spacing:.14em;text-transform:uppercase;font-family:"Cormorant Garamond",serif}
+.gitem .tg{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.7}
+.gitem .dots{display:flex;gap:5px;margin-top:10px}
+.gitem .dots i{width:16px;height:16px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.07)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0 0}
+.linkbtn{background:none;border:none;color:var(--ink2);font-size:14.5px;padding:10px 6px;min-height:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+
+<!-- HOME -->
+<section class="view active" id="v-home">
+  <div class="cover">
+    <div class="en">Aesthetic Personality Test · Vol.2</div>
+    <h1>你的灵魂<br>栖在哪种<span class="thin">美学</span>里？</h1>
+    <div class="rule"></div>
+    <p class="sub">从审美偏好里，看见你没说出口的性格底色。<br>没有对错，选最像你的那一个就好。</p>
+    <div class="meta" style="margin-top:22px"><span>24 道精选题</span><span>16 种美学结果</span><span>约 3 分钟</span></div>
+    <button class="btn btn-dark start" onclick="startQuiz()">开始测试 →</button>
+    <p class="note">每一题都经过筛选，没有凑数的废话问题<br>结果包含性格底色 · 副风格 · 生活氛围 · 美学灵感</p>
+  </div>
+  <div class="preview">
+    <h3>16 种结果抢先看</h3>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="how">
+    <h4>这份测试怎么读</h4>
+    <p><b>主风格</b>是你最稳定的审美与性格底色；<b>副风格</b>是你藏得比较深的那一面，只有在放松或亲近的人面前才会露出来。</p>
+    <p>每个结果最后都有一段<b>「给你的美学灵感」</b>——不是空话，是可以直接用在穿搭、房间和配色上的具体建议。测完也可以点「查看全部结果」，把 16 种一次看完。</p>
+  </div>
+  <div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <div class="qtop">
+    <button class="back" id="btnBack" onclick="prevQ()" aria-label="上一题">‹</button>
+    <div class="qcount" id="qcount">1 / 24</div>
+    <div class="progress"><i id="qbar" style="width:4%"></i></div>
+  </div>
+  <div class="qcard">
+    <div class="en" id="qen">Question 01</div>
+    <h2 id="qtext"></h2>
+    <p class="qhint">若几项都能选，留下最接近你的一项</p>
+    <div class="opts" id="qopts"></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="view" id="v-result">
+  <div id="resultBox"></div>
+</section>
+
+<!-- GALLERY -->
+<section class="view" id="v-gallery">
+  <div class="topbar">
+    <button class="linkbtn" onclick="goHome()">‹ 回到封面</button>
+    <button class="linkbtn" id="backResultBtn" onclick="backToResult()" style="display:none">返回我的结果 ›</button>
+  </div>
+  <div class="ghead">
+    <div class="en" style="font-size:11px;color:var(--ink2)">All 16 Aesthetics</div>
+    <h2>全部 16 种美学</h2>
+    <p>点任意一种，查看它的完整解析。<br>你也可以喜欢不止一种风格。</p>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>
+</section>
+</div>
+
+<script>
+var STYLES = [
+{id:"salt",cn:"盐系清淡",en:"Salt Style",tags:["清淡","舒服","不费力"],colors:["#E9E4D8","#B9C4BC","#7E8C84"],trait:"松弛",
+ core:"你追求的不是『好看』，而是『舒服』。衣服要宽松透气，关系要不黏不累，生活要留有余地。你对浓烈的东西天然保持距离——太甜、太吵、太用力，都会让你想退后一步。盐系像你，因为你相信淡淡的才长久：不抢眼，但谁跟你相处久了，都会觉得离不开那份恰到好处的分寸感。",
+ others:"你常给人干净、好相处、没攻击性的感觉，像一杯温水，不烫手也不冰人。但熟悉你的人知道，你的淡不是没主意，而是懒得争。偶尔你也会被误解为冷淡，其实你只是把热情留给了真正重要的人和事。",
+ life:"你适合东西不多、动线清楚的空间：一张舒服的沙发，一盏暖光灯，窗边能晒到太阳。日程也一样，一天只安排一两件正事，其余时间留白发呆，反而是你充电的方式。",
+ inspire:"适合你的方向是日系盐系：白、米、浅灰、雾蓝打底，棉麻和针织负责触感，全身颜色不超过三种。可以留一件小小的亮色单品——一只彩色袜子、一块方巾——那是你藏起来的小小任性，别把它也戒掉。"},
+{id:"dopamine",cn:"多巴胺缤纷",en:"Dopamine Bright",tags:["快乐优先","高饱和","感染力"],colors:["#FFC53D","#FF7A59","#4FB286"],trait:"热闹",
+ core:"你的快乐是外放的、带声音的。鲜艳的颜色、大声的笑、热闹的场合，都能给你充电。你不怕被看见，甚至有点享受成为气氛中心。你相信情绪是需要表达的，憋着才会生病。多巴胺像你，因为你的人生信条很简单：先开心，再说别的；日子已经够苦了，凭什么穿得灰头土脸。",
+ others:"你在人群里很容易被记住——不是因为吵，而是因为你总能把场子带热。别人会觉得跟你在一起不无聊，但也可能担心你三分钟热度。其实你的热情来得快去得也快，只对真正喜欢的人例外。",
+ life:"你适合高能量的生活节奏：朋友局、夜市、livehouse、说走就走的短途旅行。你的房间可以乱，但不能闷——海报、摆件、彩色灯串，堆满了才是你的安全感。",
+ inspire:"适合你的方向是大胆撞色：柠檬黄配克莱因蓝、橘红配草绿，一次只撞一组，其余用白色压住。家居可以从小面积开始——彩色抱枕、糖果色收纳盒。记住你的规则：快乐要大声，但别吵到失焦。"},
+{id:"darkacademia",cn:"暗黑学院",en:"Dark Academia",tags:["书卷气","复古","深沉"],colors:["#3E2F26","#6B4F35","#A68A64"],trait:"厚重",
+ core:"你迷恋一切有时间痕迹的东西：旧书店的霉味、木头图书馆、雨天的老建筑。你对知识有种近乎虔诚的渴望，喜欢深聊胜过闲聊，喜欢一个人待着胜过凑热闹。暗黑学院像你，因为你的浪漫不在远方，在深夜的台灯下、在写满批注的书页里。你不追新，你追深。",
+ others:"你常给人一种『不好接近但很可靠』的气场。话不多，但开口往往有分量。有人觉得你老成、神秘，也有人觉得你闷。其实你只是慢热——一旦认定是同类，你的话匣子能打开一整夜。",
+ life:"你适合有仪式感的独处：固定的阅读角、一杯热饮、手写的计划本。天气阴一点、光线暗一点，你的状态反而更好。你的理想周末，是在旧书店和咖啡馆之间消磨掉一下午。",
+ inspire:"适合你的方向是深棕、墨绿、酒红、格纹与灯芯绒：西装外套、乐福鞋、皮质书包是你的三件套。房间里加一盏黄铜台灯和一面书墙，氛围立刻对味。你的美不需要亮，需要沉。"},
+{id:"cream",cn:"奶油温柔",en:"Cream Soft",tags:["柔软","治愈","暖乎乎"],colors:["#F3E6D3","#E8C39E","#C9A27E"],trait:"柔软",
+ core:"你是那种会把日子过得很『暖』的人。喜欢软乎乎的材质、圆润的线条、甜甜的食物，也喜欢对人温柔——包括对自己。你不喜欢冲突，能让一步就让一步，但这不代表你没脾气，你只是觉得大多数事不值得破坏心情。奶油风像你，因为你的力量是包裹式的：不锋利，却能把尖锐的东西都变钝。",
+ others:"别人跟你在一起会不自觉地放松下来，像回到家。你很会照顾人的情绪，常常是朋友圈里的和事佬。需要注意的是，你太习惯委屈自己成全气氛，偶尔也要让别人来迁就你一次。",
+ life:"你适合被柔软包围的空间：奶白色的墙、圆角家具、毛绒地毯，空气里有点香薰的甜味。你的快乐很具体——一杯热拿铁、一集喜欢的剧、窝在沙发里什么都不想。",
+ inspire:"适合你的方向是奶油色系叠穿：奶白、杏子、浅咖、燕麦色，用不同材质拉开层次——针织配缎面、棉配羊羔绒。妆容和家居都走『低对比』路线，你的好看是融化式的，不需要轮廓分明。"},
+{id:"wabi",cn:"侘寂质朴",en:"Wabi-Sabi",tags:["接纳","旧物","安静深度"],colors:["#CFC6B4","#9A8F7A","#5E5648"],trait:"沉静",
+ core:"你能看见不完整事物里的诚实，也愿意承认人生有无法修平的褶皱。比起崭新的、完美的，你更信任经过时间、触摸与使用留下的质感。你不轻易被潮流推动，内在节奏稳定，独处时反而更接近自己。侘寂像你，因为你不需要完美来确认价值；你的力量来自接纳变化，并在朴素之中辨认真正重要的东西。",
+ others:"你容易给人安静、不急于评判的感觉，别人可以在你面前承认不完美。你的包容让人放松，但沉默也可能被误读为无所谓。愿意的时候说出自己的在意，让理解不只停留在猜测。",
+ life:"你适合有『呼吸感』的空间：原木、粗陶、亚麻，一件旧物放在最顺手的位置。生活不必件件更新，用坏了修一修，修不好就体面地告别。你享受慢，慢让你看清什么值得留。",
+ inspire:"适合你的方向是大地色与天然材质：手作陶器、做旧木器、未经染色的棉麻。刻意留一点『不完美』——墙面的一道裂纹、桌角的一处磨损。你的美学核心是：时间参与过的，才是真的。"},
+{id:"neochinese",cn:"新中式禅意",en:"Neo-Chinese Zen",tags:["东方","克制","留白有意"],colors:["#E7E0D0","#8A9A5B","#3F4A3C"],trait:"禅意",
+ core:"你骨子里有东方的分寸感：不喧哗，不讨好，进退有度。你喜欢有文化根系的东西——茶、字、竹影、月亮，也喜欢把传统元素用得很现代。你做事讲究『到位就好』，多一分则满，少一分则缺。新中式像你，因为你的高级感来自克制：心里有山水，脸上是平静。",
+ others:"你给人一种温润但有距离的感觉，像隔着一层纱。别人会觉得你有品位、有定力，遇事不慌。但你也容易把情绪收得太好，让在意你的人找不到入口。偶尔示弱，不会折损你的气质。",
+ life:"你适合有秩序感的东方空间：一张茶席、一盆绿植、墙上只挂一幅字。你的生活节奏讲究张弛——忙完一阵，必须留一段空白给自己回神，哪怕只是泡一壶茶的时间。",
+ inspire:"适合你的方向是新中式混搭：盘扣、立领、提花面料点到为止，配现代剪裁才不显老气。配色走月白、竹青、墨黑、茶褐。家里留一处『景』——一枝干花、一块石头，少即是你的多。"},
+{id:"vapor",cn:"蒸汽波梦幻",en:"Vaporwave",tags:["迷幻","怀旧未来","不真实感"],colors:["#F2A7C3","#9AD0E8","#B8A9E8"],trait:"迷幻",
+ core:"你活在一个半梦半醒的频道里：喜欢粉紫色的黄昏、老游戏的像素画面、听起来像从水下传来的音乐。你对现实没有太多留恋，更喜欢在想象和回忆里待着——哪怕那段回忆根本不属于你。蒸汽波像你，因为你享受那种『假假的真实感』：明知是滤镜，还是愿意沉进去。",
+ others:"别人觉得你有趣、难猜，脑子里好像总在放另一部电影。你聊天会突然跳频道，灵感也来得莫名其妙。有人跟不上你的节奏，但跟得上的人，会觉得跟你在一起像在做梦，不舍得醒。",
+ life:"你适合夜晚：霓虹、屏幕光、深夜便利店。你的房间最好有一点不真实的灯光——落日灯、星空投影。白天太清醒了，你的灵感都在凌晨一点以后才上班。",
+ inspire:"适合你的方向是粉蓝紫渐变加金属银：透明材质、镭射、PVC 是你的好朋友。拍照大胆用闪光灯和滤镜，不必追求真实。记住你的信条：真实世界已经很无聊了，你负责把它变梦幻。"},
+{id:"mori",cn:"森系田园",en:"Mori Kei",tags:["自然","慢生活","植物系"],colors:["#DCE5CF","#A8B98A","#6E7F52"],trait:"野气",
+ core:"你的理想生活不在写字楼里，在山野间：一间小木屋、一片菜园、一条狗，和四季分明的天气。你对植物和动物有天然的亲近感，觉得人本来就不该离土地太远。你不追赶潮流，因为你的时钟是跟着季节走的。森系像你，因为你的快乐很朴素：一场雨、一顿自己做的饭、窗台上新发的芽。",
+ others:"你给人一种『没有攻击性』的治愈感，像一阵林间的风。朋友累了会想来找你，因为你不会催他们振作，只会陪他们慢慢好起来。你只是不太擅长都市社交的那套客套，场面话会让你浑身不自在。",
+ life:"你适合有植物的生活：阳台种满花草，周末去郊外或公园，家里多用木头、藤编和棉麻。你的充电方式是接触自然——土、树、阳光和风，缺一不可。",
+ inspire:"适合你的方向是森系叠穿：长裙、罩衫、编织包，颜色从米白到苔藓绿层层递进。家里多放绿植和干花，餐具选粗陶和木质。你的美是长出来的，不是搭出来的，急不得。"},
+{id:"scandi",cn:"北欧极简",en:"Scandi Minimal",tags:["干净","功能","冷静"],colors:["#F2F2EF","#C9CDD2","#5B6670"],trait:"清冷",
+ core:"你信奉『少即是多』，而且是身体力行的那种。你的房间、桌面、衣柜都经得起检查——每件东西都有位置，也都有存在的理由。你讨厌混乱和冗余，做决定干脆，删繁就简是你的本能。北欧极简像你，因为你的安全感来自秩序：一切井井有条，你的心才是安定的。",
+ others:"你常给人清醒、利落、靠谱的印象，是那种『把事情交给他很放心』的人。但你也可能被觉得有点冷、有距离感。其实你不是不在乎，你只是表达在乎的方式是解决问题，而不是说好听话。",
+ life:"你适合功能明确的空间：收纳做到极致，动线毫不浪费，光线明亮通透。你的日程也同样极简——重要的事就那几件，其余的能推就推，能删就删。",
+ inspire:"适合你的方向是黑白灰加原木色：线条利落的家具、纯色基础款穿搭，用材质而不是图案出彩。可以留一件设计感单品做焦点——一把好椅子、一盏好灯。你的品味体现在克制里。"},
+{id:"memphis",cn:"孟菲斯玩趣",en:"Memphis Play",tags:["鬼马","几何","不按常理"],colors:["#FFD23F","#EE6C4D","#3D8BFD"],trait:"鬼马",
+ core:"你是个怕无聊的人。规规矩矩的东西看三秒就走神，奇奇怪怪的才对你的胃口：撞色的墙、歪歪扭扭的家具、没用的但好玩的小废物。你不怕别人觉得你幼稚，因为你知道，能一直保持好奇心的人，老得比较慢。孟菲斯像你，因为你的人生就是一场大型实验：试了才知道，错了再说。",
+ others:"你是朋友里的开心果和点子王，总能想出些没人想过的玩法。但你也容易被贴上『不靠谱』的标签——其实你只是对无聊的事情不靠谱，对喜欢的事情，你比谁都认真。",
+ life:"你适合充满意外的空间和生活：家具可以不成套，墙可以自己刷，周末计划可以出门前十分钟才定。你的快乐来自新鲜感，所以你需要不断给生活换皮肤。",
+ inspire:"适合你的方向是大胆的几何与撞色：圆点、波浪线、三角拼贴，黑白打底加荧光点缀。穿搭也可以玩起来——不对称、混搭、夸张配饰。你的规则只有一条：别让任何东西『太正常』。"},
+{id:"wasteland",cn:"废土粗粝",en:"Wasteland Raw",tags:["野性","实用至上","不装"],colors:["#8C7B66","#5A4E3F","#2E2A24"],trait:"野性",
+ core:"你对精致有种本能的怀疑。你相信东西是拿来用的，人是要能扛事的。你喜欢粗粝的质感：做旧的皮、磨损的金属、沾着灰的靴子——那是活过的证据。你不喜欢表演式的社交，也不装，有话直说。废土像你，因为你的世界观很硬核：去掉所有装饰，剩下的才是真的。",
+ others:"你给人一种『很能扛、很可靠』的感觉，像末日里最值得组队的那种人。朋友遇到真麻烦会第一个想到你。但你的直来直去偶尔会伤人，关心的话裹在糙话里，不是所有人都听得懂。",
+ life:"你适合简单粗暴的生活配置：东西结实耐用就好，坏了自己修。你的快乐也很直接——一顿扎实的饭、一次酣畅淋漓的运动、把一件难事硬啃下来。",
+ inspire:"适合你的方向是工装与做旧：卡其、军绿、土黄，帆布、皮革、金属扣。穿搭走机能风，多口袋、耐磨、能装。你的帅是野生的，任何抛光都会毁掉它。"},
+{id:"cyberzen",cn:"赛博禅意",en:"Cyber Zen",tags:["科技感","冷静","未来禅"],colors:["#DDE8E4","#7FB5A8","#22332F"],trait:"未来感",
+ core:"你是个矛盾的结合体：一边拥抱最前沿的科技，一边追求内心的极度平静。你的桌面可以全是屏幕，但壁纸是一片空山；你用最智能的工具，过最简单的生活。你相信未来的生活方式不是更吵，而是更静。赛博禅像你，因为你找到了自己的平衡点：用科技删繁就简，而不是被科技牵着跑。",
+ others:"你给人一种『很现代、很清醒』的感觉，聊起新东西头头是道，但又不显得浮躁。你是朋友里的理性担当，情绪稳定得像个程序。只是偶尔，你的冷静会让人觉得难以走进你的内心世界。",
+ life:"你适合智能但克制的空间：设备齐全但藏得干净，灯光可调，噪音可控。你的充电方式也很赛博——冥想 App、降噪耳机、一段不看手机的数字斋戒。",
+ inspire:"适合你的方向是科技极简：银灰、雾白、薄荷绿，哑光材质配一条冷光线条。穿搭走机能极简风，剪裁利落、面料高级。你的酷是安静的，像深夜运行的服务器。"},
+{id:"retrohk",cn:"复古港风",en:"Retro Hong Kong",tags:["风情","故事感","浓烈"],colors:["#8E3B2F","#C89B5A","#2F4A43"],trait:"风情",
+ core:"你迷恋那个霓虹闪烁、情义千斤的年代：茶餐厅、录像厅、风衣和墨镜，爱恨都浓烈。你是个有故事感的人——或者说，你希望自己有。你重感情、讲义气，对『江湖』那套有天然的好感。港风像你，因为你不喜欢寡淡：做人要浓，爱要烈，日子要过得像一部老电影。",
+ others:"你自带一种『大哥/大姐』的气场，仗义、爽快、护短。朋友觉得你可靠又有趣，浑身都是梗。但你偶尔会陷在怀旧里，对当下的流行有点不屑——新东西在你眼里，总少了点味道。",
+ life:"你适合有烟火气的生活：老街、夜市、大排档，热热闹闹才对味。你的房间可以复古，但不能冷清——海报、老唱片、暖黄的灯，都是你对抗平淡的武器。",
+ inspire:"适合你的方向是复古浓颜：大波浪、红唇、垫肩西装、花衬衫，配金色饰品。拍照去老街区和茶餐厅，用胶片滤镜。你的美是带剧情的，每一张照片都像电影剧照。"},
+{id:"oldmoney",cn:"静奢老钱",en:"Old Money Quiet",tags:["品质","稳重","少而精"],colors:["#E8E2D4","#B4A888","#4A4438"],trait:"贵气",
+ core:"你不太需要外界的即时认可，更愿意把精力投入长期有效的选择。你看重材质、分寸与可靠性，对炫耀式表达保持距离。别人可能觉得你克制，但你的感受并不稀薄，只是习惯让细节而不是声量证明价值。老钱风像你，因为你追求的不是昂贵标签，而是经得起时间的品质，以及不被潮流轻易带走的自我。",
+ others:"你常给人稳妥、克制、有自己判断的感觉。你不轻易被声量带走，熟悉你的人也会看见细致的关心。不过，低调有时让别人不知道你需要什么；适当地表达期待，比让对方猜测更有利于长久相处。",
+ life:"你适合稳定、舒适、维护成本低的生活。常用物品顺手，时间安排有余量，比不断更换新东西更让你安心。品质不必等于昂贵，能长期满足真实需要、减少反复消耗，就是对你有意义的选择。",
+ inspire:"适合你的方向是低调、舒适的品质感风格，重视触感、合适的比例与长久使用后的状态。可以留一点个人趣味，避免把成熟变成时时端正。真正与你相配的精致，应当让生活更轻松，也让你更像自己。"},
+{id:"acid",cn:"酸性先锋",en:"Acid Graphics",tags:["先锋","叛逆","视觉冲击"],colors:["#D8FF3E","#111111","#8A8A8A"],trait:"叛逆",
+ core:"你的审美天生带刺。大众喜欢的你觉得无聊，越是怪异、实验、反常规的东西，越能点燃你。你对潮流的态度是解构它——拆开、重组、玩坏。你不怕被说『看不懂』，因为看不懂正是你要的效果。酸性设计像你，因为你相信美不只有一种，刺眼也是一种诚实。",
+ others:"你是人群里最难被归类的那个。有人觉得你酷得不行，有人觉得你莫名其妙，你都不太在乎。你的朋友多半也是怪人——正常人在你的世界里，确实待不久。",
+ life:"你适合不断更新的生活：新展、新店、新歌单，你的快乐来自『没见过』。你的空间可以像个实验室，贴满海报和实验品，乱中有你自己的逻辑。",
+ inspire:"适合你的方向是荧光色加金属字体感：穿搭玩解构、拼接、不对称，配饰越大胆越好。拍照和排版也一样，敢歪敢撞。记住：你的先锋不需要被所有人理解，被同类认出就够了。"},
+{id:"americana",cn:"美式复古",en:"Americana Retro",tags:["自由","粗犷浪漫","公路感"],colors:["#C96F3B","#5B7A99","#E5DCC8"],trait:"自由",
+ core:"你心里住着一条公路：牛仔、皮衣、旧皮卡、加油站的夕阳，开到哪儿算哪儿。你向往自由、不受拘束的生活，对『稳定』两个字有点过敏。你做事凭感觉，计划赶不上变化，那就不要计划。美式复古像你，因为你的浪漫是粗粝的、带风尘的——不在咖啡馆里，在路上。",
+ others:"你给人一种洒脱、不纠结的感觉，朋友觉得你活得真性情。你答应的事随缘，出现的场合随缘，但真到了关键时刻，你意外地靠得住。你只是讨厌被安排，包括被夸奖安排。",
+ life:"你适合流动的生活：自驾、露营、周末出逃，城市待久了就想跑。你的房间不必精致，但要有『随时能出发』的装备角——双肩包、靴子、墨镜，一抓就走。",
+ inspire:"适合你的方向是牛仔加皮革：丹宁外套、做旧T恤、工装靴，配一条银饰。配色走落日色系——焦糖、牛仔蓝、米白。你的帅是晒出来的，风吹日晒都是勋章。"}
+];
+
+var QUESTIONS = [
+{q:"休息日睁开眼，你最想把房间变成哪种样子？",o:[["阳光满地，东西不多，伸手就能拿到要用的",["scandi","salt"]],["软乎乎的被子和地毯，整个人陷进去不想动",["cream","mori"]],["拉上窗帘点一盏暖灯，窝着看旧书或老电影",["darkacademia","retrohk"]],["灯光有点梦幻，音乐先放起来，今天要出门浪",["vapor","dopamine"]]]},
+{q:"买衣服时，你的手最先摸向哪一类？",o:[["版型利落的基础款，黑白灰闭眼搭",["scandi","oldmoney"]],["棉麻、宽松、颜色像没睡醒的云",["salt","wabi"]],["牛仔、皮衣、做旧T恤，越穿越有味道",["americana","wasteland"]],["颜色跳、图案怪，穿出去会被多看两眼",["memphis","acid"]]]},
+{q:"朋友说你最近状态很好，通常是因为你——",o:[["把生活收拾得井井有条，心里很稳",["scandi","oldmoney"]],["睡了个好觉，吃了顿好的，谁也没见",["salt","cream"]],["刚从一趟说走就走的旅行回来",["americana","mori"]],["沉迷一件新爱好，眼睛里有光",["dopamine","memphis"]]]},
+{q:"选一张图当手机壁纸，你会选？",o:[["一片雾气里的山，什么字都没有",["neochinese","cyberzen"]],["粉紫色晚霞和老式游戏机画面",["vapor","memphis"]],["旧图书馆的一角，光落在书脊上",["darkacademia","wabi"]],["公路尽头的落日，皮卡停在路边",["americana","retrohk"]]]},
+{q:"压力大到爆的时候，你靠什么回血？",o:[["一个人待着，谁都别找我",["wabi","salt"]],["去人多的地方热闹一下，越吵越好",["dopamine","retrohk"]],["出门走进自然里，吹风看树",["mori","wasteland"]],["戴上耳机冥想，或者把桌面清空重排",["cyberzen","scandi"]]]},
+{q:"你的理想周末下午是？",o:[["茶席边坐着，慢慢泡一壶茶",["neochinese","wabi"]],["逛市集和旧货店，淘些没用的好东西",["retrohk","memphis"]],["在咖啡馆写东西、看书、发呆",["darkacademia","cream"]],["开车去郊外，车里放着老歌",["americana","mori"]]]},
+{q:"买东西时，你最在意的是？",o:[["材质和做工，能用十年不换",["oldmoney","wabi"]],["颜值即正义，不好看再实用也不要",["dopamine","vapor"]],["结实耐造，坏了能自己修",["wasteland","americana"]],["小众不撞款，最好没人见过",["acid","cyberzen"]]]},
+{q:"如果可以短暂生活在另一个时代，你会选？",o:[["宋式庭院：风、竹影与克制的器物",["neochinese","wabi"]],["千禧之交：拨号声、银色设备与未知网络",["vapor","cyberzen"]],["霓虹老街：茶餐厅、录像厅与江湖气",["retrohk","darkacademia"]],["旷野小镇：木屋、皮卡与漫长的公路",["americana","wasteland"]]]},
+{q:"你的房间被朋友形容得最多的是？",o:[["干净得像样板间",["scandi","cyberzen"]],["乱但有生命力，到处是我的宝贝",["memphis","dopamine"]],["暖，像个小窝",["cream","mori"]],["有品位，但说不上来哪里特别",["oldmoney","neochinese"]]]},
+{q:"选一种光线，你最喜欢？",o:[["清晨的自然光，清清爽爽",["salt","scandi"]],["黄昏的暖光，什么都镀了层金",["cream","retrohk"]],["深夜的屏幕光和霓虹",["vapor","acid"]],["阴天的漫射光，安静不刺眼",["wabi","darkacademia"]]]},
+{q:"在社交场合，你通常是？",o:[["气氛组组长，负责让大家笑",["dopamine","memphis"]],["安静观察者，聊深了才开口",["darkacademia","cyberzen"]],["照顾型选手，默默帮大家添茶递纸",["cream","mori"]],["随缘型，合得来多聊两句，不合就撤",["salt","americana"]]]},
+{q:"你更想收藏哪一类旧物？",o:[["有包浆的木器和粗陶",["wabi","neochinese"]],["老海报、旧唱片、胶片相机",["retrohk","americana"]],["绝版书和旧笔记本",["darkacademia","oldmoney"]],["小时候的玩具和游戏卡带",["vapor","memphis"]]]},
+{q:"出门旅行，你的行李风格是？",o:[["极简到底，一个包搞定",["scandi","cyberzen"]],["实用主义，什么坏了都能应付",["wasteland","americana"]],["仪式感拉满，拍照的衣服单独一包",["dopamine","retrohk"]],["随缘装，想起什么塞什么",["mori","salt"]]]},
+{q:"哪种『美』最打动你？",o:[["不完美的美：裂纹、褶皱、旧痕迹",["wabi","mori"]],["极致秩序的美：对称、留白、精准",["scandi","neochinese"]],["浓烈的美：饱和、华丽、冲击力",["dopamine","acid"]],["低调的美：不说，但懂的人都懂",["oldmoney","cyberzen"]]]},
+{q:"你的歌单里占比最高的是？",o:[["民谣、古风、纯音乐",["neochinese","mori"]],["摇滚、公路歌、老牌乐队",["americana","retrohk"]],["电子、合成器、氛围感拉满",["vapor","cyberzen"]],["爵士、古典、老唱片",["darkacademia","oldmoney"]]]},
+{q:"朋友过生日，你会送？",o:[["亲手做的小东西，不贵但花时间",["mori","cream"]],["实用大牌，送到心坎里",["oldmoney","scandi"]],["奇奇怪怪的好东西，保证他没见过",["memphis","acid"]],["一顿大餐加一场热闹的局",["dopamine","retrohk"]]]},
+{q:"你理想中的工作状态是？",o:[["高效专注，干完就下班，边界清楚",["scandi","cyberzen"]],["慢工出细活，像匠人打磨一件器物",["wabi","neochinese"]],["自由职业，在路上也能干",["americana","wasteland"]],["和一群有趣的人头脑风暴",["memphis","dopamine"]]]},
+{q:"选一个地方住一个月，你选？",o:[["山里的木屋，自己种菜做饭",["mori","wabi"]],["老城区的旧公寓，楼下就是夜市",["retrohk","cream"]],["海边的极简小屋，推窗见海",["salt","scandi"]],["未来感的智能公寓，什么都自动化",["cyberzen","vapor"]]]},
+{q:"你对『流行』的态度是？",o:[["基本无视，我有自己的节奏",["wabi","oldmoney"]],["先解构再说，流行的东西要玩坏才有趣",["acid","memphis"]],["喜欢就追，快乐最重要",["dopamine","vapor"]],["只取能融入自己风格的部分",["neochinese","salt"]]]},
+{q:"哪句话最像你的人生信条？",o:[["少即是多，够用就好",["scandi","salt"]],["人生苦短，必须好玩",["dopamine","memphis"]],["慢工出细活，时间会给出答案",["wabi","darkacademia"]],["自由比什么都重要",["americana","wasteland"]]]},
+{q:"你的书桌（或工位）更接近？",o:[["空无一物，只有一台电脑",["cyberzen","scandi"]],["茶具、香、绿植，自成一个小世界",["neochinese","mori"]],["贴满海报和便签，灵感大爆炸",["acid","dopamine"]],["一盏台灯、一摞书、一杯喝了一半的咖啡",["darkacademia","cream"]]]},
+{q:"拍照时你最喜欢哪种氛围？",o:[["胶片感，带点颗粒和故事",["retrohk","americana"]],["干净通透，原图直出",["salt","scandi"]],["梦幻滤镜，像在梦里",["vapor","cream"]],["暗调高级，越神秘越好",["darkacademia","acid"]]]},
+{q:"如果你的性格是一种天气，它是？",o:[["晴，万里无云，心里亮堂",["dopamine","salt"]],["阴，有点凉，但很舒服",["wabi","cyberzen"]],["黄昏，暖的，但带点忧伤",["retrohk","darkacademia"]],["山里的雾，来得慢散得也慢",["neochinese","mori"]]]},
+{q:"最后一题：你希望别人记住你的哪一点？",o:[["靠谱，答应的事一定做到",["oldmoney","wasteland"]],["有趣，跟我在一起不无聊",["memphis","dopamine"]],["温柔，在我身边可以放松",["cream","mori"]],["有品位，我的东西都值得细看",["neochinese","darkacademia"]]]}
+];
+
+var answers = [], cur = 0, myResult = null, mySub = null;
+
+function show(id){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0});
+}
+function goHome(){ show('v-home'); }
+function startQuiz(){ answers=[]; cur=0; renderQ(); show('v-quiz'); }
+function renderQ(){
+  var q = QUESTIONS[cur];
+  document.getElementById('qcount').textContent = (cur+1)+' / '+QUESTIONS.length;
+  document.getElementById('qbar').style.width = ((cur+1)/QUESTIONS.length*100)+'%';
+  document.getElementById('qen').textContent = 'Question '+String(cur+1).padStart(2,'0');
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('btnBack').style.visibility = cur===0 ? 'hidden':'visible';
+  var box = document.getElementById('qopts'); box.innerHTML='';
+  q.o.forEach(function(opt,i){
+    var b=document.createElement('button'); b.className='opt'; b.textContent=opt[0];
+    b.onclick=function(){ pick(i,b); };
+    box.appendChild(b);
+  });
+}
+function pick(i,btn){
+  btn.classList.add('sel');
+  answers[cur]=QUESTIONS[cur].o[i][1];
+  setTimeout(function(){
+    if(cur < QUESTIONS.length-1){ cur++; renderQ(); }
+    else{ finish(); }
+  },180);
+}
+function prevQ(){ if(cur>0){ cur--; renderQ(); } }
+function finish(){
+  var score={};
+  STYLES.forEach(function(s){score[s.id]=0});
+  answers.forEach(function(a){ if(!a) return; score[a[0]]+=2; score[a[1]]+=1; });
+  var sorted = STYLES.slice().sort(function(x,y){return score[y.id]-score[x.id]});
+  myResult = sorted[0]; mySub = sorted[1];
+  renderResult(myResult, mySub, true);
+  show('v-result');
+}
+function styleIndex(s){ return STYLES.indexOf(s); }
+function renderResult(s, sub, isMine){
+  var idx = styleIndex(s);
+  var subHtml = '';
+  if(sub){
+    subHtml = '<div class="subbox">你的隐约副风格是 <b>'+sub.cn+'</b>。它让你的主风格多了一点「'+sub.trait+'」的气息。</div>';
+  }
+  var html = ''
+  + '<div class="rcard"><div class="rnum">'+String(idx+1).padStart(2,'0')+' / '+STYLES.length+'</div>'
+  + '<div class="rlabel">'+(isMine?'你的本命美学是':'正在浏览美学风格')+'</div>'
+  + '<div class="rname">'+s.cn+'</div><div class="ren en">'+s.en+'</div>'
+  + '<div class="rtags">'+s.tags.map(function(t){return '<span class="rtag">'+t+'</span>'}).join('')+'</div>'
+  + '<div class="palette">'+s.colors.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div>'
+  + subHtml
+  + '<div class="rsec"><h4>性格底色</h4><p>'+s.core+'</p></div>'
+  + '<div class="rsec"><h4>别人感受到的你</h4><p>'+s.others+'</p></div>'
+  + '<div class="rsec"><h4>让你舒服的生活氛围</h4><p>'+s.life+'</p></div>'
+  + '<div class="rsec"><h4>给你的美学灵感</h4><p>'+s.inspire+'</p></div>'
+  + '</div>'
+  + '<div class="rbtns"><button class="btn btn-ghost" onclick="startQuiz()">重新测试</button><button class="btn btn-dark" onclick="openGallery()">查看全部 '+STYLES.length+' 种</button></div>'
+  + '<p class="disclaimer">这是一份从审美偏好联想性格的自我探索测试，并非经过验证的人格测量。<br>结果仅供娱乐与自我参考，你也可以喜欢不止一种风格。</p>'
+  + '<div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>';
+  document.getElementById('resultBox').innerHTML = html;
+}
+function openGallery(){
+  document.getElementById('backResultBtn').style.display = myResult ? '' : 'none';
+  var g=document.getElementById('grid'); g.innerHTML='';
+  STYLES.forEach(function(s,i){
+    var b=document.createElement('button'); b.className='gitem';
+    b.innerHTML='<div class="no">'+String(i+1).padStart(2,'0')+' / '+STYLES.length+'</div><div class="nm">'+s.cn+'</div><div class="en2">'+s.en+'</div><div class="tg">'+s.tags.join(' · ')+'</div><div class="dots">'+s.colors.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div>';
+    b.onclick=function(){ renderResult(s, null, false); show('v-result'); };
+    g.appendChild(b);
+  });
+  show('v-gallery');
+}
+function backToResult(){ if(myResult){ renderResult(myResult, mySub, true); show('v-result'); } }
+
+/* home chips */
+(function(){
+  var c=document.getElementById('chips');
+  STYLES.forEach(function(s){
+    var sp=document.createElement('span'); sp.className='chip'; sp.textContent=s.cn; c.appendChild(sp);
+  });
+})();
+</script>
+</body>
+</html>
