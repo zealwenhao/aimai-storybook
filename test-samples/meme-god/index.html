@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>你是掌管什么的神 · 8 位当代神明，总有一位是你本人 · 灵魂测试局</title>
+<style>
+:root{
+    --accent:#f2c94c;
+  --accent2:#a78bfa;
+  --bg:#171226;
+  --bg2:#221a38;
+  --btnBg:#f5efff;
+  --btnInk:#171226;
+  --card:#251c40;
+  --ink:#f5efff;
+  --light:#f2c94c;
+  --line:#453a6e;
+  --muted:#c3b3e6;
+  --shadow:#a78bfa;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+html{overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;min-height:48px;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 64px;position:relative}
+.view{display:none}
+.view.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.en{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+.brandfoot{text-align:center;margin-top:34px;font-size:12px;color:var(--muted);letter-spacing:.2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:0 30px;font-size:16px;font-weight:600;letter-spacing:.05em;min-height:52px}
+.btn-primary{background:var(--btnBg);color:var(--btnInk);width:100%}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);width:100%}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5}
+.linkbtn{background:none;border:none;color:var(--muted);font-size:14px;padding:12px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+h1{font-size:38px;line-height:1.3;font-weight:900;margin:16px 0 8px;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.5;font-weight:800;margin:0}
+h3{font-size:16px;margin:0 0 10px;letter-spacing:.1em}
+p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center}
+
+/* ---------- HOME ---------- */
+.cover{padding:52px 4px 8px;text-align:center}
+.cover .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:12.5px;color:var(--muted);letter-spacing:.12em}
+.cover .sub{color:var(--muted);font-size:15px;line-height:1.95;margin:16px auto 0;max-width:440px}
+.rule{width:56px;height:2px;background:var(--accent);margin:24px auto;opacity:.85;border-radius:2px}
+.meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta span{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px}
+.start{margin:30px auto 8px;display:flex}
+.how{margin-top:34px;text-align:left}
+.how h4{margin:0 0 8px;font-size:16px}
+.how p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+.how b{color:var(--ink)}
+.homelinks{display:flex;justify-content:center;gap:4px;margin-top:10px;flex-wrap:wrap}
+.glow{position:absolute;top:-120px;right:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 68%);opacity:.22;pointer-events:none}
+.glow2{position:absolute;top:420px;left:-140px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 68%);opacity:.14;pointer-events:none}
+
+/* ---------- AUTH ---------- */
+.authbox{padding:40px 4px 8px;text-align:center}
+.authbox h2{font-size:26px;margin:12px 0 6px}
+.codeinput{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font-size:26px;letter-spacing:.45em;text-align:center;padding:16px 10px 16px 20px;margin:22px 0 8px;text-transform:uppercase;outline:none}
+.codeinput:focus{border-color:var(--accent)}
+.codehint{font-size:12.5px;color:var(--muted);line-height:1.8}
+.err{display:none;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);color:#ff9a9a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:14px;text-align:left}
+.err.show{display:block}
+.okmsg{display:none;background:rgba(90,220,150,.1);border:1px solid rgba(90,220,150,.4);color:#8fe6b6;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:14px;text-align:left}
+.okmsg.show{display:block}
+
+/* ---------- QUIZ ---------- */
+.qtop{display:flex;align-items:center;gap:12px;padding:22px 0 4px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.qcount{font-size:13px;color:var(--muted);white-space:nowrap}
+.qround{font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.progress{flex:1;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease}
+.qcard{padding:26px 2px 0}
+.qcard h2{font-size:23px;line-height:1.6;font-weight:700;text-align:center;margin:16px 6px 8px}
+.qhint{text-align:center;font-size:13px;color:var(--muted);margin:0 0 24px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.5;min-height:56px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{background:var(--accent);color:#14101d;border-color:var(--accent);font-weight:700}
+.opt .n{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;text-align:center;line-height:19px;font-size:12px;margin-right:10px;opacity:.7}
+
+/* ---------- RESULT ---------- */
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 22px 26px;margin-top:22px;position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 70%);opacity:.25}
+.rlabel{text-align:center;font-size:13px;color:var(--muted);letter-spacing:.3em}
+.rscore{text-align:center;font-size:76px;font-weight:900;line-height:1.1;margin:10px 0 0;color:var(--accent)}
+.rscore small{font-size:22px;color:var(--muted);font-weight:400}
+.rname{text-align:center;font-size:30px;font-weight:900;margin:6px 0 2px;line-height:1.3}
+.ren{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.18em}
+.rtags{display:flex;gap:8px;justify-content:center;margin:18px 0 2px;flex-wrap:wrap}
+.rtag{border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13.5px;background:var(--bg2)}
+.rsec{border-top:1px solid var(--line);padding:20px 2px 2px;margin-top:20px;position:relative}
+.rsec h4{text-align:center;font-size:16px;margin:0 0 10px;letter-spacing:.12em}
+.rsec p{font-size:15px;line-height:2;text-align:justify}
+.rsec .dimname{font-size:15px;font-weight:800}
+.rsec .dimscore{float:right;color:var(--accent);font-weight:800}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar.light i{background:var(--light)}
+.bar.shadowbar i{background:var(--shadow)}
+.pairbox{background:var(--bg2);border-radius:14px;padding:15px 16px;margin-top:12px}
+.pairbox .pt{font-size:15px;font-weight:800;margin-bottom:4px}
+.pairbox .pt span{color:var(--muted);font-weight:400;font-size:13px}
+.pairbox p{font-size:14.5px;margin:0}
+.mrow{display:flex;gap:10px;padding:12px 0;border-top:1px dashed var(--line)}
+.mrow:first-of-type{border-top:none}
+.mrow .ml{flex:none;width:74px;font-size:13.5px;font-weight:700;color:var(--accent);padding-top:2px}
+.mrow p{flex:1;font-size:14.5px;margin:0}
+.rbtns{display:flex;flex-direction:column;gap:11px;margin-top:24px}
+.rbtns .row2{display:flex;gap:11px}
+.rbtns .row2 .btn{flex:1}
+.disclaimer{font-size:12px;color:var(--muted);line-height:1.9;text-align:center;margin-top:20px}
+canvas.radar{width:100%;max-width:420px;height:auto;display:block;margin:6px auto 0}
+.legend{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- HISTORY / SELLER ---------- */
+.hitem{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:10px}
+.hitem .ht{font-size:16px;font-weight:700}
+.hitem .hm{font-size:13px;color:var(--muted);margin-top:2px}
+table.codes{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+table.codes th,table.codes td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left}
+table.codes th{color:var(--muted);font-size:12.5px}
+code.c{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;font-size:14px}
+textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:13.5px;line-height:1.7;font-family:ui-monospace,Menlo,monospace}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0 0}
+@media(max-width:380px){h1{font-size:32px}.rscore{font-size:64px}.qcard h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="glow"></div><div class="glow2"></div>
+
+<!-- HOME -->
+<section class="view active" id="v-home">
+  <div class="cover">
+    <div class="badge">灵魂测试局 · SOUL TEST LAB</div>
+    <div class="en" id="home-en" style="margin-top:18px"></div>
+    <h1 id="home-title"></h1>
+    <div class="rule"></div>
+    <p class="sub" id="home-sub"></p>
+    <div class="meta" id="home-meta" style="margin-top:22px"></div>
+    <button class="btn btn-primary start" onclick="goAuth()">开始测试 →</button>
+    <p class="small muted center" style="margin-top:10px">需要授权码进入 · 购买后凭码作答</p>
+    <div class="homelinks">
+      <button class="linkbtn" onclick="goHistory()">查看我的历史报告</button>
+    </div>
+  </div>
+  <div class="card how">
+    <h4>这份测试怎么读</h4>
+    <div id="home-how"></div>
+  </div>
+  <div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>
+  <div class="center" style="margin-top:14px"><button class="linkbtn" onclick="goSeller()" style="font-size:12px">卖家入口</button></div>
+</section>
+
+<!-- AUTH -->
+<section class="view" id="v-auth">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Authorization</span></div>
+  <div class="authbox">
+    <div class="en">Enter Code</div>
+    <h2>输入授权码</h2>
+    <p class="muted" style="font-size:14px">授权码是购买后收到的 8 位码<br>请勿分享给他人</p>
+    <input class="codeinput" id="codeInput" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="________">
+    <p class="codehint" id="codeHint">8 位字符 · 仅含 A–Z 与 2–9（不含 I、O、1、0）</p>
+    <div class="err" id="authErr"></div>
+    <div class="okmsg" id="authOk"></div>
+    <button class="btn btn-primary" style="margin-top:20px" id="btnVerify" onclick="verifyCode()">验证并开始</button>
+    <p class="small muted center" style="margin-top:14px">验证通过后授权保存在本机，下次自动填入，<br>但每次开始仍需点一次验证。</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <div class="qtop">
+    <button class="back" id="btnBack" onclick="prevQ()" aria-label="上一题">‹</button>
+    <div class="qcount" id="qcount">1 / 42</div>
+    <div class="qround" id="qround"></div>
+    <div class="progress"><i id="qbar" style="width:2%"></i></div>
+  </div>
+  <div class="qcard">
+    <div class="en center" id="qen">Question 01</div>
+    <h2 id="qtext"></h2>
+    <p class="qhint">凭第一感觉选，最像你的那个就好</p>
+    <div class="opts" id="qopts"></div>
+  </div>
+  <p class="small muted center" style="margin-top:26px">答完自动进入下一题 · 可点左上角返回修改</p>
+</section>
+
+<!-- RESULT -->
+<section class="view" id="v-result">
+  <div id="resultBox"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="view" id="v-history">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">History</span></div>
+  <div style="padding:26px 2px 0">
+    <h2>我的历史报告</h2>
+    <p class="muted" style="font-size:14px">只保存在这台设备上，换设备或清缓存会消失。</p>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+<!-- SELLER -->
+<section class="view" id="v-seller">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Seller</span></div>
+  <div style="padding:26px 2px 0">
+    <h2>卖家视图</h2>
+    <p class="muted" style="font-size:14px">生成授权码、查看每码使用次数、导出码表。码表只存在这台设备上，导出后请自行保存。</p>
+    <div class="card" style="margin-top:16px">
+      <h3>生成授权码</h3>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input id="genCount" type="number" min="1" max="200" value="10" style="flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:16px;min-height:48px">
+        <button class="btn btn-primary" style="width:auto;padding:0 22px" onclick="genCodes()">生成</button>
+      </div>
+      <p class="small muted" style="margin-top:10px">每码默认可完成 1 次提交（做完一份报告即用完）。生成后出现在下方码表里。</p>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button class="btn btn-ghost" style="flex:1" onclick="exportCodes()">导出码表 (.txt)</button>
+        <button class="btn btn-ghost" style="flex:1" onclick="copyCodes()">复制全部</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>码表 · 使用情况</h3>
+      <div id="codeTable"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>能力边界（请如实告诉买家）</h3>
+      <p class="small muted" style="margin:0">本站是静态页，没有服务端。授权码校验、次数统计都在买家浏览器本地完成：能拦住随手转发和不懂技术的人，但懂行的人看源码就能绕过。报告链接天生公开，拿到链接就能看完整报告——这是设计如此，报告被分享等于给测试打广告。想做到服务端验码，需要另搭一个小的服务端校验服务。</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+var PACK = {"bands": [{"min": 75, "name": "天庭在编神仙", "text": "神格浓度爆表，天庭已经给你留了编制。摸鱼、嘴替、发疯、干饭，你样样拿手，朋友圈里你就是行走的梗本人。建议直接把结果截图发出去，让大家认领一下自家神仙，顺便收一波“这不就是你”的评论。"}, {"min": 60, "name": "神格初显", "text": "你身上的神格已经藏不住了，几位神明轮流在你身上值班：上班摸鱼、群里嘴替、深夜熬夜，总有一款是你的日常。离正式封神只差一点火候，再练练，你的专属神位就真的彻底稳了。"}, {"min": 45, "name": "实习小神", "text": "你是天庭的实习生，神格时有时无：偶尔摸个鱼、偶尔回怼一句、偶尔熬个夜，但还没形成固定人设。好消息是实习期表现不错，继续保持这个节奏，说不定哪天就能真的转正封神了。"}, {"min": 0, "name": "凡人观察员", "text": "神格浓度偏低，你是天庭派来人间观察的神明实习生——或者说，你就是个作息规律、情绪稳定、消息秒回的正常人。别灰心，观察员也是编制的一种，偶尔放纵一次，神格马上就涨。"}], "colors": {"accent": "#f2c94c", "accent2": "#a78bfa", "bg": "#171226", "bg2": "#221a38", "btnBg": "#f5efff", "btnInk": "#171226", "card": "#251c40", "ink": "#f5efff", "light": "#f2c94c", "line": "#453a6e", "muted": "#c3b3e6", "shadow": "#a78bfa"}, "daily": [{"text": "你的工位自带摸鱼结界：工作软件最小化，摸鱼网站随时待命。领导一走椅子往后一靠，快乐立刻上线，活照样干完，快乐一点没少。", "title": "上班时"}, {"text": "群里你有两个状态：要么一句吐槽点燃全场，要么已读不回装作不在。离谱言论你第一个回怼，99+消息你一眼扫过，全凭心情切换模式。", "title": "群聊里"}, {"text": "一到深夜，你的神格集体上线：熬夜刷手机、emo想剪头发、饿了爬起来做夜宵。白天那个困得睁不开眼的人，和深夜的你完全是两个人。", "title": "深夜"}, {"text": "饭点是你的高光时刻：新店必探、招牌必点，外卖到了百米冲刺下楼。别人吃饭是为了填饱肚子，你吃饭是为了完成今天最重要的仪式。", "title": "饭点"}], "dimensions": [{"blurb": "你就是摸鱼神本神。工位是你的道场，摸鱼是你的修行：工作软件最小化、摸鱼网站全开，领导一走椅子立刻往后靠。你不是不干活，你只是把精力精准分配给了快乐。", "en": "Slacking", "id": "slacking", "low": "摸鱼神在你身上不太显灵。你坐下就想干活，摸鱼对你来说比加班还难受，工位对你就是纯粹的干活地盘。", "name": "摸鱼神", "side": "neutral"}, {"blurb": "你就是嘴替神。别人憋了半天不敢说的话，你一句话就替全场说了出来：群里离谱言论你直接回怼，朋友圈装腔作势你当场拆穿。你不是毒舌，你是大家的发言人。", "en": "Blunt", "id": "blunt", "low": "嘴替神离你有点远。你习惯把话在心里过三遍再说，宁愿憋着也不愿当众拆台，吵架都吵得很有礼貌。", "name": "嘴替神", "side": "neutral"}, {"blurb": "你就是破防神。一条阴阳怪气的评论能让你复盘到半夜，排队被插队内心已经写了八百字小作文。你不是玻璃心，你只是感受力太强，情绪来得比别人快一步。", "en": "Triggered", "id": "triggered", "low": "破防神拿你没办法。阴阳怪气到你这里自动消音，别人的白眼你看一眼就忘了，情绪稳得像开了勿扰模式。", "name": "破防神", "side": "neutral"}, {"blurb": "你就是发疯神。压力一上来，你能在房间里跳一段没人看得懂的舞，半夜emo就想剪头发、重装房间。别人走套路，你走心血来潮，快乐全靠即兴发挥。", "en": "Chaotic", "id": "chaotic", "low": "发疯神在你身上没什么戏份。你情绪稳定得像台老空调，疯也疯得很有分寸感，别人发疯你只负责围观。", "name": "发疯神", "side": "neutral"}, {"blurb": "你就是社交神。饭局冷场三秒你就自动接话，刚认识的人十分钟就能加微信，拼桌吃饭也能聊得像认识三年。你不是话多，你是行走的气氛制造机。", "en": "Social", "id": "social", "low": "社交神在你这里是节能模式。聚会你负责安静地吃，聊天你负责微笑点头，存在感全靠低调。", "name": "社交神", "side": "neutral"}, {"blurb": "你就是已读不回神。消息明明读了，就是不想回，红点再多也不慌，等想回了再统一处理。你不是冷漠，你只是在用沉默守护自己的电量。", "en": "Ghosting", "id": "ghosting", "low": "已读不回神跟你不熟。你看到消息就想马上回完，红点留着过夜会让你浑身难受，回消息比回血还快。", "name": "已读不回神", "side": "neutral"}, {"blurb": "你就是熬夜神。凌晨一点你的眼睛还亮得像刚充完电，越到深夜脑子越清醒，白天反而像没开机。“再看一集就睡”是你每天都会破功的flag。", "en": "Nightowl", "id": "nightowl", "low": "熬夜神在你身上显不了灵。十点一过你就开始打哈欠，夜猫子生活对你来说纯属传说，早睡才是你的主场。", "name": "熬夜神", "side": "neutral"}, {"blurb": "你就是干饭神。新开的店你的脚会自己走进去，干饭时的专注力能超过开会三倍，外卖到了能百米冲刺下楼取餐。吃，是你最认真的事业。", "en": "Foodie", "id": "foodie", "low": "干饭神在你身上比较低调。吃饭对你来说就是补充能量，排队一小时只为一口吃的想都不敢想。", "name": "干饭神", "side": "neutral"}], "disclaimer": "这是一份自我探索测试，并非经过验证的心理测量，结果仅供娱乐与自我参考。", "en": "GOD OF TODAY", "id": "meme-god", "intro": ["天庭最近新招了一批神仙，岗位都很接地气：有人管摸鱼，有人管干饭，有人专治已读不回。8 位当代神明，总有一位长得像你。", "24 道题，聊聊你上班、群聊、深夜和饭点的真实样子，看看你身上哪位神格最浓。"], "likert": ["完全不符合", "不太符合", "说不准", "比较符合", "非常符合"], "matrices": [{"rows": [{"dim": "slacking", "label": "摸鱼神", "text": "周一下午三点，领导开会不在工位，整个办公室都是你的道场，摸鱼快乐直接拉满。"}, {"dim": "blunt", "label": "嘴替神", "text": "群里有人开始装腔作势，你的手指已经按捺不住，要替大家把实话说出来了。"}, {"dim": "triggered", "label": "破防神", "text": "深夜刷到一条阴阳怪气的评论，瞬间睡意全无，开始逐字逐句认真复盘。"}, {"dim": "chaotic", "label": "发疯神", "text": "连续加班第三天，突然想在房间里跳一段没人看得懂的舞来好好解压。"}, {"dim": "social", "label": "社交神", "text": "饭局冷场刚满三秒，你自动接话救场，气氛瞬间就重新热起来了，全场都松了口气。"}, {"dim": "ghosting", "label": "已读不回神", "text": "周末早上醒来看到 99+ 消息，果断点已读，然后若无其事放下手机。"}, {"dim": "nightowl", "label": "熬夜神", "text": "凌晨一点全世界都睡了，只有你越刷手机越精神，越夜越清醒，根本停不下来。"}, {"dim": "foodie", "label": "干饭神", "text": "新店开业第一天，你已经坐在里面对着菜单认真做功课，比上班还投入。"}], "title": "封神时刻矩阵"}], "meta": ["24 道题", "8 个维度", "约 3 分钟"], "pairs": [{"a": "slacking", "b": "nightowl", "text": "白天摸鱼、晚上熬夜，你的时间管理堪称“白天省电、晚上放电”。白天靠摸鱼回血，深夜靠熬夜续命，作息全靠快乐撑着，别人靠咖啡续命，你靠快乐续命。", "title": "摸鱼 × 熬夜"}, {"a": "blunt", "b": "triggered", "text": "你怼别人的时候快如闪电，轮到自己被怼却破防得比谁都快。嘴替神和破防神在你身上轮流上班，一个负责输出金句，一个负责半夜复盘，分工明确，绝不加班。", "title": "嘴替 × 破防"}, {"a": "social", "b": "ghosting", "text": "饭局上你是气氛担当，回到手机前你就是已读不回本尊。线下社交拉满，线上回消息全靠缘分，反差大得像两个人，朋友都怀疑你的手机是不是有两个主人。", "title": "社交 × 已读不回"}, {"a": "chaotic", "b": "foodie", "text": "你发疯靠干饭治愈，干饭靠发疯助兴。压力一来先吃一顿，吃完再疯一会儿，快乐闭环了属于是，钱包和体重一起见证你的神格，缺一不可。", "title": "发疯 × 干饭"}], "questions": [{"dim": "slacking", "text": "上班打开电脑第一件事，是先把工作软件最小化、把摸鱼网站打开。", "variants": ["工位上，我的浏览器永远有几个和工作无关的标签页随时待命。", "早上到公司，我总要先刷一会儿手机才算正式开机。"]}, {"dim": "slacking", "text": "开会的时候，我表面上在认真记笔记，脑子里已经在想中午吃什么。", "variants": ["视频会议一开，我就悄悄把摄像头角度调到只剩半张脸。"]}, {"dim": "slacking", "text": "领导一走，我的椅子立刻往后一靠，快乐摸鱼时间开始。", "variants": ["只要没人盯着，我的手速能从赶工模式瞬间切换到养生模式。"]}, {"dim": "blunt", "text": "群里有人说了句离谱的话，我的手比脑子快，直接回怼过去了。", "variants": ["看到朋友圈有人发很装的文案，我忍不住想在评论区说句大实话。"]}, {"dim": "blunt", "text": "别人拐弯抹角半天没说到重点，我一句话就把窗户纸捅破了。", "variants": ["聚会冷场的时候，我总能一句吐槽把气氛重新点燃。"]}, {"dim": "blunt", "text": "有人问我“这件衣服好看吗”，不好看我真的会说不好看。", "variants": ["朋友让我评价他的新发型，我从来不说违心的好话。"]}, {"dim": "triggered", "text": "一条阴阳怪气的评论，能让我在床上翻来覆去复盘到半夜。", "variants": ["别人随口一句玩笑，我能记在心里好几天。"]}, {"dim": "triggered", "text": "排队时有人插队，我表面上没说话，内心已经写了八百字小作文。", "variants": ["看到有人在我面前炫耀，我嘴上说着恭喜，心里已经开始较劲。"]}, {"dim": "triggered", "text": "游戏里被队友坑了，我能气到把手机扣在桌上冷静三分钟。", "variants": ["别人迟到还一副理所当然的样子，我当场就想把白眼翻上天。"]}, {"dim": "chaotic", "text": "压力大的时候，我会突然在房间里跳一段没人看得懂的舞。", "variants": ["心情一上头，我能对着空气自言自语演完整场戏。"]}, {"dim": "chaotic", "text": "深夜emo一来，我就想把头发剪了、把房间重新布置一遍。", "variants": ["我经常突发奇想，半夜起来收拾东西或者学一门新技能。"]}, {"dim": "chaotic", "text": "别人眼里的“正常操作”，我总能玩出点不按套路的版本。", "variants": ["走在路上听到喜欢的歌，我会忍不住跟着节奏晃两下。"]}, {"dim": "social", "text": "饭局上冷场三秒，我就自动接过话头，把气氛重新炒热。", "variants": ["刚认识的人，我聊上十分钟就能加上微信。"]}, {"dim": "social", "text": "朋友聚会，我是那个负责组局、点菜、拍照、收尾的全能选手。", "variants": ["群里没人说话的时候，我总能甩出一个话题让大家都冒泡。"]}, {"dim": "social", "text": "跟陌生人拼桌吃饭，我也能聊得像认识了三年。", "variants": ["电梯里遇到邻居，我能自然地聊上两句不尴尬。"]}, {"dim": "ghosting", "text": "看到消息我明明读了，就是不想回，先晾它一会儿再说。", "variants": ["红点再多我也不慌，等我想回的时候再统一处理。"]}, {"dim": "ghosting", "text": "别人发来长语音，我先看一眼时长，心里默默叹了口气。", "variants": ["群消息99+的时候，我直接点已读，然后假装什么都没发生。"]}, {"dim": "ghosting", "text": "有人秒回我，我反而不知道回什么，只好先放着。", "variants": ["周末的我，手机经常处于“已读不回但人还活着”的状态。"]}, {"dim": "nightowl", "text": "凌晨一点，我的眼睛还亮得像刚充完电。", "variants": ["越到深夜我的脑子越清醒，白天反而像没开机。"]}, {"dim": "nightowl", "text": "明明困得不行，我还是要把手机再刷最后十分钟——结果刷到两点。", "variants": ["“再看一集就睡”是我每天晚上都会破功的flag。"]}, {"dim": "nightowl", "text": "半夜饿了，我能爬起来给自己整一顿夜宵再继续熬。", "variants": ["深夜是我的主场，白天只是用来补觉的。"]}, {"dim": "foodie", "text": "看到新开的店，我的脚会自己先走进去再说。", "variants": ["为了吃一口好吃的，我愿意排队一小时。"]}, {"dim": "foodie", "text": "干饭的时候，我的专注力能超过开会三倍。", "variants": ["别人拍照先吃，我是先吃一口再想起来拍照。"]}, {"dim": "foodie", "text": "外卖到了，我能以百米冲刺的速度冲到门口取餐。", "variants": ["菜单上写着“招牌必点”，我就一定会点一份试试。"]}], "quote": "神仙也要打卡上班，只不过有人打卡摸鱼，有人打卡干饭。", "slug": "meme-god", "subtitle": "8 位当代神明，总有一位是你本人", "suggestions": [{"text": "测完直接把最高分的那位神截图发朋友圈，配一句“官方认证，本人就是这位神”，评论区很快就会有人来认领自己的神位。", "title": "把结果截图发圈"}, {"text": "看看你最高的两个维度，给它们排个值班表：比如上班摸鱼神值白班，深夜熬夜神值夜班，各司其职，神格不打架。", "title": "给神位排个值班表"}, {"text": "把测试发给最熟的三个朋友，比一比谁的神格最浓。赢的人请客吃饭，输的人负责下次组局，快乐直接翻倍，顺便摸清朋友们的真实人设。", "title": "拉朋友一起测"}, {"text": "得分最低的那位神也别冷落，偶尔试一次它的活法：比如已读不回惯了，试试秒回一次，看看世界会不会有什么不同，说不定有惊喜。", "title": "给低分神留个位置"}], "tagline": "测测你是哪位当代神明，截图发圈准没错", "tags": ["当代神明", "梗味测试", "摸鱼神", "嘴替神", "发疯文学", "已读不回", "熬夜冠军", "干饭人", "社交牛人", "截图发圈"], "title": "你是掌管什么的神", "totalLabel": "神格浓度", "totalNote": "神格浓度是 8 位神明在你身上的平均浓度，越浓越接近封神。", "totalSide": "all"};
+var DEMO_CODES = ["W5T4W3CY", "2QNH8TYG", "SK6B3854"];
+var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+var LS = function(k){ return "soulab:" + PACK.id + ":" + k;};
+
+function $(id){ return document.getElementById(id);}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function lsGet(k, d){ try{ var v = localStorage.getItem(LS(k)); return v? JSON.parse(v): d;}catch(e){ return d;}}
+function lsSet(k, v){ try{ localStorage.setItem(LS(k), JSON.stringify(v));}catch(e){}}
+function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function b64d(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "="; return decodeURIComponent(escape(atob(s)));}
+function randFrom(alphabet, n){ var out=""; var a=new Uint8Array(n); (window.crypto||{}).getRandomValues? crypto.getRandomValues(a): a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256)}); for(var i=0;i<n;i++) out += alphabet[a[i] % alphabet.length]; return out;}
+function randCode(){ return randFrom(ALPHABET, 8);}
+function randToken(){ return randFrom(ALPHABET, 16);}
+
+/* ---------- code table ---------- */
+function allCodes(){
+var gen = lsGet("codes", []);
+return DEMO_CODES.map(function(c){ return {code:c, maxUses:1, demo:true};})
+.concat(gen.map(function(c){ return {code:c, maxUses:1, demo:false};}));
+}
+function usageMap(){ return lsGet("usage", {});}
+function codeStatus(code){
+var found = null;
+allCodes().forEach(function(c){ if(c.code === code) found = c;});
+if(!found) return {ok:false, reason:"notfound"};
+var used = usageMap()[code] || 0;
+if(used >= found.maxUses) return {ok:false, reason:"usedup", used:used, max:found.maxUses};
+return {ok:true, used:used, max:found.maxUses};
+}
+function fmtCheck(code){
+if(!code || code.length!== 8) return "授权码是 8 位，请检查位数。";
+for(var i=0;i<code.length;i++) if(ALPHABET.indexOf(code[i]) < 0)
+return "授权码含无效字符（不支持 I、O、1、0），请核对。";
+return null;
+}
+
+/* ---------- views ---------- */
+function show(id){
+document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active");});
+$(id).classList.add("active");
+window.scrollTo({top:0});
+}
+function goHome(){ show("v-home");}
+function goAuth(){
+show("v-auth");
+var saved = lsGet("authcode", "");
+if(saved) $("codeInput").value = saved;
+$("authErr").classList.remove("show");
+$("authOk").classList.remove("show");
+setTimeout(function(){ $("codeInput").focus();}, 300);
+}
+function goHistory(){ renderHistory(); show("v-history");}
+function goSeller(){ renderSeller(); show("v-seller");}
+
+function verifyCode(){
+var raw = $("codeInput").value || "";
+var code = raw.trim().toUpperCase().replace(/[\s-]+/g, "");
+$("codeInput").value = code;
+var err = $("authErr"), ok = $("authOk");
+err.classList.remove("show"); ok.classList.remove("show");
+var f = fmtCheck(code);
+if(f){ err.textContent = f; err.classList.add("show"); return;}
+var st = codeStatus(code);
+if(!st.ok && st.reason === "notfound"){ err.textContent = "授权码无效：这个码不在本测试的码表里，请核对后重试。"; err.classList.add("show"); return;}
+if(!st.ok && st.reason === "usedup"){ err.textContent = "这个授权码已用完（已完成 " + st.used + " / " + st.max + " 次），请用新的授权码。"; err.classList.add("show"); return;}
+lsSet("authcode", code);
+window.__activeCode = code;
+ok.textContent = "验证成功，授权已保存到本机。正在进入测试…";
+ok.classList.add("show");
+setTimeout(startQuiz, 450);
+}
+
+/* ---------- quiz ---------- */
+var sessionQs = [], answers = [], cur = 0;
+function pickVariant(q){
+if(q.variants && q.variants.length){
+var pool = [q.text].concat(q.variants);
+return pool[Math.floor(Math.random() * pool.length)];
+}
+return q.text;
+}
+function startQuiz(){
+sessionQs = PACK.questions.map(function(q){ return {dim:q.dim, text:pickVariant(q)};});
+answers = new Array(sessionQs.length).fill(0);
+cur = 0;
+renderQ();
+show("v-quiz");
+}
+function dimOf(q){ for(var i=0;i<PACK.dimensions.length;i++) if(PACK.dimensions[i].id === q.dim) return PACK.dimensions[i]; return null;}
+function renderQ(){
+var q = sessionQs[cur];
+$("qcount").textContent = (cur+1) + " / " + sessionQs.length;
+$("qbar").style.width = ((cur+1)/sessionQs.length*100) + "%";
+$("qen").textContent = "Question " + String(cur+1).padStart(2,"0");
+$("qtext").textContent = q.text;
+$("btnBack").style.visibility = cur === 0? "hidden": "visible";
+var d = dimOf(q);
+if(PACK.roundSize){
+var r = Math.floor(cur / PACK.roundSize) + 1;
+var side = d && d.side === "shadow"? "暗影": (d && d.side === "light"? "光辉": "");
+$("qround").textContent = side? ("第 " + r + " 轮 · " + side): ("第 " + r + " 轮");
+} else {
+$("qround").textContent = d? d.name: "";
+}
+var box = $("qopts"); box.innerHTML = "";
+PACK.likert.forEach(function(label, i){
+var b = document.createElement("button");
+b.className = "opt" + (answers[cur] === i+1? " sel": "");
+b.innerHTML = '<span class="n">' + (i+1) + '</span>' + esc(label);
+b.onclick = function(){ pick(i+1, b);};
+box.appendChild(b);
+});
+}
+function pick(v, btn){
+btn.classList.add("sel");
+answers[cur] = v;
+setTimeout(function(){
+if(cur < sessionQs.length - 1){ cur++; renderQ();}
+else finish();
+}, 200);
+}
+function prevQ(){ if(cur > 0){ cur--; renderQ();}}
+
+/* ---------- scoring ---------- */
+function computeScores(){
+var scores = {};
+PACK.dimensions.forEach(function(d){
+var vals = [];
+sessionQs.forEach(function(q, i){ if(q.dim === d.id && answers[i]) vals.push(answers[i]);});
+var mean = vals.length? vals.reduce(function(a,b){return a+b;},0) / vals.length: 3;
+scores[d.id] = Math.round(20 + (mean - 1) * 20);
+});
+var pool = PACK.dimensions.filter(function(d){
+return PACK.totalSide === "shadow"? d.side === "shadow": true;
+});
+var total = Math.round(pool.reduce(function(a,d){ return a + scores[d.id];}, 0) / pool.length);
+return {scores:scores, total:total};
+}
+function bandFor(total){
+for(var i=0;i<PACK.bands.length;i++) if(total >= PACK.bands[i].min) return PACK.bands[i];
+return PACK.bands[PACK.bands.length-1];
+}
+
+function finish(){
+var r = computeScores();
+var band = bandFor(r.total);
+var token = randToken();
+var payload = {v:1, id:PACK.id, t:token, s:r.scores, total:r.total, band:band.name, d:new Date().toISOString().slice(0,10)};
+var hash = "#r=" + b64e(JSON.stringify(payload));
+/* burn one use of the active code */
+if(window.__activeCode){
+var u = usageMap(); u[window.__activeCode] = (u[window.__activeCode] || 0) + 1; lsSet("usage", u);
+}
+/* save history */
+var h = lsGet("history", []);
+h.unshift({token:token, total:r.total, band:band.name, date:payload.d, hash:hash});
+lsSet("history", h.slice(0, 20));
+history.replaceState(null, "", location.pathname + location.search + hash);
+renderReport(payload, false);
+show("v-result");
+}
+
+/* ---------- report ---------- */
+function sortedDims(scores){
+return PACK.dimensions.slice().sort(function(a,b){ return scores[b.id] - scores[a.id];});
+}
+function pickTags(total){
+var tags = PACK.tags || [];
+if(!tags.length) return [];
+var out = [], seen = {};
+for(var i=0; i<3 && out.length < tags.length; i++){
+var idx = (total + i*5 + i*i) % tags.length;
+if(!seen[idx]){ seen[idx]=1; out.push(tags[idx]);}
+}
+return out;
+}
+function reportText(p){
+var s = sortedDims(p.s), band = bandFor(p.total);
+var lines = [];
+lines.push("");
+lines.push(PACK.totalLabel + "：" + p.total + " 分 · " + band.name);
+lines.push("最高维度：" + s[0].name + " " + p.s[s[0].id] + " 分");
+lines.push("次高维度：" + s[1].name + " " + p.s[s[1].id] + " 分");
+lines.push("—— 灵魂测试局");
+return lines.join("\n");
+}
+function renderReport(p, fromHash){
+var band = bandFor(p.total);
+var s = sortedDims(p.s);
+var top = s[0], second = s[1];
+var tags = pickTags(p.total);
+var url = location.href.split("#")[0] + "#r=" + b64e(JSON.stringify(p));
+var html = "";
+html += '<div class="rcard"><div class="rlabel">' + esc(PACK.totalLabel) + '</div>';
+html += '<div class="rscore">' + p.total + '<small> / 100</small></div>';
+html += '<div class="rname">' + esc(band.name) + '</div><div class="ren">' + esc(PACK.en) + '</div>';
+html += '<div class="rtags">' + tags.map(function(t){ return '<span class="rtag">' + esc(t) + '</span>';}).join("") + '</div>';
+html += '<div class="rsec"><h4>主导倾向</h4><p>' + esc(band.text) + '</p></div>';
+html += '<div class="rsec"><h4>最高维度 · ' + esc(top.name) + ' ' + p.s[top.id] + ' 分</h4><p>' + esc(top.blurb) + '</p></div>';
+html += '<div class="rsec"><h4>次高维度 · ' + esc(second.name) + ' ' + p.s[second.id] + ' 分</h4><p>' + esc(second.blurb) + '</p></div>';
+html += '<div class="rsec"><h4>维度雷达</h4><canvas class="radar" id="radarCv" width="420" height="420"></canvas>';
+html += '<div class="legend"><span><i style="background:var(--accent)"></i>你的得分</span><span><i style="background:var(--line)"></i>满分 100</span></div></div>';
+html += '<div class="rsec"><h4>维度排行</h4>';
+s.forEach(function(d){
+var cls = d.side === "light"? "light": (d.side === "shadow"? "shadowbar": "");
+html += '<div><span class="dimname">' + esc(d.name) + '</span><span class="dimscore">' + p.s[d.id] + '</span><div class="bar ' + cls + '"><i style="width:' + p.s[d.id] + '%"></i></div></div>';
+});
+html += '</div>';
+if(PACK.pairs && PACK.pairs.length){
+html += '<div class="rsec"><h4>对位解读</h4>';
+PACK.pairs.forEach(function(pr){
+var a = dimOf({dim:pr.a}), b = dimOf({dim:pr.b});
+html += '<div class="pairbox"><div class="pt">' + esc(pr.title) + ' <span>' + (a?esc(a.name):"") + ' ' + p.s[pr.a] + ' · ' + (b?esc(b.name):"") + ' ' + p.s[pr.b] + '</span></div><p>' + esc(pr.text) + '</p></div>';
+});
+html += '</div>';
+}
+(PACK.matrices || []).forEach(function(m){
+html += '<div class="rsec"><h4>' + esc(m.title) + '</h4>';
+m.rows.forEach(function(row){
+html += '<div class="mrow"><div class="ml">' + esc(row.label) + '</div><p>' + esc(row.text) + '</p></div>';
+});
+html += '</div>';
+});
+if(PACK.daily && PACK.daily.length){
+html += '<div class="rsec"><h4>日常里的你</h4>';
+PACK.daily.forEach(function(d){ html += '<div class="pairbox"><div class="pt">' + esc(d.title) + '</div><p>' + esc(d.text) + '</p></div>';});
+html += '</div>';
+}
+if(PACK.suggestions && PACK.suggestions.length){
+html += '<div class="rsec"><h4>平衡建议</h4>';
+PACK.suggestions.forEach(function(g){ html += '<div class="pairbox"><div class="pt">' + esc(g.title) + '</div><p>' + esc(g.text) + '</p></div>';});
+html += '</div>';
+}
+html += '<div class="rsec"><h4>写在最后</h4><p style="text-align:center">' + esc(PACK.quote) + '</p></div>';
+html += '</div>';
+html += '<div class="rbtns"><div class="row2"><button class="btn btn-ghost" onclick="copyText()">复制结果</button><button class="btn btn-ghost" onclick="copyLink()">复制报告链接</button></div>';
+html += '<button class="btn btn-primary" onclick="goAuth()">再测一次</button>';
+html += '<button class="btn btn-ghost" onclick="goHome()">回到封面</button></div>';
+html += '<p class="disclaimer">' + esc(PACK.disclaimer) + '<br>报告链接公开，拿到链接即可查看完整报告。</p>';
+html += '<div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>';
+$("resultBox").innerHTML = html;
+window.__reportPayload = p;
+window.__reportUrl = url;
+requestAnimationFrame(function(){ drawRadar(p.s);});
+}
+function drawRadar(scores){
+var cv = $("radarCv"); if(!cv) return;
+var ctx = cv.getContext("2d");
+var W = 420, C = 210, R = 148;
+ctx.clearRect(0, 0, W, W);
+ctx.strokeStyle = "rgba(160,150,190,.28)"; ctx.fillStyle = "#b9aecf";
+ctx.lineWidth = 1;
+var n = PACK.dimensions.length;
+[0.25, 0.5, 0.75, 1].forEach(function(f){
+ctx.beginPath();
+for(var i=0;i<n;i++){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var x = C + Math.cos(a)*R*f, y = C + Math.sin(a)*R*f;
+i===0? ctx.moveTo(x,y): ctx.lineTo(x,y);
+}
+ctx.closePath(); ctx.stroke();
+});
+for(var i=0;i<n;i++){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+ctx.beginPath(); ctx.moveTo(C, C); ctx.lineTo(C + Math.cos(a)*R, C + Math.sin(a)*R); ctx.stroke();
+}
+/* polygon */
+ctx.beginPath();
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var r = (scores[d.id] / 100) * R;
+var x = C + Math.cos(a)*r, y = C + Math.sin(a)*r;
+i===0? ctx.moveTo(x,y): ctx.lineTo(x,y);
+});
+ctx.closePath();
+ctx.fillStyle = "rgba(212,169,78,.28)"; ctx.fill();
+ctx.strokeStyle = "#d4a94e"; ctx.lineWidth = 2; ctx.stroke();
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var r = (scores[d.id] / 100) * R;
+ctx.beginPath(); ctx.arc(C + Math.cos(a)*r, C + Math.sin(a)*r, 3.5, 0, 7); ctx.fillStyle = "#d4a94e"; ctx.fill();
+});
+/* labels */
+ctx.font = "12px sans-serif"; ctx.fillStyle = "#cfc6e2";
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var x = C + Math.cos(a)*(R+20), y = C + Math.sin(a)*(R+20);
+ctx.textAlign = Math.cos(a) > 0.3? "left": (Math.cos(a) < -0.3? "right": "center");
+ctx.textBaseline = "middle";
+ctx.fillText(d.name, x, y);
+});
+}
+function copyText(){
+var t = reportText(window.__reportPayload || {s:{}, total:0});
+copyStr(t, "结果已复制，去分享吧。");
+}
+function copyLink(){
+copyStr(window.__reportUrl || location.href, "报告链接已复制，任何人打开都能看。");
+}
+function copyStr(t, msg){
+function done(){ alert(msg);}
+if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ fallback();});}
+else fallback();
+function fallback(){
+var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy"); done();}catch(e){ alert("复制失败，请长按手动复制。");}
+document.body.removeChild(ta);
+}
+}
+
+/* ---------- history ---------- */
+function renderHistory(){
+var h = lsGet("history", []);
+var box = $("historyList");
+if(!h.length){ box.innerHTML = '<p class="muted" style="margin-top:16px">还没有历史报告。做完一份测试后，报告会自动出现在这里。</p>'; return;}
+box.innerHTML = "";
+h.forEach(function(it){
+var b = document.createElement("button");
+b.className = "hitem";
+b.innerHTML = '<div class="ht">' + esc(PACK.title) + ' · ' + esc(it.band) + '</div><div class="hm">' + esc(PACK.totalLabel) + ' ' + it.total + ' 分 · ' + esc(it.date) + ' · 编号 ' + esc(it.token.slice(0,8)) + '</div>';
+b.onclick = function(){ location.hash = it.hash;};
+box.appendChild(b);
+});
+}
+
+/* ---------- seller ---------- */
+function renderSeller(){
+var codes = allCodes(), u = usageMap();
+var html = '<table class="codes"><tr><th>授权码</th><th>来源</th><th>已用 / 上限</th><th>状态</th></tr>';
+codes.forEach(function(c){
+var used = u[c.code] || 0;
+var st = used >= c.maxUses? "已用完": "可用";
+html += '<tr><td><code class="c">' + esc(c.code) + '</code></td><td>' + (c.demo? "预置演示": "本机生成") + '</td><td>' + used + ' / ' + c.maxUses + '</td><td>' + st + '</td></tr>';
+});
+html += '</table><p class="small muted" style="margin-top:10px">共 ' + codes.length + ' 个码。预置演示码可直接用于测试购买流程。</p>';
+$("codeTable").innerHTML = html;
+}
+function genCodes(){
+var n = parseInt($("genCount").value || "10", 10);
+if(!(n >= 1 && n <= 200)){ alert("一次生成 1–200 个。"); return;}
+var gen = lsGet("codes", []), have = {};
+allCodes().forEach(function(c){ have[c.code] = 1;});
+var made = 0, guard = 0;
+while(made < n && guard < n*50){ guard++; var c = randCode(); if(!have[c]){ have[c]=1; gen.push(c); made++;}}
+lsSet("codes", gen);
+renderSeller();
+alert("已生成 " + made + " 个授权码。");
+}
+function codesText(){
+var u = usageMap();
+return allCodes().map(function(c){ return c.code + "\t已用 " + (u[c.code]||0) + "/" + c.maxUses;}).join("\n");
+}
+function exportCodes(){
+var blob = new Blob([codesText()], {type:"text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "codes-" + PACK.id + ".txt";
+document.body.appendChild(a); a.click();
+setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove();}, 500);
+}
+function copyCodes(){ copyStr(codesText(), "码表已复制。");}
+
+/* ---------- init / routing ---------- */
+function fillHome(){
+document.title = PACK.title + " · " + PACK.subtitle + " · 灵魂测试局";
+$("home-en").textContent = PACK.en;
+$("home-title").innerHTML = esc(PACK.title) + "<br>" + esc(PACK.subtitle);
+$("home-sub").textContent = PACK.tagline;
+$("home-meta").innerHTML = PACK.meta.map(function(m){ return "<span>" + esc(m) + "</span>";}).join("");
+var how = "";
+how += "<p><b>" + esc(PACK.totalLabel) + "</b>是这份测试的总分，" + esc(PACK.totalNote) + "</p>";
+how += "<p>每道题都没有对错，凭第一感觉选最像你的那一个。做完会得到一份完整报告：总分解读、最高维度、维度雷达、维度排行、对位解读、日常表现和平衡建议。</p>";
+how += "<p>报告可以生成专属链接分享给朋友，朋友打开链接就能直接看你的报告，不需要授权码。</p>";
+$("home-how").innerHTML = how;
+}
+function route(){
+var h = location.hash || "";
+if(h.indexOf("#r=") === 0){
+try{
+var p = JSON.parse(b64d(h.slice(3)));
+if(p && p.id === PACK.id && p.s && typeof p.total === "number"){
+renderReport(p, true);
+show("v-result");
+return;
+}
+}catch(e){}
+alert("报告链接无效或已损坏。");
+}
+var q = new URLSearchParams(location.search);
+if(q.get("seller") === "1"){ goSeller(); return;}
+goHome();
+}
+(function init(){
+var cs = PACK.colors || {};
+var root = document.documentElement.style;
+Object.keys(cs).forEach(function(k){ root.setProperty("--"+k, cs[k]);});
+fillHome();
+route();
+window.addEventListener("hashchange", route);
+})();
+</script>
+</body>
+</html>
