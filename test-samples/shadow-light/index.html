@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>灵魂双面 · 暗影与光辉 · 14 维深度测试 · 灵魂测试局</title>
+<style>
+:root{
+    --bg:#14101d;
+  --bg2:#1e1830;
+  --card:#211a33;
+  --ink:#f2ecff;
+  --muted:#b9aecf;
+  --line:#3a3054;
+  --accent:#d4a94e;
+  --accent2:#8f7bd8;
+  --shadow:#8f7bd8;
+  --light:#f2c94c;
+  --btnBg:#f2ecff;
+  --btnInk:#1a1426;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+html{overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;min-height:48px;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 64px;position:relative}
+.view{display:none}
+.view.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.en{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+.brandfoot{text-align:center;margin-top:34px;font-size:12px;color:var(--muted);letter-spacing:.2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:0 30px;font-size:16px;font-weight:600;letter-spacing:.05em;min-height:52px}
+.btn-primary{background:var(--btnBg);color:var(--btnInk);width:100%}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);width:100%}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5}
+.linkbtn{background:none;border:none;color:var(--muted);font-size:14px;padding:12px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+h1{font-size:38px;line-height:1.3;font-weight:900;margin:16px 0 8px;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.5;font-weight:800;margin:0}
+h3{font-size:16px;margin:0 0 10px;letter-spacing:.1em}
+p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center}
+
+/* ---------- HOME ---------- */
+.cover{padding:52px 4px 8px;text-align:center}
+.cover .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:12.5px;color:var(--muted);letter-spacing:.12em}
+.cover .sub{color:var(--muted);font-size:15px;line-height:1.95;margin:16px auto 0;max-width:440px}
+.rule{width:56px;height:2px;background:var(--accent);margin:24px auto;opacity:.85;border-radius:2px}
+.meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta span{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px}
+.start{margin:30px auto 8px;display:flex}
+.how{margin-top:34px;text-align:left}
+.how h4{margin:0 0 8px;font-size:16px}
+.how p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+.how b{color:var(--ink)}
+.homelinks{display:flex;justify-content:center;gap:4px;margin-top:10px;flex-wrap:wrap}
+.glow{position:absolute;top:-120px;right:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 68%);opacity:.22;pointer-events:none}
+.glow2{position:absolute;top:420px;left:-140px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 68%);opacity:.14;pointer-events:none}
+
+/* ---------- AUTH ---------- */
+.authbox{padding:40px 4px 8px;text-align:center}
+.authbox h2{font-size:26px;margin:12px 0 6px}
+.codeinput{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font-size:26px;letter-spacing:.45em;text-align:center;padding:16px 10px 16px 20px;margin:22px 0 8px;text-transform:uppercase;outline:none}
+.codeinput:focus{border-color:var(--accent)}
+.codehint{font-size:12.5px;color:var(--muted);line-height:1.8}
+.err{display:none;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);color:#ff9a9a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:14px;text-align:left}
+.err.show{display:block}
+.okmsg{display:none;background:rgba(90,220,150,.1);border:1px solid rgba(90,220,150,.4);color:#8fe6b6;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:14px;text-align:left}
+.okmsg.show{display:block}
+
+/* ---------- QUIZ ---------- */
+.qtop{display:flex;align-items:center;gap:12px;padding:22px 0 4px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.qcount{font-size:13px;color:var(--muted);white-space:nowrap}
+.qround{font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.progress{flex:1;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease}
+.qcard{padding:26px 2px 0}
+.qcard h2{font-size:23px;line-height:1.6;font-weight:700;text-align:center;margin:16px 6px 8px}
+.qhint{text-align:center;font-size:13px;color:var(--muted);margin:0 0 24px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.5;min-height:56px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{background:var(--accent);color:#14101d;border-color:var(--accent);font-weight:700}
+.opt .n{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;text-align:center;line-height:19px;font-size:12px;margin-right:10px;opacity:.7}
+
+/* ---------- RESULT ---------- */
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 22px 26px;margin-top:22px;position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 70%);opacity:.25}
+.rlabel{text-align:center;font-size:13px;color:var(--muted);letter-spacing:.3em}
+.rscore{text-align:center;font-size:76px;font-weight:900;line-height:1.1;margin:10px 0 0;color:var(--accent)}
+.rscore small{font-size:22px;color:var(--muted);font-weight:400}
+.rname{text-align:center;font-size:30px;font-weight:900;margin:6px 0 2px;line-height:1.3}
+.ren{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.18em}
+.rtags{display:flex;gap:8px;justify-content:center;margin:18px 0 2px;flex-wrap:wrap}
+.rtag{border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13.5px;background:var(--bg2)}
+.rsec{border-top:1px solid var(--line);padding:20px 2px 2px;margin-top:20px;position:relative}
+.rsec h4{text-align:center;font-size:16px;margin:0 0 10px;letter-spacing:.12em}
+.rsec p{font-size:15px;line-height:2;text-align:justify}
+.rsec .dimname{font-size:15px;font-weight:800}
+.rsec .dimscore{float:right;color:var(--accent);font-weight:800}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar.light i{background:var(--light)}
+.bar.shadowbar i{background:var(--shadow)}
+.pairbox{background:var(--bg2);border-radius:14px;padding:15px 16px;margin-top:12px}
+.pairbox .pt{font-size:15px;font-weight:800;margin-bottom:4px}
+.pairbox .pt span{color:var(--muted);font-weight:400;font-size:13px}
+.pairbox p{font-size:14.5px;margin:0}
+.mrow{display:flex;gap:10px;padding:12px 0;border-top:1px dashed var(--line)}
+.mrow:first-of-type{border-top:none}
+.mrow .ml{flex:none;width:74px;font-size:13.5px;font-weight:700;color:var(--accent);padding-top:2px}
+.mrow p{flex:1;font-size:14.5px;margin:0}
+.rbtns{display:flex;flex-direction:column;gap:11px;margin-top:24px}
+.rbtns .row2{display:flex;gap:11px}
+.rbtns .row2 .btn{flex:1}
+.disclaimer{font-size:12px;color:var(--muted);line-height:1.9;text-align:center;margin-top:20px}
+canvas.radar{width:100%;max-width:420px;height:auto;display:block;margin:6px auto 0}
+.legend{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- HISTORY / SELLER ---------- */
+.hitem{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:10px}
+.hitem .ht{font-size:16px;font-weight:700}
+.hitem .hm{font-size:13px;color:var(--muted);margin-top:2px}
+table.codes{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+table.codes th,table.codes td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left}
+table.codes th{color:var(--muted);font-size:12.5px}
+code.c{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;font-size:14px}
+textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:13.5px;line-height:1.7;font-family:ui-monospace,Menlo,monospace}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0 0}
+@media(max-width:380px){h1{font-size:32px}.rscore{font-size:64px}.qcard h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="glow"></div><div class="glow2"></div>
+
+<!-- HOME -->
+<section class="view active" id="v-home">
+  <div class="cover">
+    <div class="badge">灵魂测试局 · SOUL TEST LAB</div>
+    <div class="en" id="home-en" style="margin-top:18px"></div>
+    <h1 id="home-title"></h1>
+    <div class="rule"></div>
+    <p class="sub" id="home-sub"></p>
+    <div class="meta" id="home-meta" style="margin-top:22px"></div>
+    <button class="btn btn-primary start" onclick="goAuth()">开始测试 →</button>
+    <p class="small muted center" style="margin-top:10px">需要授权码进入 · 购买后凭码作答</p>
+    <div class="homelinks">
+      <button class="linkbtn" onclick="goHistory()">查看我的历史报告</button>
+    </div>
+  </div>
+  <div class="card how">
+    <h4>这份测试怎么读</h4>
+    <div id="home-how"></div>
+  </div>
+  <div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>
+  <div class="center" style="margin-top:14px"><button class="linkbtn" onclick="goSeller()" style="font-size:12px">卖家入口</button></div>
+</section>
+
+<!-- AUTH -->
+<section class="view" id="v-auth">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Authorization</span></div>
+  <div class="authbox">
+    <div class="en">Enter Code</div>
+    <h2>输入授权码</h2>
+    <p class="muted" style="font-size:14px">授权码是购买后收到的 8 位码<br>请勿分享给他人</p>
+    <input class="codeinput" id="codeInput" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="________">
+    <p class="codehint" id="codeHint">8 位字符 · 仅含 A–Z 与 2–9（不含 I、O、1、0）</p>
+    <div class="err" id="authErr"></div>
+    <div class="okmsg" id="authOk"></div>
+    <button class="btn btn-primary" style="margin-top:20px" id="btnVerify" onclick="verifyCode()">验证并开始</button>
+    <p class="small muted center" style="margin-top:14px">验证通过后授权保存在本机，下次自动填入，<br>但每次开始仍需点一次验证。</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <div class="qtop">
+    <button class="back" id="btnBack" onclick="prevQ()" aria-label="上一题">‹</button>
+    <div class="qcount" id="qcount">1 / 42</div>
+    <div class="qround" id="qround"></div>
+    <div class="progress"><i id="qbar" style="width:2%"></i></div>
+  </div>
+  <div class="qcard">
+    <div class="en center" id="qen">Question 01</div>
+    <h2 id="qtext"></h2>
+    <p class="qhint">凭第一感觉选，最像你的那个就好</p>
+    <div class="opts" id="qopts"></div>
+  </div>
+  <p class="small muted center" style="margin-top:26px">答完自动进入下一题 · 可点左上角返回修改</p>
+</section>
+
+<!-- RESULT -->
+<section class="view" id="v-result">
+  <div id="resultBox"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="view" id="v-history">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">History</span></div>
+  <div style="padding:26px 2px 0">
+    <h2>我的历史报告</h2>
+    <p class="muted" style="font-size:14px">只保存在这台设备上，换设备或清缓存会消失。</p>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+<!-- SELLER -->
+<section class="view" id="v-seller">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Seller</span></div>
+  <div style="padding:26px 2px 0">
+    <h2>卖家视图</h2>
+    <p class="muted" style="font-size:14px">生成授权码、查看每码使用次数、导出码表。码表只存在这台设备上，导出后请自行保存。</p>
+    <div class="card" style="margin-top:16px">
+      <h3>生成授权码</h3>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input id="genCount" type="number" min="1" max="200" value="10" style="flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:16px;min-height:48px">
+        <button class="btn btn-primary" style="width:auto;padding:0 22px" onclick="genCodes()">生成</button>
+      </div>
+      <p class="small muted" style="margin-top:10px">每码默认可完成 1 次提交（做完一份报告即用完）。生成后出现在下方码表里。</p>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button class="btn btn-ghost" style="flex:1" onclick="exportCodes()">导出码表 (.txt)</button>
+        <button class="btn btn-ghost" style="flex:1" onclick="copyCodes()">复制全部</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>码表 · 使用情况</h3>
+      <div id="codeTable"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>能力边界（请如实告诉买家）</h3>
+      <p class="small muted" style="margin:0">本站是静态页，没有服务端。授权码校验、次数统计都在买家浏览器本地完成：能拦住随手转发和不懂技术的人，但懂行的人看源码就能绕过。报告链接天生公开，拿到链接就能看完整报告——这是设计如此，报告被分享等于给测试打广告。想做到服务端验码，需要另搭一个小的服务端校验服务。</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+var PACK = {"id": "shadow-light", "slug": "shadow-light", "title": "灵魂双面", "subtitle": "暗影与光辉 · 14 维深度测试", "en": "SHADOW & LIGHT", "tagline": "照一照，你的暗影有多重，光有多亮", "intro": ["每个人心里都住着两面：一面想要更多、更快、更耀眼，另一面想要安静、克制、刚刚好。这面镜子不评判你，只把两面都照出来。", "42 道日常小场景，测一测七种暗影和七种光辉在你心里的分量。没有标准答案，只有更清楚的自己。"], "meta": ["42 道题", "14 个维度", "约 6 分钟"], "totalSide": "shadow", "totalLabel": "暗影总分", "totalNote": "暗影总分是七个暗影维度的平均分，分越高，说明你心里的暗影面越活跃。", "colors": {"bg": "#14101d", "bg2": "#1e1830", "card": "#211a33", "ink": "#f2ecff", "muted": "#b9aecf", "line": "#3a3054", "accent": "#d4a94e", "accent2": "#8f7bd8", "shadow": "#8f7bd8", "light": "#f2c94c", "btnBg": "#f2ecff", "btnInk": "#1a1426"}, "likert": ["完全不符合", "不太符合", "说不准", "比较符合", "非常符合"], "dimensions": [{"id": "pride", "name": "傲慢", "en": "Pride", "side": "shadow", "pair": "humility", "blurb": "你对自己的评价往往偏高，习惯了当人群里的焦点。开会时你的意见最响，朋友夸你一句能开心半天；一旦被质疑，第一反应是对方不懂，而不是自己可能错了。", "low": "你很少把自己摆在高处，夸奖来了先想想是不是客套。低调是你的保护色，也让你偶尔错过被看见的机会。"}, {"id": "greed", "name": "贪婪", "en": "Greed", "side": "shadow", "pair": "generosity", "blurb": "想要的东西总在变多：工资涨了想涨更多，买了这个又盯上那个。你攒东西、攒机会、攒可能性，生怕一松手就少了点什么，欲望的清单永远写不完。", "low": "你对物质的欲望不算重，够用就好。钱包里多一点少一点不太影响心情，日子过得轻，也很少被“想要”牵着走。"}, {"id": "lust", "name": "色欲", "en": "Lust", "side": "shadow", "pair": "chastity", "blurb": "你对心动和身体的吸引很敏感，看到好看的人会多看两眼，暧昧的信号一点就着。欲望来得快也直接，只是常常分不清那是喜欢，还是单纯被荷尔蒙推了一把。", "low": "你对异性的吸引反应比较淡，颜值和暧昧不太能左右你的判断。比起一见钟情，你更看重相处起来舒不舒服。"}, {"id": "envy", "name": "嫉妒", "en": "Envy", "side": "shadow", "pair": "kindness", "blurb": "朋友升职、同学买房、同事被表扬，你嘴上说恭喜，心里却像被轻轻扎了一下。你会忍不住拿自己跟别人比，比赢了才安心，比输了就一整天提不起劲。", "low": "别人过得好，你大多真心替对方高兴，很少拿来跟自己较劲。你的参照系是昨天的自己，不是朋友圈里的别人。"}, {"id": "wrath", "name": "暴怒", "en": "Wrath", "side": "shadow", "pair": "patience", "blurb": "你的火气来得快，堵车、插队、被冤枉，一点就着。发火的时候话比脑子快，事后又常常后悔：明明可以好好说，怎么就吼出来了。冷静下来，又觉得刚才那通火发得真不值。", "low": "你很少真的发火，遇到糟心事第一反应是先忍一忍、想一想。脾气稳是你的优点，只是委屈也容易被你自己消化掉。"}, {"id": "gluttony", "name": "暴食", "en": "Gluttony", "side": "shadow", "pair": "temperance", "blurb": "好吃的在你面前很难有活路，奶茶要加料，夜宵要加餐，心情不好更要吃点好的。你享受吃带来的安慰，只是吃完常常又后悔：怎么又没管住嘴。", "low": "你对吃这件事比较克制，饿了才吃，吃饱就停。美食是生活的点缀，不是情绪的出口，身材和钱包都因此轻松不少。"}, {"id": "sloth", "name": "懒惰", "en": "Sloth", "side": "shadow", "pair": "diligence", "blurb": "能躺着绝不坐着，能明天绝不今天。计划表列得满满当当，执行起来却总差一口气；你不是没想法，只是启动那一下特别难，像冬天早上离开被窝。", "low": "你行动力不错，想做的事大多能立刻动手，很少拖到最后一刻。懒这个字跟你关系不大，倒是偶尔需要提醒自己停下来歇一歇。"}, {"id": "humility", "name": "谦卑", "en": "Humility", "side": "light", "pair": "pride", "blurb": "你习惯把功劳分出去一半，被夸了先说运气好、团队好。你清楚自己的分量，也清楚别人的分量，这种清醒让你在人群里很稳，也很讨人喜欢。", "low": "你不太擅长示弱，夸自己都觉得别扭，更别说主动认错。谦虚对你来说不是美德，是有点难的功课。"}, {"id": "generosity", "name": "慷慨", "en": "Generosity", "side": "light", "pair": "greed", "blurb": "你花钱请客不手软，朋友有难处也愿意搭把手。看到别人开心，你会觉得这钱花得值；分享对你来说不是损失，是让好东西翻倍的方式。", "low": "你对钱和资源看得比较紧，花出去之前总要算一算值不值。不是小气，是你更习惯先把自己照顾好。"}, {"id": "chastity", "name": "贞洁", "en": "Chastity", "side": "light", "pair": "lust", "blurb": "在感情和欲望面前，你有自己的底线。暧昧可以聊，但越界的事你会踩刹车；你相信喜欢一个人，就该把界限划清楚，而不是稀里糊涂。", "low": "你对感情里的界限感比较松，暧昧和喜欢之间的线画得不太清楚。心动来了就容易跟着走，事后再想对不对。"}, {"id": "kindness", "name": "仁爱", "en": "Kindness", "side": "light", "pair": "envy", "blurb": "你见不得别人难受，同事加班你会顺手帮一把，陌生人求助你也很难拒绝。善意对你来说是本能，不是算计，哪怕偶尔吃点小亏也不改。", "low": "你对别人的难处反应比较淡，先想想跟自己有没有关系。不是冷漠，是你习惯把善意留给真正亲近的人。"}, {"id": "patience", "name": "耐心", "en": "Patience", "side": "light", "pair": "wrath", "blurb": "排队、等回复、带新人，你都沉得住气。事情没按计划走，你先深呼吸再想办法，很少因为慢就发火；这份稳，让身边的人都愿意靠近你。", "low": "你性子比较急，等红灯都觉得漫长，事情一拖就想催。效率是你的强项，慢节奏却是你的软肋。"}, {"id": "temperance", "name": "节制", "en": "Temperance", "side": "light", "pair": "gluttony", "blurb": "你对自己的欲望管得挺严：想买的东西先放购物车冷静三天，想说的话先在脑子里过一遍。克制对你来说不是苦，是掌控感的来源。日子被你过得井井有条，很少失控。", "low": "你不太爱给自己设限，想吃就吃、想买就买，当下开心最重要。自由是你的快乐，只是钱包和体重偶尔要替你买单。"}, {"id": "diligence", "name": "勤勉", "en": "Diligence", "side": "light", "pair": "sloth", "blurb": "你做事有股韧劲，定下的目标会一步步啃下来，加班、学习、健身都不太需要别人推。别人眼里的自律，在你这儿只是日常，勤奋已经长成了习惯。", "low": "你做事讲究状态，状态好了一口气做完，状态差了就先放一放。不是不努力，是你的节奏更像波浪，一阵一阵的。"}], "questions": [{"text": "开会时我提的方案被采纳了，我会忍不住想：果然还是我最懂。", "dim": "pride", "variants": ["朋友夸我某件事做得好，我心里会想这本来就是我的水平。", "看到别人做错了我早就提醒过的事，我会有种“看吧，我就说”的得意。"]}, {"text": "别人夸我的时候，我表面上谦虚，心里其实觉得实至名归。", "dim": "pride", "variants": ["合照里我总会先看自己好不好看，好看才愿意发。", "听到别人说我厉害，我会暗暗记下来，开心好一阵子。"]}, {"text": "团队出了成绩，我总觉得自己的贡献是最大的一块。", "dim": "pride", "variants": ["别人做得比我好，我第一反应是找找对方是不是运气好。", "被指出错误时，我的第一反应是解释，而不是先听完。"]}, {"text": "工资刚涨了一点，我已经开始盘算下一次涨多少才够。", "dim": "greed", "variants": ["买到打折的东西，我反而会想：早知道多买几件囤着。", "看到限量款发售，我明明不缺，还是想抢一个放着。"]}, {"text": "抽奖、红包、优惠券，只要有机会多拿一点，我都不想错过。", "dim": "greed", "variants": ["朋友请客吃饭，我会想着下次要请回来更好的，不能欠人情。", "免费的东西，哪怕用不上，我也想先领了再说。"]}, {"text": "别人有的好东西，我总想着自己也要有一份，不能少。", "dim": "greed", "variants": ["攒钱的时候我总觉得目标要再高一点，现在的数额永远不够。", "看到同事换了新手机，我的手也会开始痒。"]}, {"text": "看到长得好看的人，我会忍不住多看几眼，心跳都快一点。", "dim": "lust", "variants": ["异性一句暧昧的话，我能琢磨半天，反复回味。", "刷到身材好的视频，我会不自觉地停下来多看一会儿。"]}, {"text": "有人对我示好，哪怕我不喜欢对方，心里也会有点暗爽。", "dim": "lust", "variants": ["恋爱里我很看重身体上的吸引，牵手拥抱的频率低了我会失落。", "暧昧对象发来晚安，我会盯着屏幕笑半天。"]}, {"text": "遇到心动的人，我会想办法多制造偶遇和单独相处的机会。", "dim": "lust", "variants": ["看到别人秀恩爱，我会幻想自己也被这样喜欢着。", "一个人独处时，我偶尔会想起某个让自己心动的人。"]}, {"text": "朋友升职加薪，我嘴上恭喜，心里却酸了一下。", "dim": "envy", "variants": ["看到同学朋友圈晒新房新车，我会忍不住拿自己比一比。", "同事被领导表扬，我会想：明明我也做了不少。"]}, {"text": "别人过得比我好，我会刷对方的朋友圈，越看越不是滋味。", "dim": "envy", "variants": ["朋友脱单了，我一边祝福一边想：怎么还不是我。", "看到同龄人已经实现的目标，我会焦虑自己是不是落后了。"]}, {"text": "别人夸另一个人比我强，我会立刻想证明自己也不差。", "dim": "envy", "variants": ["游戏里朋友段位比我高，我会偷偷多练几把想追回来。", "别人穿了件我很想要的衣服，我会有点不是滋味。"]}, {"text": "排队时有人插队，我的火一下子就上来了。", "dim": "wrath", "variants": ["开车遇到加塞的，我会忍不住按喇叭骂一句。", "外卖超时半小时，我看到骑手就想发火。"]}, {"text": "被人冤枉的时候，我根本冷静不下来，只想立刻争个对错。", "dim": "wrath", "variants": ["工作上背了不属于我的锅，我会当场就怼回去。", "朋友开玩笑过了头，我会直接翻脸。"]}, {"text": "事情一不顺，我就容易把气撒在身边最亲近的人身上。", "dim": "wrath", "variants": ["手机卡顿、电脑死机，我会气得想摔东西。", "计划被打乱，我整个人都会变得很暴躁。"]}, {"text": "明明吃饱了，看到好吃的还是想再来两口。", "dim": "gluttony", "variants": ["奶茶店路过不买一杯，我总觉得今天少了点什么。", "夜里刷到美食视频，我立刻就想点外卖。"]}, {"text": "心情不好的时候，我第一反应就是吃点好的安慰自己。", "dim": "gluttony", "variants": ["聚餐时我总是吃得最多的那个，筷子停不下来。", "买零食我一买就是一大包，拆开就停不下来。"]}, {"text": "减肥的念头每天都有，但好吃的摆在面前，我总是先吃再说。", "dim": "gluttony", "variants": ["自助餐我一定要吃回本，扶墙进扶墙出才过瘾。", "别人请我吃大餐，我会放开吃，完全不想克制。"]}, {"text": "闹钟响了，我总要再赖五分钟，结果常常差点迟到。", "dim": "sloth", "variants": ["周末的计划永远是躺着刷手机，一天就这么过去了。", "家务能拖就拖，拖到实在看不下去才动手。"]}, {"text": "事情不到最后一刻，我根本不想动手，总觉得还有时间。", "dim": "sloth", "variants": ["健身卡办了半年，去了不到五次，钱白白打了水漂。", "要学的东西收藏了一堆，点开看的没几个。"]}, {"text": "能坐着绝不站着，能躺着绝不坐着，动一动都觉得累。", "dim": "sloth", "variants": ["下班回家第一件事就是瘫在沙发上，什么都不想干。", "走路能打车绝不走，能电梯绝不爬楼梯。"]}, {"text": "被夸奖的时候，我第一反应是说“没有没有，都是大家的功劳”。", "dim": "humility", "variants": ["做出了成绩，我会先想到帮助过我的人，而不是自己多厉害。", "别人请教我问题，我会先说自己也还在学。"]}, {"text": "我知道自己有短板，愿意承认，也愿意向比我强的人请教。", "dim": "humility", "variants": ["犯错了，我会先认错，再想办法补救，而不是找借口。", "看到比我优秀的人，我第一反应是学习，不是嫉妒。"]}, {"text": "拿奖、升职这种好事，我更愿意低调一点，不想太张扬。", "dim": "humility", "variants": ["朋友夸我厉害，我会把话题转开，不想一直被夸。", "我觉得自己只是运气好，换别人来也能做好。"]}, {"text": "朋友手头紧，我会主动借钱或者请吃饭，不太计较还不还。", "dim": "generosity", "variants": ["看到喜欢的东西，我会先想到买给朋友家人分享，而不是自己独享。", "聚餐买单，我常常抢着付，觉得大家开心最重要。"]}, {"text": "别人向我求助，我很少拒绝，能帮就帮一把。", "dim": "generosity", "variants": ["同事忙不过来，我会主动分担一点，哪怕不是我的活。", "看到路边有人需要帮助，我会停下来搭把手。"]}, {"text": "发了奖金，我第一反应是请身边的人吃顿好的，一起开心。", "dim": "generosity", "variants": ["好东西我愿意分享，好吃的、好用的都想推荐给朋友。", "朋友过生日，我会认真挑礼物，不在乎花多少钱。"]}, {"text": "有对象的时候，异性的暧昧我会主动保持距离。", "dim": "chastity", "variants": ["别人对我示好而我有对象，我会直接说清楚，不给对方留念想。", "夜里收到暧昧消息，我会选择不回，而不是聊下去。"]}, {"text": "感情里我觉得界限很重要，什么能做、什么不能做，心里有条线。", "dim": "chastity", "variants": ["单身的时候我也不会随便暧昧，喜欢才开始，不喜欢就说清楚。", "朋友之间过分亲密的玩笑，我会觉得不舒服，会划清界限。"]}, {"text": "面对诱惑，我会先想想自己的底线，而不是先想有多刺激。", "dim": "chastity", "variants": ["有人暗示可以进一步发展，我会先冷静下来想想值不值得。", "喝多了的时候，我反而会更注意分寸，不让自己失态。"]}, {"text": "看到别人难受，我会忍不住想安慰一句、帮一把。", "dim": "kindness", "variants": ["同事加班到很晚，我会顺手帮他带份饭。", "朋友失恋了，我会陪他聊到半夜，哪怕自己也很困。"]}, {"text": "陌生人向我问路或者求助，我一般都会停下来帮忙。", "dim": "kindness", "variants": ["看到有人拎着重物，我会主动搭把手。", "排队时看到老人小孩，我会让他们先走。"]}, {"text": "别人做错了事，我更愿意先理解对方，而不是先指责。", "dim": "kindness", "variants": ["朋友迟到了，我会先问是不是路上出了什么事。", "看到网上有人被骂，我会想他是不是也有难处。"]}, {"text": "排队很久我也能等着，刷刷手机就过去了，不太会烦躁。", "dim": "patience", "variants": ["等外卖等了很久，我会先看看进度，而不是立刻催单。", "开会拖堂，我也能坐得住，不会一直看表。"]}, {"text": "教别人东西，我可以一遍一遍讲，直到对方学会为止。", "dim": "patience", "variants": ["带新人做事，我宁愿多花点时间，也不愿意发火。", "朋友反复问同一个问题，我还是会耐心回答。"]}, {"text": "事情没按计划走，我会先深呼吸，再慢慢想办法。", "dim": "patience", "variants": ["计划被打乱，我会先接受现实，再重新安排。", "等一个很久没回的消息，我也能沉住气不一直催。"]}, {"text": "想买的东西，我会先放进购物车，过几天还想要再买。", "dim": "temperance", "variants": ["看到打折促销，我会先问自己是不是真的需要。", "奶茶想喝的时候，我会想想今天已经喝过一杯了。"]}, {"text": "想说的话，我会先在脑子里过一遍，再决定说不说。", "dim": "temperance", "variants": ["生气的时候，我会先忍一忍，等冷静了再开口。", "朋友圈发之前，我会想想这条发出去合不合适。"]}, {"text": "吃东西我会控制分量，吃到七分饱就停下来。", "dim": "temperance", "variants": ["熬夜追剧，我会给自己定个时间，到了就关掉。", "玩游戏我会定闹钟，时间到了就放下手机。"]}, {"text": "定下的目标，我会每天做一点，雷打不动地推进。", "dim": "diligence", "variants": ["早上起床，我会先把今天最重要的事列出来，一件件做完。", "工作再忙，我也会抽时间学习新东西。"]}, {"text": "别人休息的时候，我常常还在默默努力，不想掉队。", "dim": "diligence", "variants": ["健身、读书、存钱，这些事我一旦开始就很难停下来。", "遇到难啃的任务，我会拆成小块，一块一块啃下来。"]}, {"text": "我做事不太需要别人催，自己就会把事情做到位。", "dim": "diligence", "variants": ["答应别人的事，我一定会做到，做不到也会提前说。", "周末我也会早起，把计划好的事一件件落实。"]}], "bands": [{"min": 75, "name": "暗夜行者", "text": "你心里的暗影面相当活跃，欲望和情绪的音量都开得很大。想要的东西很多，火气也来得很快，快乐和后悔常常前后脚到。你不是坏人，只是内心的拉力赛格外激烈，学会踩刹车，会比一味加速更划算。"}, {"min": 60, "name": "明暗交界", "text": "你的暗影和光辉处在拉锯状态，有时冲动占上风，有时理智能拉回来。想要、想吃、想发火的时候不少，但事后大多能意识到、能收住。你的关键课题不是压住暗影，而是别让它在你最累的时候偷偷做主。"}, {"min": 45, "name": "微光守夜人", "text": "你的暗影面处于中等偏低水平，欲望和情绪大多在可控范围内。偶尔也会贪心、也会上火，但很快就能把自己拉回来。你活得比较稳，只是别忘了偶尔放纵一下，生活也需要一点不讲道理的快乐。"}, {"min": 0, "name": "清晨之光", "text": "你的暗影面很安静，克制和温和是你的底色。欲望来得慢、去得快，情绪也很少失控，身边的人跟你相处都很舒服。唯一要提醒的是：别把所有感受都压下去，偶尔为自己争取一次，也是对自己的温柔。"}], "pairs": [{"a": "pride", "b": "humility", "title": "傲慢 × 谦卑", "text": "这两面在你心里拔河：想被看见，又怕太张扬。你的自信是真的，但只有配上谦卑才耐看；当你愿意把功劳分出去一半，别人反而会把你记得更牢。"}, {"a": "greed", "b": "generosity", "title": "贪婪 × 慷慨", "text": "想要更多和愿意分享，在你身上轮流做主。钱和机会攥得越紧越焦虑，反倒是花出去、分享出去的那一刻最轻松。试着把“我还要”换成“我可以给”，心会宽很多。"}, {"a": "lust", "b": "chastity", "title": "色欲 × 贞洁", "text": "心动来得快，底线也划得清，这组对位决定了你在感情里的样子。吸引力不是错，关键是心动之后你怎么做：是跟着感觉走，还是先问问自己到底想要什么。"}, {"a": "envy", "b": "kindness", "title": "嫉妒 × 仁爱", "text": "别人过得好，你是先酸一下还是先替对方高兴，藏着你对自己的满意度。比较心越重，善意越难流出来；当你开始真心祝福别人，好运气也会更愿意靠近你。"}, {"a": "wrath", "b": "patience", "title": "暴怒 × 耐心", "text": "你的火气和耐心像一对冤家，一个负责点火，一个负责灭火。发火的那一刻最爽，收拾残局的时候最累；多给耐心三秒钟，很多话就不用说了。"}, {"a": "gluttony", "b": "temperance", "title": "暴食 × 节制", "text": "吃这件事最能看出你的自控力：想吃和停下之间，隔着一个深呼吸。节制不是不享受，而是让享受留在刚刚好的位置，吃完不后悔，才是真的吃爽了。"}, {"a": "sloth", "b": "diligence", "title": "懒惰 × 勤勉", "text": "躺平的快乐和行动的成就感，你两边都想要。其实不用二选一：把大目标拆成每天五分钟的小事，懒劲还没反应过来，你已经做完了。这就是你的解法。"}], "matrices": [{"title": "触发因素矩阵", "rows": [{"label": "被夸奖时", "dim": "pride", "text": "一被夸就飘，觉得自己确实比别人强一截，尾巴都快翘上天了。，一不留神就上头。"}, {"label": "看到好物", "dim": "greed", "text": "好东西一出现就想要，购物车越加越满，总觉得还能再囤一点。，一不留神就上头。"}, {"label": "遇到心动", "dim": "lust", "text": "心动对象一出现，注意力全被吸走，别的什么都顾不上了。，一不留神就上头。"}, {"label": "刷朋友圈", "dim": "envy", "text": "别人一晒好生活，比较心立刻冒出来，越刷越觉得自己落后了。，一不留神就上头。"}, {"label": "被人冤枉", "dim": "wrath", "text": "被误会、背黑锅的时候，火气瞬间冲到顶点，根本压不住。，一不留神就上头。"}, {"label": "深夜刷美食", "dim": "gluttony", "text": "夜里刷到吃的视频，食欲立刻被点燃，忍不住就想点外卖。，一不留神就上头。"}, {"label": "周末早晨", "dim": "sloth", "text": "周末一睁眼，躺平的念头就占了上风，起床都像在打仗。，一不留神就上头。"}]}, {"title": "光辉护盾矩阵", "rows": [{"label": "被夸奖时", "dim": "humility", "text": "先想想别人的功劳，飘起来的心就落回了地面，稳稳的。，这就是你的护盾。"}, {"label": "手头宽裕", "dim": "generosity", "text": "手头宽裕的时候，把好东西分享出去，反而更开心。，这就是你的护盾。"}, {"label": "面对诱惑", "dim": "chastity", "text": "面对诱惑先想想自己的底线，冲动就慢了半拍。，这就是你的护盾。"}, {"label": "看到难处", "dim": "kindness", "text": "别人的难处一出现，善意就先一步行动，根本不用多想。，这就是你的护盾。"}, {"label": "事情拖延", "dim": "patience", "text": "事情拖延就深呼吸三次，急躁立刻被按了暂停键。，这就是你的护盾。"}, {"label": "想买想吃", "dim": "temperance", "text": "想买想吃先冷静三天，是不是真需要，三天后就清楚了。，这就是你的护盾。"}, {"label": "目标在前", "dim": "diligence", "text": "目标在前就把大目标拆成小步，每天做一点就够了。，这就是你的护盾。"}]}], "daily": [{"title": "在工作里", "text": "开会时你想抢话、想表现，升职加薪的消息一来比较心就上线。建议把“我要赢”换成“我要做好这件事”，同事会更愿意跟你配合。"}, {"title": "朋友间", "text": "朋友过得好你嘴上祝福、心里较劲，聚餐买单又大方得很。你的善意是真的，比较心也是真的，朋友们其实都看在眼里。"}, {"title": "恋爱里", "text": "心动来得快，底线也还算清楚，只是吃醋和发火常常比表白先到。恋爱里最加分的是耐心，不是你赢了多少次吵架。"}, {"title": "独处时", "text": "一个人待着，你最容易放纵：夜宵、刷手机、赖床全来了。独处不是放纵的借口，留一点时间给真正想做的事，夜里会睡得更踏实。"}], "suggestions": [{"title": "发火前数三秒", "text": "下次火气上来，先在心里数三秒再开口。这三秒足够让很多伤人的话胎死腹中，事后你会庆幸自己没说出口。，这招屡试不爽。"}, {"title": "购物车冷静三天", "text": "想买的东西先放进购物车，三天后还想要再下单。大部分冲动消费撑不过三天，省下的钱够你请朋友吃顿好的。，冲动消费最怕的就是等一等。"}, {"title": "每天夸一个人", "text": "每天真心夸一个人，不用多，一句就够。把注意力从“我比别人差”转到“别人哪里好”，比较心会慢慢变轻。，善意是会传染的。"}, {"title": "五分钟启动法", "text": "不想做的事，先只做五分钟。五分钟后想停就停，大多数时候你会发现：原来启动才是最难的那一步。，先开始，再谈完美。"}], "tags": ["灵魂双面", "暗影测试", "七宗罪测试", "人格测试", "心理测试", "自我探索", "暗影与光辉", "性格分析", "深度测试", "灵魂测试局"], "quote": "看见自己的暗影，不是为了害怕它，而是为了不再被它牵着走。", "disclaimer": "这是一份自我探索测试，并非经过验证的心理测量，结果仅供娱乐与自我参考。", "roundSize": 7};
+var DEMO_CODES = ["J9HK7NAQ", "V9PZB3U3", "WVBYULGL"];
+var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+var LS = function(k){ return "soulab:" + PACK.id + ":" + k;};
+
+function $(id){ return document.getElementById(id);}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function lsGet(k, d){ try{ var v = localStorage.getItem(LS(k)); return v? JSON.parse(v): d;}catch(e){ return d;}}
+function lsSet(k, v){ try{ localStorage.setItem(LS(k), JSON.stringify(v));}catch(e){}}
+function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function b64d(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "="; return decodeURIComponent(escape(atob(s)));}
+function randFrom(alphabet, n){ var out=""; var a=new Uint8Array(n); (window.crypto||{}).getRandomValues? crypto.getRandomValues(a): a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256)}); for(var i=0;i<n;i++) out += alphabet[a[i] % alphabet.length]; return out;}
+function randCode(){ return randFrom(ALPHABET, 8);}
+function randToken(){ return randFrom(ALPHABET, 16);}
+
+/* ---------- code table ---------- */
+function allCodes(){
+var gen = lsGet("codes", []);
+return DEMO_CODES.map(function(c){ return {code:c, maxUses:1, demo:true};})
+.concat(gen.map(function(c){ return {code:c, maxUses:1, demo:false};}));
+}
+function usageMap(){ return lsGet("usage", {});}
+function codeStatus(code){
+var found = null;
+allCodes().forEach(function(c){ if(c.code === code) found = c;});
+if(!found) return {ok:false, reason:"notfound"};
+var used = usageMap()[code] || 0;
+if(used >= found.maxUses) return {ok:false, reason:"usedup", used:used, max:found.maxUses};
+return {ok:true, used:used, max:found.maxUses};
+}
+function fmtCheck(code){
+if(!code || code.length!== 8) return "授权码是 8 位，请检查位数。";
+for(var i=0;i<code.length;i++) if(ALPHABET.indexOf(code[i]) < 0)
+return "授权码含无效字符（不支持 I、O、1、0），请核对。";
+return null;
+}
+
+/* ---------- views ---------- */
+function show(id){
+document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active");});
+$(id).classList.add("active");
+window.scrollTo({top:0});
+}
+function goHome(){ show("v-home");}
+function goAuth(){
+show("v-auth");
+var saved = lsGet("authcode", "");
+if(saved) $("codeInput").value = saved;
+$("authErr").classList.remove("show");
+$("authOk").classList.remove("show");
+setTimeout(function(){ $("codeInput").focus();}, 300);
+}
+function goHistory(){ renderHistory(); show("v-history");}
+function goSeller(){ renderSeller(); show("v-seller");}
+
+function verifyCode(){
+var raw = $("codeInput").value || "";
+var code = raw.trim().toUpperCase().replace(/[\s-]+/g, "");
+$("codeInput").value = code;
+var err = $("authErr"), ok = $("authOk");
+err.classList.remove("show"); ok.classList.remove("show");
+var f = fmtCheck(code);
+if(f){ err.textContent = f; err.classList.add("show"); return;}
+var st = codeStatus(code);
+if(!st.ok && st.reason === "notfound"){ err.textContent = "授权码无效：这个码不在本测试的码表里，请核对后重试。"; err.classList.add("show"); return;}
+if(!st.ok && st.reason === "usedup"){ err.textContent = "这个授权码已用完（已完成 " + st.used + " / " + st.max + " 次），请用新的授权码。"; err.classList.add("show"); return;}
+lsSet("authcode", code);
+window.__activeCode = code;
+ok.textContent = "验证成功，授权已保存到本机。正在进入测试…";
+ok.classList.add("show");
+setTimeout(startQuiz, 450);
+}
+
+/* ---------- quiz ---------- */
+var sessionQs = [], answers = [], cur = 0;
+function pickVariant(q){
+if(q.variants && q.variants.length){
+var pool = [q.text].concat(q.variants);
+return pool[Math.floor(Math.random() * pool.length)];
+}
+return q.text;
+}
+function startQuiz(){
+sessionQs = PACK.questions.map(function(q){ return {dim:q.dim, text:pickVariant(q)};});
+answers = new Array(sessionQs.length).fill(0);
+cur = 0;
+renderQ();
+show("v-quiz");
+}
+function dimOf(q){ for(var i=0;i<PACK.dimensions.length;i++) if(PACK.dimensions[i].id === q.dim) return PACK.dimensions[i]; return null;}
+function renderQ(){
+var q = sessionQs[cur];
+$("qcount").textContent = (cur+1) + " / " + sessionQs.length;
+$("qbar").style.width = ((cur+1)/sessionQs.length*100) + "%";
+$("qen").textContent = "Question " + String(cur+1).padStart(2,"0");
+$("qtext").textContent = q.text;
+$("btnBack").style.visibility = cur === 0? "hidden": "visible";
+var d = dimOf(q);
+if(PACK.roundSize){
+var r = Math.floor(cur / PACK.roundSize) + 1;
+var side = d && d.side === "shadow"? "暗影": (d && d.side === "light"? "光辉": "");
+$("qround").textContent = side? ("第 " + r + " 轮 · " + side): ("第 " + r + " 轮");
+} else {
+$("qround").textContent = d? d.name: "";
+}
+var box = $("qopts"); box.innerHTML = "";
+PACK.likert.forEach(function(label, i){
+var b = document.createElement("button");
+b.className = "opt" + (answers[cur] === i+1? " sel": "");
+b.innerHTML = '<span class="n">' + (i+1) + '</span>' + esc(label);
+b.onclick = function(){ pick(i+1, b);};
+box.appendChild(b);
+});
+}
+function pick(v, btn){
+btn.classList.add("sel");
+answers[cur] = v;
+setTimeout(function(){
+if(cur < sessionQs.length - 1){ cur++; renderQ();}
+else finish();
+}, 200);
+}
+function prevQ(){ if(cur > 0){ cur--; renderQ();}}
+
+/* ---------- scoring ---------- */
+function computeScores(){
+var scores = {};
+PACK.dimensions.forEach(function(d){
+var vals = [];
+sessionQs.forEach(function(q, i){ if(q.dim === d.id && answers[i]) vals.push(answers[i]);});
+var mean = vals.length? vals.reduce(function(a,b){return a+b;},0) / vals.length: 3;
+scores[d.id] = Math.round(20 + (mean - 1) * 20);
+});
+var pool = PACK.dimensions.filter(function(d){
+return PACK.totalSide === "shadow"? d.side === "shadow": true;
+});
+var total = Math.round(pool.reduce(function(a,d){ return a + scores[d.id];}, 0) / pool.length);
+return {scores:scores, total:total};
+}
+function bandFor(total){
+for(var i=0;i<PACK.bands.length;i++) if(total >= PACK.bands[i].min) return PACK.bands[i];
+return PACK.bands[PACK.bands.length-1];
+}
+
+function finish(){
+var r = computeScores();
+var band = bandFor(r.total);
+var token = randToken();
+var payload = {v:1, id:PACK.id, t:token, s:r.scores, total:r.total, band:band.name, d:new Date().toISOString().slice(0,10)};
+var hash = "#r=" + b64e(JSON.stringify(payload));
+/* burn one use of the active code */
+if(window.__activeCode){
+var u = usageMap(); u[window.__activeCode] = (u[window.__activeCode] || 0) + 1; lsSet("usage", u);
+}
+/* save history */
+var h = lsGet("history", []);
+h.unshift({token:token, total:r.total, band:band.name, date:payload.d, hash:hash});
+lsSet("history", h.slice(0, 20));
+history.replaceState(null, "", location.pathname + location.search + hash);
+renderReport(payload, false);
+show("v-result");
+}
+
+/* ---------- report ---------- */
+function sortedDims(scores){
+return PACK.dimensions.slice().sort(function(a,b){ return scores[b.id] - scores[a.id];});
+}
+function pickTags(total){
+var tags = PACK.tags || [];
+if(!tags.length) return [];
+var out = [], seen = {};
+for(var i=0; i<3 && out.length < tags.length; i++){
+var idx = (total + i*5 + i*i) % tags.length;
+if(!seen[idx]){ seen[idx]=1; out.push(tags[idx]);}
+}
+return out;
+}
+function reportText(p){
+var s = sortedDims(p.s), band = bandFor(p.total);
+var lines = [];
+lines.push("");
+lines.push(PACK.totalLabel + "：" + p.total + " 分 · " + band.name);
+lines.push("最高维度：" + s[0].name + " " + p.s[s[0].id] + " 分");
+lines.push("次高维度：" + s[1].name + " " + p.s[s[1].id] + " 分");
+lines.push("—— 灵魂测试局");
+return lines.join("\n");
+}
+function renderReport(p, fromHash){
+var band = bandFor(p.total);
+var s = sortedDims(p.s);
+var top = s[0], second = s[1];
+var tags = pickTags(p.total);
+var url = location.href.split("#")[0] + "#r=" + b64e(JSON.stringify(p));
+var html = "";
+html += '<div class="rcard"><div class="rlabel">' + esc(PACK.totalLabel) + '</div>';
+html += '<div class="rscore">' + p.total + '<small> / 100</small></div>';
+html += '<div class="rname">' + esc(band.name) + '</div><div class="ren">' + esc(PACK.en) + '</div>';
+html += '<div class="rtags">' + tags.map(function(t){ return '<span class="rtag">' + esc(t) + '</span>';}).join("") + '</div>';
+html += '<div class="rsec"><h4>主导倾向</h4><p>' + esc(band.text) + '</p></div>';
+html += '<div class="rsec"><h4>最高维度 · ' + esc(top.name) + ' ' + p.s[top.id] + ' 分</h4><p>' + esc(top.blurb) + '</p></div>';
+html += '<div class="rsec"><h4>次高维度 · ' + esc(second.name) + ' ' + p.s[second.id] + ' 分</h4><p>' + esc(second.blurb) + '</p></div>';
+html += '<div class="rsec"><h4>维度雷达</h4><canvas class="radar" id="radarCv" width="420" height="420"></canvas>';
+html += '<div class="legend"><span><i style="background:var(--accent)"></i>你的得分</span><span><i style="background:var(--line)"></i>满分 100</span></div></div>';
+html += '<div class="rsec"><h4>维度排行</h4>';
+s.forEach(function(d){
+var cls = d.side === "light"? "light": (d.side === "shadow"? "shadowbar": "");
+html += '<div><span class="dimname">' + esc(d.name) + '</span><span class="dimscore">' + p.s[d.id] + '</span><div class="bar ' + cls + '"><i style="width:' + p.s[d.id] + '%"></i></div></div>';
+});
+html += '</div>';
+if(PACK.pairs && PACK.pairs.length){
+html += '<div class="rsec"><h4>对位解读</h4>';
+PACK.pairs.forEach(function(pr){
+var a = dimOf({dim:pr.a}), b = dimOf({dim:pr.b});
+html += '<div class="pairbox"><div class="pt">' + esc(pr.title) + ' <span>' + (a?esc(a.name):"") + ' ' + p.s[pr.a] + ' · ' + (b?esc(b.name):"") + ' ' + p.s[pr.b] + '</span></div><p>' + esc(pr.text) + '</p></div>';
+});
+html += '</div>';
+}
+(PACK.matrices || []).forEach(function(m){
+html += '<div class="rsec"><h4>' + esc(m.title) + '</h4>';
+m.rows.forEach(function(row){
+html += '<div class="mrow"><div class="ml">' + esc(row.label) + '</div><p>' + esc(row.text) + '</p></div>';
+});
+html += '</div>';
+});
+if(PACK.daily && PACK.daily.length){
+html += '<div class="rsec"><h4>日常里的你</h4>';
+PACK.daily.forEach(function(d){ html += '<div class="pairbox"><div class="pt">' + esc(d.title) + '</div><p>' + esc(d.text) + '</p></div>';});
+html += '</div>';
+}
+if(PACK.suggestions && PACK.suggestions.length){
+html += '<div class="rsec"><h4>平衡建议</h4>';
+PACK.suggestions.forEach(function(g){ html += '<div class="pairbox"><div class="pt">' + esc(g.title) + '</div><p>' + esc(g.text) + '</p></div>';});
+html += '</div>';
+}
+html += '<div class="rsec"><h4>写在最后</h4><p style="text-align:center">' + esc(PACK.quote) + '</p></div>';
+html += '</div>';
+html += '<div class="rbtns"><div class="row2"><button class="btn btn-ghost" onclick="copyText()">复制结果</button><button class="btn btn-ghost" onclick="copyLink()">复制报告链接</button></div>';
+html += '<button class="btn btn-primary" onclick="goAuth()">再测一次</button>';
+html += '<button class="btn btn-ghost" onclick="goHome()">回到封面</button></div>';
+html += '<p class="disclaimer">' + esc(PACK.disclaimer) + '<br>报告链接公开，拿到链接即可查看完整报告。</p>';
+html += '<div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>';
+$("resultBox").innerHTML = html;
+window.__reportPayload = p;
+window.__reportUrl = url;
+requestAnimationFrame(function(){ drawRadar(p.s);});
+}
+function drawRadar(scores){
+var cv = $("radarCv"); if(!cv) return;
+var ctx = cv.getContext("2d");
+var W = 420, C = 210, R = 148;
+ctx.clearRect(0, 0, W, W);
+ctx.strokeStyle = "rgba(160,150,190,.28)"; ctx.fillStyle = "#b9aecf";
+ctx.lineWidth = 1;
+var n = PACK.dimensions.length;
+[0.25, 0.5, 0.75, 1].forEach(function(f){
+ctx.beginPath();
+for(var i=0;i<n;i++){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var x = C + Math.cos(a)*R*f, y = C + Math.sin(a)*R*f;
+i===0? ctx.moveTo(x,y): ctx.lineTo(x,y);
+}
+ctx.closePath(); ctx.stroke();
+});
+for(var i=0;i<n;i++){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+ctx.beginPath(); ctx.moveTo(C, C); ctx.lineTo(C + Math.cos(a)*R, C + Math.sin(a)*R); ctx.stroke();
+}
+/* polygon */
+ctx.beginPath();
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var r = (scores[d.id] / 100) * R;
+var x = C + Math.cos(a)*r, y = C + Math.sin(a)*r;
+i===0? ctx.moveTo(x,y): ctx.lineTo(x,y);
+});
+ctx.closePath();
+ctx.fillStyle = "rgba(212,169,78,.28)"; ctx.fill();
+ctx.strokeStyle = "#d4a94e"; ctx.lineWidth = 2; ctx.stroke();
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var r = (scores[d.id] / 100) * R;
+ctx.beginPath(); ctx.arc(C + Math.cos(a)*r, C + Math.sin(a)*r, 3.5, 0, 7); ctx.fillStyle = "#d4a94e"; ctx.fill();
+});
+/* labels */
+ctx.font = "12px sans-serif"; ctx.fillStyle = "#cfc6e2";
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var x = C + Math.cos(a)*(R+20), y = C + Math.sin(a)*(R+20);
+ctx.textAlign = Math.cos(a) > 0.3? "left": (Math.cos(a) < -0.3? "right": "center");
+ctx.textBaseline = "middle";
+ctx.fillText(d.name, x, y);
+});
+}
+function copyText(){
+var t = reportText(window.__reportPayload || {s:{}, total:0});
+copyStr(t, "结果已复制，去分享吧。");
+}
+function copyLink(){
+copyStr(window.__reportUrl || location.href, "报告链接已复制，任何人打开都能看。");
+}
+function copyStr(t, msg){
+function done(){ alert(msg);}
+if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ fallback();});}
+else fallback();
+function fallback(){
+var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy"); done();}catch(e){ alert("复制失败，请长按手动复制。");}
+document.body.removeChild(ta);
+}
+}
+
+/* ---------- history ---------- */
+function renderHistory(){
+var h = lsGet("history", []);
+var box = $("historyList");
+if(!h.length){ box.innerHTML = '<p class="muted" style="margin-top:16px">还没有历史报告。做完一份测试后，报告会自动出现在这里。</p>'; return;}
+box.innerHTML = "";
+h.forEach(function(it){
+var b = document.createElement("button");
+b.className = "hitem";
+b.innerHTML = '<div class="ht">' + esc(PACK.title) + ' · ' + esc(it.band) + '</div><div class="hm">' + esc(PACK.totalLabel) + ' ' + it.total + ' 分 · ' + esc(it.date) + ' · 编号 ' + esc(it.token.slice(0,8)) + '</div>';
+b.onclick = function(){ location.hash = it.hash;};
+box.appendChild(b);
+});
+}
+
+/* ---------- seller ---------- */
+function renderSeller(){
+var codes = allCodes(), u = usageMap();
+var html = '<table class="codes"><tr><th>授权码</th><th>来源</th><th>已用 / 上限</th><th>状态</th></tr>';
+codes.forEach(function(c){
+var used = u[c.code] || 0;
+var st = used >= c.maxUses? "已用完": "可用";
+html += '<tr><td><code class="c">' + esc(c.code) + '</code></td><td>' + (c.demo? "预置演示": "本机生成") + '</td><td>' + used + ' / ' + c.maxUses + '</td><td>' + st + '</td></tr>';
+});
+html += '</table><p class="small muted" style="margin-top:10px">共 ' + codes.length + ' 个码。预置演示码可直接用于测试购买流程。</p>';
+$("codeTable").innerHTML = html;
+}
+function genCodes(){
+var n = parseInt($("genCount").value || "10", 10);
+if(!(n >= 1 && n <= 200)){ alert("一次生成 1–200 个。"); return;}
+var gen = lsGet("codes", []), have = {};
+allCodes().forEach(function(c){ have[c.code] = 1;});
+var made = 0, guard = 0;
+while(made < n && guard < n*50){ guard++; var c = randCode(); if(!have[c]){ have[c]=1; gen.push(c); made++;}}
+lsSet("codes", gen);
+renderSeller();
+alert("已生成 " + made + " 个授权码。");
+}
+function codesText(){
+var u = usageMap();
+return allCodes().map(function(c){ return c.code + "\t已用 " + (u[c.code]||0) + "/" + c.maxUses;}).join("\n");
+}
+function exportCodes(){
+var blob = new Blob([codesText()], {type:"text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "codes-" + PACK.id + ".txt";
+document.body.appendChild(a); a.click();
+setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove();}, 500);
+}
+function copyCodes(){ copyStr(codesText(), "码表已复制。");}
+
+/* ---------- init / routing ---------- */
+function fillHome(){
+document.title = PACK.title + " · " + PACK.subtitle + " · 灵魂测试局";
+$("home-en").textContent = PACK.en;
+$("home-title").innerHTML = esc(PACK.title) + "<br>" + esc(PACK.subtitle);
+$("home-sub").textContent = PACK.tagline;
+$("home-meta").innerHTML = PACK.meta.map(function(m){ return "<span>" + esc(m) + "</span>";}).join("");
+var how = "";
+how += "<p><b>" + esc(PACK.totalLabel) + "</b>是这份测试的总分，" + esc(PACK.totalNote) + "</p>";
+how += "<p>每道题都没有对错，凭第一感觉选最像你的那一个。做完会得到一份完整报告：总分解读、最高维度、维度雷达、维度排行、对位解读、日常表现和平衡建议。</p>";
+how += "<p>报告可以生成专属链接分享给朋友，朋友打开链接就能直接看你的报告，不需要授权码。</p>";
+$("home-how").innerHTML = how;
+}
+function route(){
+var h = location.hash || "";
+if(h.indexOf("#r=") === 0){
+try{
+var p = JSON.parse(b64d(h.slice(3)));
+if(p && p.id === PACK.id && p.s && typeof p.total === "number"){
+renderReport(p, true);
+show("v-result");
+return;
+}
+}catch(e){}
+alert("报告链接无效或已损坏。");
+}
+var q = new URLSearchParams(location.search);
+if(q.get("seller") === "1"){ goSeller(); return;}
+goHome();
+}
+(function init(){
+var cs = PACK.colors || {};
+var root = document.documentElement.style;
+Object.keys(cs).forEach(function(k){ root.setProperty("--"+k, cs[k]);});
+fillHome();
+route();
+window.addEventListener("hashchange", route);
+})();
+</script>
+</body>
+</html>
