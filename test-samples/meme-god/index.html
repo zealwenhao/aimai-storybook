@@ -179,6 +179,7 @@ textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid 
     <h2 id="qtext"></h2>
     <p class="qhint">凭第一感觉选，最像你的那个就好</p>
     <div class="opts" id="qopts"></div>
+    <div class="err" id="quizErr"></div>
   </div>
   <p class="small muted center" style="margin-top:26px">答完自动进入下一题 · 可点左上角返回修改</p>
 </section>
@@ -224,7 +225,7 @@ function goHome(){ show("v-home");}
 function goHistory(){ renderHistory(); show("v-history");}
 
 /* ---------- quiz ---------- */
-var sessionQs = [], answers = [], cur = 0;
+var sessionQs = [], answers = [], cur = 0, advancing = false;
 function pickVariant(q){
 if(q.variants && q.variants.length){
 var pool = [q.text].concat(q.variants);
@@ -265,29 +266,51 @@ box.appendChild(b);
 });
 }
 function pick(v, btn){
-btn.classList.add("sel");
+/* 答案同步落盘（在切题之前），再排队切题。advancing 锁保证 200ms 内
+   再怎么连点也只排一次切题——否则每次点击都排一个 setTimeout，
+   连点会多前进几题、中间的题一题都没登记。 */
 answers[cur] = v;
+$("quizErr").classList.remove("show");
+var box = $("qopts");
+Array.prototype.forEach.call(box.querySelectorAll(".opt"), function(o){ o.classList.remove("sel"); });
+btn.classList.add("sel");
+if(advancing) return;
+advancing = true;
 setTimeout(function(){
+advancing = false;
 if(cur < sessionQs.length - 1){ cur++; renderQ();}
 else finish();
 }, 200);
 }
-function prevQ(){ if(cur > 0){ cur--; renderQ();}}
+function prevQ(){ if(advancing) return; if(cur > 0){ cur--; renderQ();}}
 
 /* ---------- scoring ---------- */
+/* 维度分数 20–100；60 是量表中点（全选“说不准”正好 60 分），也是总分档位的
+   边界。60 分及以上用高分文案 blurb，60 分以下用低分文案 low。
+   维度一题都没答时分数记 null（缺失），绝不悄悄按 60 分计入。 */
 function computeScores(){
-var scores = {};
+var scores = {}, missing = [];
 PACK.dimensions.forEach(function(d){
 var vals = [];
 sessionQs.forEach(function(q, i){ if(q.dim === d.id && answers[i]) vals.push(answers[i]);});
-var mean = vals.length? vals.reduce(function(a,b){return a+b;},0) / vals.length: 3;
+if(!vals.length){ scores[d.id] = null; missing.push(d.id); return;}
+var mean = vals.reduce(function(a,b){return a+b;},0) / vals.length;
 scores[d.id] = Math.round(20 + (mean - 1) * 20);
 });
 var pool = PACK.dimensions.filter(function(d){
 return PACK.totalSide === "shadow"? d.side === "shadow": true;
 });
-var total = Math.round(pool.reduce(function(a,d){ return a + scores[d.id];}, 0) / pool.length);
-return {scores:scores, total:total};
+var scored = pool.filter(function(d){ return scores[d.id] != null;});
+var total = scored.length? Math.round(scored.reduce(function(a,d){ return a + scores[d.id];}, 0) / scored.length): null;
+return {scores:scores, total:total, missing:missing};
+}
+function dimText(d, score){
+return score >= 60? d.blurb: (d.low || d.blurb);
+}
+function unanswered(){
+var idx = [];
+answers.forEach(function(a, i){ if(!a) idx.push(i);});
+return idx;
 }
 function bandFor(total){
 for(var i=0;i<PACK.bands.length;i++) if(total >= PACK.bands[i].min) return PACK.bands[i];
@@ -295,7 +318,25 @@ return PACK.bands[PACK.bands.length-1];
 }
 
 function finish(){
+/* 缺题绝不出报告：先拦住，告诉用户还剩几题，并跳回第一道没答的题。 */
+var miss = unanswered();
+if(miss.length){
+var e = $("quizErr");
+e.textContent = "还有 " + miss.length + " 题没答完（从第 " + (miss[0]+1) + " 题开始），请先答完再看报告。";
+e.classList.add("show");
+cur = miss[0];
+renderQ();
+return;
+}
 var r = computeScores();
+if(r.total == null || r.missing.length){
+var e2 = $("quizErr");
+e2.textContent = "有维度一题都没答，无法生成报告，请返回答完再提交。";
+e2.classList.add("show");
+cur = miss.length? miss[0]: 0;
+renderQ();
+return;
+}
 var band = bandFor(r.total);
 var token = randToken();
 var payload = {v:1, id:PACK.id, t:token, s:r.scores, total:r.total, band:band.name, d:new Date().toISOString().slice(0,10)};
@@ -311,7 +352,8 @@ show("v-result");
 
 /* ---------- report ---------- */
 function sortedDims(scores){
-return PACK.dimensions.slice().sort(function(a,b){ return scores[b.id] - scores[a.id];});
+/* 缺失维度（null）排最后，永不参与“最高/次高”文案的选取。 */
+return PACK.dimensions.slice().sort(function(a,b){ var sa = scores[a.id] == null? -1: scores[a.id], sb = scores[b.id] == null? -1: scores[b.id]; return sb - sa;});
 }
 function pickTags(total){
 var tags = PACK.tags || [];
@@ -345,14 +387,17 @@ html += '<div class="rscore">' + p.total + '<small> / 100</small></div>';
 html += '<div class="rname">' + esc(band.name) + '</div><div class="ren">' + esc(PACK.en) + '</div>';
 html += '<div class="rtags">' + tags.map(function(t){ return '<span class="rtag">' + esc(t) + '</span>';}).join("") + '</div>';
 html += '<div class="rsec"><h4>主导倾向</h4><p>' + esc(band.text) + '</p></div>';
-html += '<div class="rsec"><h4>最高维度 · ' + esc(top.name) + ' ' + p.s[top.id] + ' 分</h4><p>' + esc(top.blurb) + '</p></div>';
-html += '<div class="rsec"><h4>次高维度 · ' + esc(second.name) + ' ' + p.s[second.id] + ' 分</h4><p>' + esc(second.blurb) + '</p></div>';
+html += '<div class="rsec"><h4>最高维度 · ' + esc(top.name) + ' ' + p.s[top.id] + ' 分</h4><p>' + esc(dimText(top, p.s[top.id])) + '</p></div>';
+html += '<div class="rsec"><h4>次高维度 · ' + esc(second.name) + ' ' + p.s[second.id] + ' 分</h4><p>' + esc(dimText(second, p.s[second.id])) + '</p></div>';
 html += '<div class="rsec"><h4>维度雷达</h4><canvas class="radar" id="radarCv" width="420" height="420"></canvas>';
 html += '<div class="legend"><span><i style="background:var(--accent)"></i>你的得分</span><span><i style="background:var(--line)"></i>满分 100</span></div></div>';
 html += '<div class="rsec"><h4>维度排行</h4>';
 s.forEach(function(d){
 var cls = d.side === "light"? "light": (d.side === "shadow"? "shadowbar": "");
-html += '<div><span class="dimname">' + esc(d.name) + '</span><span class="dimscore">' + p.s[d.id] + '</span><div class="bar ' + cls + '"><i style="width:' + p.s[d.id] + '%"></i></div></div>';
+var sc = p.s[d.id];
+var label = sc == null? "未作答": sc;
+var w = sc == null? 0: sc;
+html += '<div><span class="dimname">' + esc(d.name) + '</span><span class="dimscore">' + label + '</span><div class="bar ' + cls + '"><i style="width:' + w + '%"></i></div></div>';
 });
 html += '</div>';
 if(PACK.pairs && PACK.pairs.length){
@@ -491,7 +536,8 @@ var h = location.hash || "";
 if(h.indexOf("#r=") === 0){
 try{
 var p = JSON.parse(b64d(h.slice(3)));
-if(p && p.id === PACK.id && p.s && typeof p.total === "number"){
+if(p && p.id === PACK.id && p.s && typeof p.total === "number"
+&& PACK.dimensions.every(function(d){ return typeof p.s[d.id] === "number"; })){
 renderReport(p, true);
 show("v-result");
 return;
