@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>恋爱脑浓度测试 · 测测你的爱情上头指数 · 灵魂测试局</title>
+<style>
+:root{
+    --accent:#ff8fab;
+  --accent2:#ffb3c1;
+  --bg:#2a1218;
+  --bg2:#3a1820;
+  --btnBg:#fff0f2;
+  --btnInk:#2a1218;
+  --card:#3d1a24;
+  --ink:#fff0f2;
+  --light:#ffd166;
+  --line:#5c2a36;
+  --muted:#e8b9c0;
+  --shadow:#ff5c8a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+html{overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;min-height:48px;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 64px;position:relative}
+.view{display:none}
+.view.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.en{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+.brandfoot{text-align:center;margin-top:34px;font-size:12px;color:var(--muted);letter-spacing:.2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:0 30px;font-size:16px;font-weight:600;letter-spacing:.05em;min-height:52px}
+.btn-primary{background:var(--btnBg);color:var(--btnInk);width:100%}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);width:100%}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5}
+.linkbtn{background:none;border:none;color:var(--muted);font-size:14px;padding:12px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+h1{font-size:38px;line-height:1.3;font-weight:900;margin:16px 0 8px;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.5;font-weight:800;margin:0}
+h3{font-size:16px;margin:0 0 10px;letter-spacing:.1em}
+p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center}
+
+/* ---------- HOME ---------- */
+.cover{padding:52px 4px 8px;text-align:center}
+.cover .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:12.5px;color:var(--muted);letter-spacing:.12em}
+.cover .sub{color:var(--muted);font-size:15px;line-height:1.95;margin:16px auto 0;max-width:440px}
+.rule{width:56px;height:2px;background:var(--accent);margin:24px auto;opacity:.85;border-radius:2px}
+.meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta span{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px}
+.start{margin:30px auto 8px;display:flex}
+.how{margin-top:34px;text-align:left}
+.how h4{margin:0 0 8px;font-size:16px}
+.how p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+.how b{color:var(--ink)}
+.homelinks{display:flex;justify-content:center;gap:4px;margin-top:10px;flex-wrap:wrap}
+.glow{position:absolute;top:-120px;right:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 68%);opacity:.22;pointer-events:none}
+.glow2{position:absolute;top:420px;left:-140px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 68%);opacity:.14;pointer-events:none}
+
+/* ---------- AUTH ---------- */
+.authbox{padding:40px 4px 8px;text-align:center}
+.authbox h2{font-size:26px;margin:12px 0 6px}
+.codeinput{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font-size:26px;letter-spacing:.45em;text-align:center;padding:16px 10px 16px 20px;margin:22px 0 8px;text-transform:uppercase;outline:none}
+.codeinput:focus{border-color:var(--accent)}
+.codehint{font-size:12.5px;color:var(--muted);line-height:1.8}
+.err{display:none;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);color:#ff9a9a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:14px;text-align:left}
+.err.show{display:block}
+.okmsg{display:none;background:rgba(90,220,150,.1);border:1px solid rgba(90,220,150,.4);color:#8fe6b6;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:14px;text-align:left}
+.okmsg.show{display:block}
+
+/* ---------- QUIZ ---------- */
+.qtop{display:flex;align-items:center;gap:12px;padding:22px 0 4px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.qcount{font-size:13px;color:var(--muted);white-space:nowrap}
+.qround{font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.progress{flex:1;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease}
+.qcard{padding:26px 2px 0}
+.qcard h2{font-size:23px;line-height:1.6;font-weight:700;text-align:center;margin:16px 6px 8px}
+.qhint{text-align:center;font-size:13px;color:var(--muted);margin:0 0 24px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.5;min-height:56px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{background:var(--accent);color:#14101d;border-color:var(--accent);font-weight:700}
+.opt .n{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;text-align:center;line-height:19px;font-size:12px;margin-right:10px;opacity:.7}
+
+/* ---------- RESULT ---------- */
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 22px 26px;margin-top:22px;position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 70%);opacity:.25}
+.rlabel{text-align:center;font-size:13px;color:var(--muted);letter-spacing:.3em}
+.rscore{text-align:center;font-size:76px;font-weight:900;line-height:1.1;margin:10px 0 0;color:var(--accent)}
+.rscore small{font-size:22px;color:var(--muted);font-weight:400}
+.rname{text-align:center;font-size:30px;font-weight:900;margin:6px 0 2px;line-height:1.3}
+.ren{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.18em}
+.rtags{display:flex;gap:8px;justify-content:center;margin:18px 0 2px;flex-wrap:wrap}
+.rtag{border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13.5px;background:var(--bg2)}
+.rsec{border-top:1px solid var(--line);padding:20px 2px 2px;margin-top:20px;position:relative}
+.rsec h4{text-align:center;font-size:16px;margin:0 0 10px;letter-spacing:.12em}
+.rsec p{font-size:15px;line-height:2;text-align:justify}
+.rsec .dimname{font-size:15px;font-weight:800}
+.rsec .dimscore{float:right;color:var(--accent);font-weight:800}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar.light i{background:var(--light)}
+.bar.shadowbar i{background:var(--shadow)}
+.pairbox{background:var(--bg2);border-radius:14px;padding:15px 16px;margin-top:12px}
+.pairbox .pt{font-size:15px;font-weight:800;margin-bottom:4px}
+.pairbox .pt span{color:var(--muted);font-weight:400;font-size:13px}
+.pairbox p{font-size:14.5px;margin:0}
+.mrow{display:flex;gap:10px;padding:12px 0;border-top:1px dashed var(--line)}
+.mrow:first-of-type{border-top:none}
+.mrow .ml{flex:none;width:74px;font-size:13.5px;font-weight:700;color:var(--accent);padding-top:2px}
+.mrow p{flex:1;font-size:14.5px;margin:0}
+.rbtns{display:flex;flex-direction:column;gap:11px;margin-top:24px}
+.rbtns .row2{display:flex;gap:11px}
+.rbtns .row2 .btn{flex:1}
+.disclaimer{font-size:12px;color:var(--muted);line-height:1.9;text-align:center;margin-top:20px}
+canvas.radar{width:100%;max-width:420px;height:auto;display:block;margin:6px auto 0}
+.legend{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- HISTORY / SELLER ---------- */
+.hitem{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:10px}
+.hitem .ht{font-size:16px;font-weight:700}
+.hitem .hm{font-size:13px;color:var(--muted);margin-top:2px}
+table.codes{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+table.codes th,table.codes td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left}
+table.codes th{color:var(--muted);font-size:12.5px}
+code.c{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;font-size:14px}
+textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:13.5px;line-height:1.7;font-family:ui-monospace,Menlo,monospace}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0 0}
+@media(max-width:380px){h1{font-size:32px}.rscore{font-size:64px}.qcard h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="glow"></div><div class="glow2"></div>
+
+<!-- HOME -->
+<section class="view active" id="v-home">
+  <div class="cover">
+    <div class="badge">灵魂测试局 · SOUL TEST LAB</div>
+    <div class="en" id="home-en" style="margin-top:18px"></div>
+    <h1 id="home-title"></h1>
+    <div class="rule"></div>
+    <p class="sub" id="home-sub"></p>
+    <div class="meta" id="home-meta" style="margin-top:22px"></div>
+    <button class="btn btn-primary start" onclick="goAuth()">开始测试 →</button>
+    <p class="small muted center" style="margin-top:10px">需要授权码进入 · 购买后凭码作答</p>
+    <div class="homelinks">
+      <button class="linkbtn" onclick="goHistory()">查看我的历史报告</button>
+    </div>
+  </div>
+  <div class="card how">
+    <h4>这份测试怎么读</h4>
+    <div id="home-how"></div>
+  </div>
+  <div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>
+  <div class="center" style="margin-top:14px"><button class="linkbtn" onclick="goSeller()" style="font-size:12px">卖家入口</button></div>
+</section>
+
+<!-- AUTH -->
+<section class="view" id="v-auth">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Authorization</span></div>
+  <div class="authbox">
+    <div class="en">Enter Code</div>
+    <h2>输入授权码</h2>
+    <p class="muted" style="font-size:14px">授权码是购买后收到的 8 位码<br>请勿分享给他人</p>
+    <input class="codeinput" id="codeInput" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="________">
+    <p class="codehint" id="codeHint">8 位字符 · 仅含 A–Z 与 2–9（不含 I、O、1、0）</p>
+    <div class="err" id="authErr"></div>
+    <div class="okmsg" id="authOk"></div>
+    <button class="btn btn-primary" style="margin-top:20px" id="btnVerify" onclick="verifyCode()">验证并开始</button>
+    <p class="small muted center" style="margin-top:14px">验证通过后授权保存在本机，下次自动填入，<br>但每次开始仍需点一次验证。</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <div class="qtop">
+    <button class="back" id="btnBack" onclick="prevQ()" aria-label="上一题">‹</button>
+    <div class="qcount" id="qcount">1 / 42</div>
+    <div class="qround" id="qround"></div>
+    <div class="progress"><i id="qbar" style="width:2%"></i></div>
+  </div>
+  <div class="qcard">
+    <div class="en center" id="qen">Question 01</div>
+    <h2 id="qtext"></h2>
+    <p class="qhint">凭第一感觉选，最像你的那个就好</p>
+    <div class="opts" id="qopts"></div>
+  </div>
+  <p class="small muted center" style="margin-top:26px">答完自动进入下一题 · 可点左上角返回修改</p>
+</section>
+
+<!-- RESULT -->
+<section class="view" id="v-result">
+  <div id="resultBox"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="view" id="v-history">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">History</span></div>
+  <div style="padding:26px 2px 0">
+    <h2>我的历史报告</h2>
+    <p class="muted" style="font-size:14px">只保存在这台设备上，换设备或清缓存会消失。</p>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+<!-- SELLER -->
+<section class="view" id="v-seller">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Seller</span></div>
+  <div style="padding:26px 2px 0">
+    <h2>卖家视图</h2>
+    <p class="muted" style="font-size:14px">生成授权码、查看每码使用次数、导出码表。码表只存在这台设备上，导出后请自行保存。</p>
+    <div class="card" style="margin-top:16px">
+      <h3>生成授权码</h3>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input id="genCount" type="number" min="1" max="200" value="10" style="flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:16px;min-height:48px">
+        <button class="btn btn-primary" style="width:auto;padding:0 22px" onclick="genCodes()">生成</button>
+      </div>
+      <p class="small muted" style="margin-top:10px">每码默认可完成 1 次提交（做完一份报告即用完）。生成后出现在下方码表里。</p>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button class="btn btn-ghost" style="flex:1" onclick="exportCodes()">导出码表 (.txt)</button>
+        <button class="btn btn-ghost" style="flex:1" onclick="copyCodes()">复制全部</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>码表 · 使用情况</h3>
+      <div id="codeTable"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>能力边界（请如实告诉买家）</h3>
+      <p class="small muted" style="margin:0">本站是静态页，没有服务端。授权码校验、次数统计都在买家浏览器本地完成：能拦住随手转发和不懂技术的人，但懂行的人看源码就能绕过。报告链接天生公开，拿到链接就能看完整报告——这是设计如此，报告被分享等于给测试打广告。想做到服务端验码，需要另搭一个小的服务端校验服务。</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+var PACK = {"bands": [{"min": 75, "name": "晚期恋爱脑", "text": "你的脑子里已经住满了他，连做梦都是他的专场。消息秒回、吃醋秒到、幻想秒开，朋友都说你谈恋爱之后像换了一个人。好消息是你的爱真诚又热烈，坏消息是快乐全系在他一个人身上。先留一点点时间给自己，恋爱是两个人的事，但生活首先是你自己的。"}, {"min": 60, "name": "重度上头", "text": "你已经明显上头了：他的消息比闹钟还管用，他的一句话能左右你一整天的心情，朋友圈里十条有八条和他有关。身边人都看得出来你陷进去了，你自己也知道，就是停不下来。这份投入本身没什么错，只是记得给自己留个出口，爱他的时候也别把自己的生活全押上。"}, {"min": 45, "name": "轻度心动过载", "text": "你正处在刚刚好又有点过头的阶段：喜欢他是真的，偶尔胡思乱想也是真的。他回消息慢了你会多看两眼手机，他夸别人你会酸一下，但转头又能该干嘛干嘛。这种浓度其实挺甜的，只要别让脑补跑得比现实快，你完全可以一边好好恋爱一边好好生活，甜而不腻刚刚好。"}, {"min": 0, "name": "清醒观察员", "text": "你的恋爱脑浓度相当低，脑子大部分时间都归自己管。他回不回消息你不太在意，一个人吃饭追剧也挺香，谈恋爱对你来说是生活的加分项而不是全部。朋友都羡慕你的定力，不过偶尔也可以允许自己上头一下，毕竟爱情里那点不理智的甜，才是让人心跳加速的部分。"}], "colors": {"accent": "#ff8fab", "accent2": "#ffb3c1", "bg": "#2a1218", "bg2": "#3a1820", "btnBg": "#fff0f2", "btnInk": "#2a1218", "card": "#3d1a24", "ink": "#fff0f2", "light": "#ffd166", "line": "#5c2a36", "muted": "#e8b9c0", "shadow": "#ff5c8a"}, "daily": [{"text": "和他聊天你总是秒回，表情包发得比谁都快，生怕冷场一秒。可一旦他回得慢了，你的脑子就开始加班，翻记录、找原因，一条消息能琢磨出八百个意思。", "title": "聊天时"}, {"text": "约会前你能准备一整天，穿什么、说什么都在脑子里排练过。见了面却总忍不住想靠他近一点，牵手、挽胳膊，怎么贴都不够，分别的时候还要一步三回头。", "title": "约会时"}, {"text": "吵架之后最煎熬的是你：明明气得不行，脑子里想的却是他会不会不理你了。冷战每多一小时，你的脑补就多一集，恨不得立刻冲过去和好。", "title": "吵架后"}, {"text": "想他的时候你什么都干不进去，刷着手机全是他的影子，听到一首情歌都能对号入座。最严重的时候，连路过他爱吃的店，都想打包一份送过去。", "title": "想他/她时"}], "dimensions": [{"blurb": "你恋爱时像块小磁铁，总想贴着对方。一个人吃饭觉得没滋味，逛街总想着他要是在就好了，连加班都盼着他来接。不是你不会独立生活，是有他在的日子太好过。", "en": "Clingy", "id": "clingy", "low": "你挺能享受一个人的时光，有对象也没丢掉自己的节奏，独处对你来说是充电不是惩罚，这一点很难得。", "name": "黏人依赖", "side": "neutral"}, {"blurb": "你对他的社交圈有种天然雷达，别人多看他一眼你都记在心里。他和异性多聊两句，你表面云淡风轻，内心已经开始逐字分析。吃醋不是小心眼，是在乎得太用力。", "en": "Jealous", "id": "jealous", "low": "你对他的社交挺放心的，不会因为他和别人多说两句话就胡思乱想，安全感来自信任而不是盯梢。", "name": "吃醋占有", "side": "neutral"}, {"blurb": "你爱一个人的方式就是不停地给：他随口提过的东西你默默记下，他生病你比他还着急，他加班你拎着夜宵就去了。你的付出常常不求回报，甚至他还没开口你已经办好了。", "en": "Giving", "id": "giving", "low": "你付出之前会先掂量一下值不值得，讲究有来有往，不会一个人把两个人的活全干了，边界感很清楚。", "name": "付出型", "side": "neutral"}, {"blurb": "你的脑子里住着一个编剧，恋爱刚开场就已经写好了结局。他一个普通的笑容，在你眼里能自动加上柔光；他随手发的一条朋友圈，你能解读出三层意思。", "en": "Fantasy", "id": "fantasy", "low": "你看人挺实在的，不会因为喜欢就给对方自动加滤镜，优点和缺点都看得清楚，脑子一直很清醒。", "name": "幻想滤镜", "side": "neutral"}, {"blurb": "你谈恋爱像捧着一杯满到快溢出来的水，走一步都怕洒。他今天语气淡了一点，你能想一晚上是不是自己说错了话；他晚回半小时，你脑子里已经上演了十种可能。", "en": "Anxious", "id": "anxious", "low": "你心态挺稳的，不会因为他一句话、一个表情就反复琢磨，感情里的风吹草动吓不倒你，稳得很。", "name": "患得患失", "side": "neutral"}, {"blurb": "你的手机永远为他保持在线，他发来的消息你几乎秒回，看到“对方正在输入”能盯着屏幕等到天荒地老。他半小时没回，你能把聊天记录翻三遍，检查自己哪句话说得不妥。", "en": "Reply", "id": "reply", "low": "你对回消息的速度没那么敏感，该忙就忙，不会因为他晚回一会儿就坐立不安，这一点很难得。", "name": "秒回执着", "side": "neutral"}, {"blurb": "你很容易被自己的付出感动到：半夜给他煮了碗面，自己先红了眼眶；下雨天跑半个城市给他送伞，路上觉得自己简直是爱情电影女主角。每件小事在你心里都是一枚勋章。", "en": "Self-Moved", "id": "moved", "low": "你做事比较清醒，为对方付出时不会先把自己感动一遍，更在意这件事到底有没有用，这一点很难得。", "name": "自我感动", "side": "neutral"}, {"blurb": "他已经长进了你的生活里，像手机里的常用软件，缺了他哪儿都不对劲。出差三天你觉得像过了三个月，他不在家连饭都懒得好好吃。你离不开的不是某个人，是有他在的那种踏实感。", "en": "Attached", "id": "attached", "low": "你分得清喜欢和依赖，就算他不在身边，你的生活照样转得挺顺溜，不会觉得缺了谁就不完整。", "name": "离不开", "side": "neutral"}], "disclaimer": "这是一份自我探索测试，并非经过验证的心理测量，结果仅供娱乐与自我参考。", "en": "LOVE BRAIN", "id": "love-brain", "intro": ["谈恋爱的时候，你的脑子还归自己管吗？消息一响就心跳加速，吵个架能脑补出一整部连续剧，朋友圈里全是他的影子。", "这份测试从黏人、吃醋、幻想、秒回等 8 个维度，测一测你的恋爱脑浓度。32 道题，边笑边对号入座，测完记得发给闺蜜或者对象一起对答案。"], "likert": ["完全不符合", "不太符合", "说不准", "比较符合", "非常符合"], "matrices": [{"rows": [{"dim": "reply", "label": "他回消息慢", "text": "超过半小时没回，你就开始翻聊天记录，找自己哪句话说得不妥，越想越慌。"}, {"dim": "jealous", "label": "他夸别人", "text": "他随口夸一句别的女生，你能酸到连晚饭都吃不下，还要装没事，还要装作没事。"}, {"dim": "clingy", "label": "他要独处", "text": "他说想一个人待会儿，你立刻觉得自己是不是被嫌弃了，心里一下就慌了。"}, {"dim": "anxious", "label": "他语气变淡", "text": "他今天话少了一点，你一晚上都在想，感情是不是出问题了，越想越觉得不对劲。"}, {"dim": "giving", "label": "他不领情", "text": "你精心准备的东西他反应平平，你会难过一整天，越想越委屈，越想越觉得委屈。"}, {"dim": "fantasy", "label": "现实打脸", "text": "他做的事和你想的不一样，滤镜碎了一地，心里一下空落落的，心里一下空落落的。"}], "title": "恋爱雷区矩阵"}, {"rows": [{"dim": "attached", "label": "想他的时候", "text": "先去做一件自己的事，跑步、追剧或者约朋友，思念会自己降温，效果出奇地好。"}, {"dim": "jealous", "label": "想吃醋的时候", "text": "先问自己一句：这件事真的值得生气吗？多数时候其实不值得，多数时候其实不值得。"}, {"dim": "reply", "label": "等回复的时候", "text": "把手机扣过去，定个半小时后再看，世界不会因为晚回而塌掉，焦虑自然就散了。"}, {"dim": "fantasy", "label": "脑补的时候", "text": "把想象写下来，第二天再看，你会发现很多担忧都是自己吓自己，回头看会觉得好笑。"}, {"dim": "giving", "label": "想付出的时候", "text": "先问一句他需不需要，没开口的帮助有时候只是自我感动而已，别白白感动自己。"}, {"dim": "moved", "label": "感动自己的时候", "text": "把这份感动存起来，等他真的需要时再拿出来，效果反而会翻倍，效果反而会翻倍。"}], "title": "清醒护盾矩阵"}], "meta": ["32 道题", "8 个维度", "约 5 分钟"], "pairs": [{"a": "clingy", "b": "attached", "text": "你黏他不只是喜欢待在一起，是真的离不开有他在的日子。他一出门你就开始倒计时，他一回来你的世界立刻恢复出厂设置。这份依赖很甜，但偶尔也练习一个人把日子过好。", "title": "黏人 × 离不开"}, {"a": "jealous", "b": "reply", "text": "你的在乎写在两个地方：他和谁说话你都记着，他回不回消息你都盯着。吃醋是怕他被别人抢走，秒回是怕他觉得你不在乎。其实他早就知道你的心意了，放松一点。", "title": "吃醋 × 秒回"}, {"a": "fantasy", "b": "moved", "text": "你的脑子里同时住着编剧和女主角：一边把这段感情想得无比美好，一边为自己的付出感动得稀里哗啦。戏好看是好看，但别只顾着演给自己看，也抬头看看他真实的反应。", "title": "幻想 × 自我感动"}, {"a": "giving", "b": "anxious", "text": "你一边不停地为他付出，一边又害怕这些付出换不来同样的回应。给得越多越怕失去，越怕失去就给得更多，像个停不下来的循环。其实他需要的可能不是更多，而是你偶尔停下来好好睡一觉。", "title": "付出 × 患得患失"}], "questions": [{"dim": "jealous", "text": "他出门和朋友吃饭，我会忍不住想知道都有谁在场。", "variants": ["他跟别人聊得热火朝天，我心里会有点酸酸的。", "看到他给异性朋友点赞，我会多看两眼那条动态。"]}, {"dim": "reply", "text": "他回消息慢了，我会把聊天记录翻出来重新看一遍。", "variants": ["他半小时没回我，我就开始琢磨是不是自己说错话了。", "看到“对方正在输入”又消失，我会盯着屏幕等他重新打字。"]}, {"dim": "fantasy", "text": "约会前一天晚上，我会因为太期待而睡不着。", "variants": ["和他约会前，我会在脑子里把明天的场景排练好几遍。", "他约我出去，我能高兴得一整天都哼着歌。"]}, {"dim": "giving", "text": "他随口提过想要的东西，我会默默记下来找机会买给他。", "variants": ["他说过一次想吃的东西，我下次见面就会带给他。", "逛街看到适合他的东西，我第一反应就是买下来。"]}, {"dim": "clingy", "text": "一个人吃饭的时候，我会觉得饭菜都没什么味道。", "variants": ["他不在身边，我连追剧都觉得少了点意思。", "周末他没空陪我，我会觉得这一天白过了。"]}, {"dim": "anxious", "text": "他今天语气淡了一点，我能想一晚上是不是自己哪里做错了。", "variants": ["他回消息只发了个“嗯”，我能琢磨半天他是不是生气了。", "他说“没事”的时候，我总觉得事情没那么简单。"]}, {"dim": "moved", "text": "下雨天我会跑半个城市给他送伞，路上觉得自己特别浪漫。", "variants": ["半夜给他煮碗面，我自己先感动得不行。", "为他做一件小事，我能回味一整天。"]}, {"dim": "attached", "text": "他出差几天，我会觉得时间过得特别慢。", "variants": ["他不在家，我连睡觉都觉得床空了一大半。", "分开超过三天，我就开始数着日子等他回来。"]}, {"dim": "clingy", "text": "他发朋友圈，我总是第一个点赞评论的人。", "variants": ["他发了新动态，我会反复点开看他有没有回我。", "他的朋友圈我每条都看过，连三年前的都翻完了。"]}, {"dim": "jealous", "text": "他和别的异性单独吃饭，我心里会打翻醋坛子。", "variants": ["听说他前任的消息，我会忍不住多问两句。", "他手机里出现一个陌生的异性名字，我会很好奇那是谁。"]}, {"dim": "giving", "text": "他生病的时候，我比他本人还要着急。", "variants": ["他加班到很晚，我会拎着夜宵去接他。", "他说自己累了，我立刻就想帮他把事情都揽过来。"]}, {"dim": "fantasy", "text": "他一个普通的笑容，在我眼里都自带柔光滤镜。", "variants": ["他随手发的一条消息，我能解读出好几层意思。", "刚认识不久，我就已经想过我们以后的生活会是什么样。"]}, {"dim": "anxious", "text": "吵架之后，我会反复回想每一句话，担心他是不是不喜欢我了。", "variants": ["吵完架他不理我，我会越想越慌，生怕这段关系就这么凉了。", "冷战的时候，我满脑子都是“他是不是想分手”。"]}, {"dim": "reply", "text": "他的消息我基本都是秒回，手机从来不敢静音。", "variants": ["洗澡我都要把手机放在旁边，生怕错过他的消息。", "他发来消息时，我正在忙也会先回一句再说。"]}, {"dim": "moved", "text": "我为他做过的事，自己回想起来都会觉得很感动。", "variants": ["朋友说我为他付出太多了，我反而觉得这就是爱的证明。", "我熬夜给他准备惊喜，困归困，心里却美滋滋的。"]}, {"dim": "attached", "text": "没有他在身边，我连好好吃饭的动力都没有。", "variants": ["他不在，我的生活节奏全乱了，连几点睡觉都变得随意。", "习惯了两个人之后，一个人待着总觉得家里空荡荡的。"]}, {"dim": "clingy", "text": "他说要加班，我会立刻问能不能去陪他。", "variants": ["他去哪儿我都想跟着，哪怕只是去楼下买个东西。", "他出门超过两小时没联系我，我就开始想他了。"]}, {"dim": "jealous", "text": "他夸别的女生好看，我嘴上说没事，心里已经记下了。", "variants": ["他看别的女生多看了一眼，我当天的心情都会受影响。", "他和女同事走得近一点，我就会竖起耳朵听他们聊什么。"]}, {"dim": "giving", "text": "他的喜好我全都记得清清楚楚，比记得自己的还牢。", "variants": ["他爱吃什么、不爱吃什么，我比他自己记得还清楚。", "他的生日、纪念日，我提前一个月就开始准备了。"]}, {"dim": "fantasy", "text": "我经常幻想和他以后的生活，连孩子的名字都想过。", "variants": ["听到一首情歌，我第一反应就是想到他。", "路过婚纱店，我会忍不住想象他站在我身边的样子。"]}, {"dim": "anxious", "text": "他出门晚回了半小时，我脑子里已经上演了十种可能。", "variants": ["他说今晚要晚点回，我会隔一会儿就看一次手机。", "他突然不接电话，我的心跳能瞬间提到嗓子眼。"]}, {"dim": "reply", "text": "他发消息过来，我总是放下手里的事第一时间回复。", "variants": ["开会的时候看到他的消息，我也会偷偷瞄一眼。", "他的消息提示音一响，我立刻就会去拿手机。"]}, {"dim": "moved", "text": "我觉得自己为这段感情付出得越多，就越证明我爱他。", "variants": ["为他熬过的夜、跑过的路，在我心里都是一枚枚勋章。", "别人觉得我傻，我却觉得这份傻就是深情。"]}, {"dim": "attached", "text": "和他分开一天，我就开始想念他的声音和味道。", "variants": ["他不在身边，我会抱着他的衣服睡觉。", "分开的每一天，我都要和他视频才睡得着。"]}, {"dim": "clingy", "text": "他不在的时候，我会反复看我们的聊天记录和合照。", "variants": ["想他的时候，我会把我们一起去过的地方在地图上翻一遍。", "他不在家，我会把他的照片设成手机壁纸天天看。"]}, {"dim": "jealous", "text": "他对别人笑得特别开心，我会有点不是滋味。", "variants": ["他和别人聊得投机，我会有种被冷落的感觉。", "他对别人比对我还热情，我心里会酸一下。"]}, {"dim": "giving", "text": "他还没开口，我就已经把他想做的事安排好了。", "variants": ["他遇到麻烦，我第一反应就是冲上去替他解决。", "他的事在我这里永远排第一位，自己的事可以往后放。"]}, {"dim": "fantasy", "text": "刚在一起没多久，我就觉得他就是我想找的那个人。", "variants": ["他一个小举动，就能让我觉得这段感情特别美好。", "我总觉得我们之间有种说不清的默契，别人都比不了。"]}, {"dim": "anxious", "text": "他说“我们谈谈”，我的心会立刻沉到谷底。", "variants": ["他说“你先睡吧”，我反而更睡不着了。", "他语气一变，我就开始担心是不是感情出了问题。"]}, {"dim": "reply", "text": "他不回消息，我会忍不住又发一条问他在干嘛。", "variants": ["他超过一小时没回，我就会打电话过去确认他没事。", "发完消息等不到回复，我会一遍遍点开聊天框看他有没有上线。"]}, {"dim": "moved", "text": "我愿意为他改变自己的生活习惯，哪怕很不方便。", "variants": ["为了迁就他的作息，我硬是把自己的生物钟都改了。", "他喜欢的东西，我也会努力去喜欢，哪怕一开始并不感兴趣。"]}, {"dim": "attached", "text": "如果他要离开我，我完全不知道自己的生活该怎么办。", "variants": ["想到有一天可能失去他，我会觉得整个世界都暗了下来。", "我的未来规划里，每一页都有他的名字。"]}], "quote": "爱一个人最好的样子，是心里装着他，日子也过得像自己。", "slug": "love-brain", "subtitle": "测测你的爱情上头指数", "suggestions": [{"text": "他没回消息时，把手机扣过去定个 30 分钟闹钟，闹钟响之前不许看聊天框。你会发现大多数消息半小时后自己就回来了，焦虑纯属自己吓自己。", "title": "给手机设个冷静期"}, {"text": "固定每周半天不约会，去见朋友、做运动或者一个人逛街。有自己的生活打底，再黏人的恋爱也不会让你觉得离了他就活不下去。", "title": "每周留半天给自己"}, {"text": "想为他做一件事之前，先问一句“你需要吗”。他点头再去做，你的付出才能落到实处，也不会一边累一边委屈。", "title": "先问再付出"}, {"text": "心里开始胡思乱想时，拿张纸把担心的事一条条写下来，第二天再回头看。十有八九你会发现，那些担忧没有一件真的发生过。", "title": "把脑补写下来"}], "tagline": "一测就知道，你的脑子里装了多少个他", "tags": ["恋爱脑", "爱情测试", "上头指数", "情侣必测", "闺蜜一起测", "吃醋体质", "秒回星人", "恋爱日常", "甜蜜暴击", "自我探索"], "title": "恋爱脑浓度测试", "totalLabel": "恋爱脑浓度", "totalNote": "总分越高，恋爱时越容易把对方放在自己前面。", "totalSide": "all"};
+var DEMO_CODES = ["V88RK4VU", "GZJL6DER", "7GX28A22"];
+var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+var LS = function(k){ return "soulab:" + PACK.id + ":" + k;};
+
+function $(id){ return document.getElementById(id);}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function lsGet(k, d){ try{ var v = localStorage.getItem(LS(k)); return v? JSON.parse(v): d;}catch(e){ return d;}}
+function lsSet(k, v){ try{ localStorage.setItem(LS(k), JSON.stringify(v));}catch(e){}}
+function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function b64d(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "="; return decodeURIComponent(escape(atob(s)));}
+function randFrom(alphabet, n){ var out=""; var a=new Uint8Array(n); (window.crypto||{}).getRandomValues? crypto.getRandomValues(a): a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256)}); for(var i=0;i<n;i++) out += alphabet[a[i] % alphabet.length]; return out;}
+function randCode(){ return randFrom(ALPHABET, 8);}
+function randToken(){ return randFrom(ALPHABET, 16);}
+
+/* ---------- code table ---------- */
+function allCodes(){
+var gen = lsGet("codes", []);
+return DEMO_CODES.map(function(c){ return {code:c, maxUses:1, demo:true};})
+.concat(gen.map(function(c){ return {code:c, maxUses:1, demo:false};}));
+}
+function usageMap(){ return lsGet("usage", {});}
+function codeStatus(code){
+var found = null;
+allCodes().forEach(function(c){ if(c.code === code) found = c;});
+if(!found) return {ok:false, reason:"notfound"};
+var used = usageMap()[code] || 0;
+if(used >= found.maxUses) return {ok:false, reason:"usedup", used:used, max:found.maxUses};
+return {ok:true, used:used, max:found.maxUses};
+}
+function fmtCheck(code){
+if(!code || code.length!== 8) return "授权码是 8 位，请检查位数。";
+for(var i=0;i<code.length;i++) if(ALPHABET.indexOf(code[i]) < 0)
+return "授权码含无效字符（不支持 I、O、1、0），请核对。";
+return null;
+}
+
+/* ---------- views ---------- */
+function show(id){
+document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active");});
+$(id).classList.add("active");
+window.scrollTo({top:0});
+}
+function goHome(){ show("v-home");}
+function goAuth(){
+show("v-auth");
+var saved = lsGet("authcode", "");
+if(saved) $("codeInput").value = saved;
+$("authErr").classList.remove("show");
+$("authOk").classList.remove("show");
+setTimeout(function(){ $("codeInput").focus();}, 300);
+}
+function goHistory(){ renderHistory(); show("v-history");}
+function goSeller(){ renderSeller(); show("v-seller");}
+
+function verifyCode(){
+var raw = $("codeInput").value || "";
+var code = raw.trim().toUpperCase().replace(/[\s-]+/g, "");
+$("codeInput").value = code;
+var err = $("authErr"), ok = $("authOk");
+err.classList.remove("show"); ok.classList.remove("show");
+var f = fmtCheck(code);
+if(f){ err.textContent = f; err.classList.add("show"); return;}
+var st = codeStatus(code);
+if(!st.ok && st.reason === "notfound"){ err.textContent = "授权码无效：这个码不在本测试的码表里，请核对后重试。"; err.classList.add("show"); return;}
+if(!st.ok && st.reason === "usedup"){ err.textContent = "这个授权码已用完（已完成 " + st.used + " / " + st.max + " 次），请用新的授权码。"; err.classList.add("show"); return;}
+lsSet("authcode", code);
+window.__activeCode = code;
+ok.textContent = "验证成功，授权已保存到本机。正在进入测试…";
+ok.classList.add("show");
+setTimeout(startQuiz, 450);
+}
+
+/* ---------- quiz ---------- */
+var sessionQs = [], answers = [], cur = 0;
+function pickVariant(q){
+if(q.variants && q.variants.length){
+var pool = [q.text].concat(q.variants);
+return pool[Math.floor(Math.random() * pool.length)];
+}
+return q.text;
+}
+function startQuiz(){
+sessionQs = PACK.questions.map(function(q){ return {dim:q.dim, text:pickVariant(q)};});
+answers = new Array(sessionQs.length).fill(0);
+cur = 0;
+renderQ();
+show("v-quiz");
+}
+function dimOf(q){ for(var i=0;i<PACK.dimensions.length;i++) if(PACK.dimensions[i].id === q.dim) return PACK.dimensions[i]; return null;}
+function renderQ(){
+var q = sessionQs[cur];
+$("qcount").textContent = (cur+1) + " / " + sessionQs.length;
+$("qbar").style.width = ((cur+1)/sessionQs.length*100) + "%";
+$("qen").textContent = "Question " + String(cur+1).padStart(2,"0");
+$("qtext").textContent = q.text;
+$("btnBack").style.visibility = cur === 0? "hidden": "visible";
+var d = dimOf(q);
+if(PACK.roundSize){
+var r = Math.floor(cur / PACK.roundSize) + 1;
+var side = d && d.side === "shadow"? "暗影": (d && d.side === "light"? "光辉": "");
+$("qround").textContent = side? ("第 " + r + " 轮 · " + side): ("第 " + r + " 轮");
+} else {
+$("qround").textContent = d? d.name: "";
+}
+var box = $("qopts"); box.innerHTML = "";
+PACK.likert.forEach(function(label, i){
+var b = document.createElement("button");
+b.className = "opt" + (answers[cur] === i+1? " sel": "");
+b.innerHTML = '<span class="n">' + (i+1) + '</span>' + esc(label);
+b.onclick = function(){ pick(i+1, b);};
+box.appendChild(b);
+});
+}
+function pick(v, btn){
+btn.classList.add("sel");
+answers[cur] = v;
+setTimeout(function(){
+if(cur < sessionQs.length - 1){ cur++; renderQ();}
+else finish();
+}, 200);
+}
+function prevQ(){ if(cur > 0){ cur--; renderQ();}}
+
+/* ---------- scoring ---------- */
+function computeScores(){
+var scores = {};
+PACK.dimensions.forEach(function(d){
+var vals = [];
+sessionQs.forEach(function(q, i){ if(q.dim === d.id && answers[i]) vals.push(answers[i]);});
+var mean = vals.length? vals.reduce(function(a,b){return a+b;},0) / vals.length: 3;
+scores[d.id] = Math.round(20 + (mean - 1) * 20);
+});
+var pool = PACK.dimensions.filter(function(d){
+return PACK.totalSide === "shadow"? d.side === "shadow": true;
+});
+var total = Math.round(pool.reduce(function(a,d){ return a + scores[d.id];}, 0) / pool.length);
+return {scores:scores, total:total};
+}
+function bandFor(total){
+for(var i=0;i<PACK.bands.length;i++) if(total >= PACK.bands[i].min) return PACK.bands[i];
+return PACK.bands[PACK.bands.length-1];
+}
+
+function finish(){
+var r = computeScores();
+var band = bandFor(r.total);
+var token = randToken();
+var payload = {v:1, id:PACK.id, t:token, s:r.scores, total:r.total, band:band.name, d:new Date().toISOString().slice(0,10)};
+var hash = "#r=" + b64e(JSON.stringify(payload));
+/* burn one use of the active code */
+if(window.__activeCode){
+var u = usageMap(); u[window.__activeCode] = (u[window.__activeCode] || 0) + 1; lsSet("usage", u);
+}
+/* save history */
+var h = lsGet("history", []);
+h.unshift({token:token, total:r.total, band:band.name, date:payload.d, hash:hash});
+lsSet("history", h.slice(0, 20));
+history.replaceState(null, "", location.pathname + location.search + hash);
+renderReport(payload, false);
+show("v-result");
+}
+
+/* ---------- report ---------- */
+function sortedDims(scores){
+return PACK.dimensions.slice().sort(function(a,b){ return scores[b.id] - scores[a.id];});
+}
+function pickTags(total){
+var tags = PACK.tags || [];
+if(!tags.length) return [];
+var out = [], seen = {};
+for(var i=0; i<3 && out.length < tags.length; i++){
+var idx = (total + i*5 + i*i) % tags.length;
+if(!seen[idx]){ seen[idx]=1; out.push(tags[idx]);}
+}
+return out;
+}
+function reportText(p){
+var s = sortedDims(p.s), band = bandFor(p.total);
+var lines = [];
+lines.push("");
+lines.push(PACK.totalLabel + "：" + p.total + " 分 · " + band.name);
+lines.push("最高维度：" + s[0].name + " " + p.s[s[0].id] + " 分");
+lines.push("次高维度：" + s[1].name + " " + p.s[s[1].id] + " 分");
+lines.push("—— 灵魂测试局");
+return lines.join("\n");
+}
+function renderReport(p, fromHash){
+var band = bandFor(p.total);
+var s = sortedDims(p.s);
+var top = s[0], second = s[1];
+var tags = pickTags(p.total);
+var url = location.href.split("#")[0] + "#r=" + b64e(JSON.stringify(p));
+var html = "";
+html += '<div class="rcard"><div class="rlabel">' + esc(PACK.totalLabel) + '</div>';
+html += '<div class="rscore">' + p.total + '<small> / 100</small></div>';
+html += '<div class="rname">' + esc(band.name) + '</div><div class="ren">' + esc(PACK.en) + '</div>';
+html += '<div class="rtags">' + tags.map(function(t){ return '<span class="rtag">' + esc(t) + '</span>';}).join("") + '</div>';
+html += '<div class="rsec"><h4>主导倾向</h4><p>' + esc(band.text) + '</p></div>';
+html += '<div class="rsec"><h4>最高维度 · ' + esc(top.name) + ' ' + p.s[top.id] + ' 分</h4><p>' + esc(top.blurb) + '</p></div>';
+html += '<div class="rsec"><h4>次高维度 · ' + esc(second.name) + ' ' + p.s[second.id] + ' 分</h4><p>' + esc(second.blurb) + '</p></div>';
+html += '<div class="rsec"><h4>维度雷达</h4><canvas class="radar" id="radarCv" width="420" height="420"></canvas>';
+html += '<div class="legend"><span><i style="background:var(--accent)"></i>你的得分</span><span><i style="background:var(--line)"></i>满分 100</span></div></div>';
+html += '<div class="rsec"><h4>维度排行</h4>';
+s.forEach(function(d){
+var cls = d.side === "light"? "light": (d.side === "shadow"? "shadowbar": "");
+html += '<div><span class="dimname">' + esc(d.name) + '</span><span class="dimscore">' + p.s[d.id] + '</span><div class="bar ' + cls + '"><i style="width:' + p.s[d.id] + '%"></i></div></div>';
+});
+html += '</div>';
+if(PACK.pairs && PACK.pairs.length){
+html += '<div class="rsec"><h4>对位解读</h4>';
+PACK.pairs.forEach(function(pr){
+var a = dimOf({dim:pr.a}), b = dimOf({dim:pr.b});
+html += '<div class="pairbox"><div class="pt">' + esc(pr.title) + ' <span>' + (a?esc(a.name):"") + ' ' + p.s[pr.a] + ' · ' + (b?esc(b.name):"") + ' ' + p.s[pr.b] + '</span></div><p>' + esc(pr.text) + '</p></div>';
+});
+html += '</div>';
+}
+(PACK.matrices || []).forEach(function(m){
+html += '<div class="rsec"><h4>' + esc(m.title) + '</h4>';
+m.rows.forEach(function(row){
+html += '<div class="mrow"><div class="ml">' + esc(row.label) + '</div><p>' + esc(row.text) + '</p></div>';
+});
+html += '</div>';
+});
+if(PACK.daily && PACK.daily.length){
+html += '<div class="rsec"><h4>日常里的你</h4>';
+PACK.daily.forEach(function(d){ html += '<div class="pairbox"><div class="pt">' + esc(d.title) + '</div><p>' + esc(d.text) + '</p></div>';});
+html += '</div>';
+}
+if(PACK.suggestions && PACK.suggestions.length){
+html += '<div class="rsec"><h4>平衡建议</h4>';
+PACK.suggestions.forEach(function(g){ html += '<div class="pairbox"><div class="pt">' + esc(g.title) + '</div><p>' + esc(g.text) + '</p></div>';});
+html += '</div>';
+}
+html += '<div class="rsec"><h4>写在最后</h4><p style="text-align:center">' + esc(PACK.quote) + '</p></div>';
+html += '</div>';
+html += '<div class="rbtns"><div class="row2"><button class="btn btn-ghost" onclick="copyText()">复制结果</button><button class="btn btn-ghost" onclick="copyLink()">复制报告链接</button></div>';
+html += '<button class="btn btn-primary" onclick="goAuth()">再测一次</button>';
+html += '<button class="btn btn-ghost" onclick="goHome()">回到封面</button></div>';
+html += '<p class="disclaimer">' + esc(PACK.disclaimer) + '<br>报告链接公开，拿到链接即可查看完整报告。</p>';
+html += '<div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>';
+$("resultBox").innerHTML = html;
+window.__reportPayload = p;
+window.__reportUrl = url;
+requestAnimationFrame(function(){ drawRadar(p.s);});
+}
+function drawRadar(scores){
+var cv = $("radarCv"); if(!cv) return;
+var ctx = cv.getContext("2d");
+var W = 420, C = 210, R = 148;
+ctx.clearRect(0, 0, W, W);
+ctx.strokeStyle = "rgba(160,150,190,.28)"; ctx.fillStyle = "#b9aecf";
+ctx.lineWidth = 1;
+var n = PACK.dimensions.length;
+[0.25, 0.5, 0.75, 1].forEach(function(f){
+ctx.beginPath();
+for(var i=0;i<n;i++){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var x = C + Math.cos(a)*R*f, y = C + Math.sin(a)*R*f;
+i===0? ctx.moveTo(x,y): ctx.lineTo(x,y);
+}
+ctx.closePath(); ctx.stroke();
+});
+for(var i=0;i<n;i++){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+ctx.beginPath(); ctx.moveTo(C, C); ctx.lineTo(C + Math.cos(a)*R, C + Math.sin(a)*R); ctx.stroke();
+}
+/* polygon */
+ctx.beginPath();
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var r = (scores[d.id] / 100) * R;
+var x = C + Math.cos(a)*r, y = C + Math.sin(a)*r;
+i===0? ctx.moveTo(x,y): ctx.lineTo(x,y);
+});
+ctx.closePath();
+ctx.fillStyle = "rgba(212,169,78,.28)"; ctx.fill();
+ctx.strokeStyle = "#d4a94e"; ctx.lineWidth = 2; ctx.stroke();
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var r = (scores[d.id] / 100) * R;
+ctx.beginPath(); ctx.arc(C + Math.cos(a)*r, C + Math.sin(a)*r, 3.5, 0, 7); ctx.fillStyle = "#d4a94e"; ctx.fill();
+});
+/* labels */
+ctx.font = "12px sans-serif"; ctx.fillStyle = "#cfc6e2";
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var x = C + Math.cos(a)*(R+20), y = C + Math.sin(a)*(R+20);
+ctx.textAlign = Math.cos(a) > 0.3? "left": (Math.cos(a) < -0.3? "right": "center");
+ctx.textBaseline = "middle";
+ctx.fillText(d.name, x, y);
+});
+}
+function copyText(){
+var t = reportText(window.__reportPayload || {s:{}, total:0});
+copyStr(t, "结果已复制，去分享吧。");
+}
+function copyLink(){
+copyStr(window.__reportUrl || location.href, "报告链接已复制，任何人打开都能看。");
+}
+function copyStr(t, msg){
+function done(){ alert(msg);}
+if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ fallback();});}
+else fallback();
+function fallback(){
+var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy"); done();}catch(e){ alert("复制失败，请长按手动复制。");}
+document.body.removeChild(ta);
+}
+}
+
+/* ---------- history ---------- */
+function renderHistory(){
+var h = lsGet("history", []);
+var box = $("historyList");
+if(!h.length){ box.innerHTML = '<p class="muted" style="margin-top:16px">还没有历史报告。做完一份测试后，报告会自动出现在这里。</p>'; return;}
+box.innerHTML = "";
+h.forEach(function(it){
+var b = document.createElement("button");
+b.className = "hitem";
+b.innerHTML = '<div class="ht">' + esc(PACK.title) + ' · ' + esc(it.band) + '</div><div class="hm">' + esc(PACK.totalLabel) + ' ' + it.total + ' 分 · ' + esc(it.date) + ' · 编号 ' + esc(it.token.slice(0,8)) + '</div>';
+b.onclick = function(){ location.hash = it.hash;};
+box.appendChild(b);
+});
+}
+
+/* ---------- seller ---------- */
+function renderSeller(){
+var codes = allCodes(), u = usageMap();
+var html = '<table class="codes"><tr><th>授权码</th><th>来源</th><th>已用 / 上限</th><th>状态</th></tr>';
+codes.forEach(function(c){
+var used = u[c.code] || 0;
+var st = used >= c.maxUses? "已用完": "可用";
+html += '<tr><td><code class="c">' + esc(c.code) + '</code></td><td>' + (c.demo? "预置演示": "本机生成") + '</td><td>' + used + ' / ' + c.maxUses + '</td><td>' + st + '</td></tr>';
+});
+html += '</table><p class="small muted" style="margin-top:10px">共 ' + codes.length + ' 个码。预置演示码可直接用于测试购买流程。</p>';
+$("codeTable").innerHTML = html;
+}
+function genCodes(){
+var n = parseInt($("genCount").value || "10", 10);
+if(!(n >= 1 && n <= 200)){ alert("一次生成 1–200 个。"); return;}
+var gen = lsGet("codes", []), have = {};
+allCodes().forEach(function(c){ have[c.code] = 1;});
+var made = 0, guard = 0;
+while(made < n && guard < n*50){ guard++; var c = randCode(); if(!have[c]){ have[c]=1; gen.push(c); made++;}}
+lsSet("codes", gen);
+renderSeller();
+alert("已生成 " + made + " 个授权码。");
+}
+function codesText(){
+var u = usageMap();
+return allCodes().map(function(c){ return c.code + "\t已用 " + (u[c.code]||0) + "/" + c.maxUses;}).join("\n");
+}
+function exportCodes(){
+var blob = new Blob([codesText()], {type:"text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "codes-" + PACK.id + ".txt";
+document.body.appendChild(a); a.click();
+setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove();}, 500);
+}
+function copyCodes(){ copyStr(codesText(), "码表已复制。");}
+
+/* ---------- init / routing ---------- */
+function fillHome(){
+document.title = PACK.title + " · " + PACK.subtitle + " · 灵魂测试局";
+$("home-en").textContent = PACK.en;
+$("home-title").innerHTML = esc(PACK.title) + "<br>" + esc(PACK.subtitle);
+$("home-sub").textContent = PACK.tagline;
+$("home-meta").innerHTML = PACK.meta.map(function(m){ return "<span>" + esc(m) + "</span>";}).join("");
+var how = "";
+how += "<p><b>" + esc(PACK.totalLabel) + "</b>是这份测试的总分，" + esc(PACK.totalNote) + "</p>";
+how += "<p>每道题都没有对错，凭第一感觉选最像你的那一个。做完会得到一份完整报告：总分解读、最高维度、维度雷达、维度排行、对位解读、日常表现和平衡建议。</p>";
+how += "<p>报告可以生成专属链接分享给朋友，朋友打开链接就能直接看你的报告，不需要授权码。</p>";
+$("home-how").innerHTML = how;
+}
+function route(){
+var h = location.hash || "";
+if(h.indexOf("#r=") === 0){
+try{
+var p = JSON.parse(b64d(h.slice(3)));
+if(p && p.id === PACK.id && p.s && typeof p.total === "number"){
+renderReport(p, true);
+show("v-result");
+return;
+}
+}catch(e){}
+alert("报告链接无效或已损坏。");
+}
+var q = new URLSearchParams(location.search);
+if(q.get("seller") === "1"){ goSeller(); return;}
+goHome();
+}
+(function init(){
+var cs = PACK.colors || {};
+var root = document.documentElement.style;
+Object.keys(cs).forEach(function(k){ root.setProperty("--"+k, cs[k]);});
+fillHome();
+route();
+window.addEventListener("hashchange", route);
+})();
+</script>
+</body>
+</html>
