@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>你的财运体质 · 测测你是哪种搞钱体质 · 灵魂测试局</title>
+<style>
+:root{
+    --accent:#e8c15a;
+  --accent2:#7bc8a4;
+  --bg:#0f1f16;
+  --bg2:#16291d;
+  --btnBg:#f0f7ee;
+  --btnInk:#0f1f16;
+  --card:#1a2f22;
+  --ink:#f0f7ee;
+  --light:#e8c15a;
+  --line:#2e4a38;
+  --muted:#b3c9b8;
+  --shadow:#7bc8a4;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+html{overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;min-height:48px;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 64px;position:relative}
+.view{display:none}
+.view.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.en{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+.brandfoot{text-align:center;margin-top:34px;font-size:12px;color:var(--muted);letter-spacing:.2em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:0 30px;font-size:16px;font-weight:600;letter-spacing:.05em;min-height:52px}
+.btn-primary{background:var(--btnBg);color:var(--btnInk);width:100%}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);width:100%}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5}
+.linkbtn{background:none;border:none;color:var(--muted);font-size:14px;padding:12px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+h1{font-size:38px;line-height:1.3;font-weight:900;margin:16px 0 8px;letter-spacing:.01em}
+h2{font-size:22px;line-height:1.5;font-weight:800;margin:0}
+h3{font-size:16px;margin:0 0 10px;letter-spacing:.1em}
+p{margin:0 0 12px;font-size:15.5px;line-height:1.95}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.center{text-align:center}
+
+/* ---------- HOME ---------- */
+.cover{padding:52px 4px 8px;text-align:center}
+.cover .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:12.5px;color:var(--muted);letter-spacing:.12em}
+.cover .sub{color:var(--muted);font-size:15px;line-height:1.95;margin:16px auto 0;max-width:440px}
+.rule{width:56px;height:2px;background:var(--accent);margin:24px auto;opacity:.85;border-radius:2px}
+.meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.meta span{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px}
+.start{margin:30px auto 8px;display:flex}
+.how{margin-top:34px;text-align:left}
+.how h4{margin:0 0 8px;font-size:16px}
+.how p{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+.how b{color:var(--ink)}
+.homelinks{display:flex;justify-content:center;gap:4px;margin-top:10px;flex-wrap:wrap}
+.glow{position:absolute;top:-120px;right:-100px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 68%);opacity:.22;pointer-events:none}
+.glow2{position:absolute;top:420px;left:-140px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 68%);opacity:.14;pointer-events:none}
+
+/* ---------- AUTH ---------- */
+.authbox{padding:40px 4px 8px;text-align:center}
+.authbox h2{font-size:26px;margin:12px 0 6px}
+.codeinput{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font-size:26px;letter-spacing:.45em;text-align:center;padding:16px 10px 16px 20px;margin:22px 0 8px;text-transform:uppercase;outline:none}
+.codeinput:focus{border-color:var(--accent)}
+.codehint{font-size:12.5px;color:var(--muted);line-height:1.8}
+.err{display:none;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);color:#ff9a9a;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:14px;text-align:left}
+.err.show{display:block}
+.okmsg{display:none;background:rgba(90,220,150,.1);border:1px solid rgba(90,220,150,.4);color:#8fe6b6;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:14px;text-align:left}
+.okmsg.show{display:block}
+
+/* ---------- QUIZ ---------- */
+.qtop{display:flex;align-items:center;gap:12px;padding:22px 0 4px}
+.back{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.qcount{font-size:13px;color:var(--muted);white-space:nowrap}
+.qround{font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.progress{flex:1;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease}
+.qcard{padding:26px 2px 0}
+.qcard h2{font-size:23px;line-height:1.6;font-weight:700;text-align:center;margin:16px 6px 8px}
+.qhint{text-align:center;font-size:13px;color:var(--muted);margin:0 0 24px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.5;min-height:56px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{background:var(--accent);color:#14101d;border-color:var(--accent);font-weight:700}
+.opt .n{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;text-align:center;line-height:19px;font-size:12px;margin-right:10px;opacity:.7}
+
+/* ---------- RESULT ---------- */
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 22px 26px;margin-top:22px;position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--accent2),transparent 70%);opacity:.25}
+.rlabel{text-align:center;font-size:13px;color:var(--muted);letter-spacing:.3em}
+.rscore{text-align:center;font-size:76px;font-weight:900;line-height:1.1;margin:10px 0 0;color:var(--accent)}
+.rscore small{font-size:22px;color:var(--muted);font-weight:400}
+.rname{text-align:center;font-size:30px;font-weight:900;margin:6px 0 2px;line-height:1.3}
+.ren{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.18em}
+.rtags{display:flex;gap:8px;justify-content:center;margin:18px 0 2px;flex-wrap:wrap}
+.rtag{border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:13.5px;background:var(--bg2)}
+.rsec{border-top:1px solid var(--line);padding:20px 2px 2px;margin-top:20px;position:relative}
+.rsec h4{text-align:center;font-size:16px;margin:0 0 10px;letter-spacing:.12em}
+.rsec p{font-size:15px;line-height:2;text-align:justify}
+.rsec .dimname{font-size:15px;font-weight:800}
+.rsec .dimscore{float:right;color:var(--accent);font-weight:800}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar.light i{background:var(--light)}
+.bar.shadowbar i{background:var(--shadow)}
+.pairbox{background:var(--bg2);border-radius:14px;padding:15px 16px;margin-top:12px}
+.pairbox .pt{font-size:15px;font-weight:800;margin-bottom:4px}
+.pairbox .pt span{color:var(--muted);font-weight:400;font-size:13px}
+.pairbox p{font-size:14.5px;margin:0}
+.mrow{display:flex;gap:10px;padding:12px 0;border-top:1px dashed var(--line)}
+.mrow:first-of-type{border-top:none}
+.mrow .ml{flex:none;width:74px;font-size:13.5px;font-weight:700;color:var(--accent);padding-top:2px}
+.mrow p{flex:1;font-size:14.5px;margin:0}
+.rbtns{display:flex;flex-direction:column;gap:11px;margin-top:24px}
+.rbtns .row2{display:flex;gap:11px}
+.rbtns .row2 .btn{flex:1}
+.disclaimer{font-size:12px;color:var(--muted);line-height:1.9;text-align:center;margin-top:20px}
+canvas.radar{width:100%;max-width:420px;height:auto;display:block;margin:6px auto 0}
+.legend{display:flex;justify-content:center;gap:16px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- HISTORY / SELLER ---------- */
+.hitem{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:10px}
+.hitem .ht{font-size:16px;font-weight:700}
+.hitem .hm{font-size:13px;color:var(--muted);margin-top:2px}
+table.codes{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+table.codes th,table.codes td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left}
+table.codes th{color:var(--muted);font-size:12.5px}
+code.c{font-family:ui-monospace,Menlo,monospace;letter-spacing:.12em;font-size:14px}
+textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:13.5px;line-height:1.7;font-family:ui-monospace,Menlo,monospace}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0 0}
+@media(max-width:380px){h1{font-size:32px}.rscore{font-size:64px}.qcard h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="glow"></div><div class="glow2"></div>
+
+<!-- HOME -->
+<section class="view active" id="v-home">
+  <div class="cover">
+    <div class="badge">灵魂测试局 · SOUL TEST LAB</div>
+    <div class="en" id="home-en" style="margin-top:18px"></div>
+    <h1 id="home-title"></h1>
+    <div class="rule"></div>
+    <p class="sub" id="home-sub"></p>
+    <div class="meta" id="home-meta" style="margin-top:22px"></div>
+    <button class="btn btn-primary start" onclick="goAuth()">开始测试 →</button>
+    <p class="small muted center" style="margin-top:10px">需要授权码进入 · 购买后凭码作答</p>
+    <div class="homelinks">
+      <button class="linkbtn" onclick="goHistory()">查看我的历史报告</button>
+    </div>
+  </div>
+  <div class="card how">
+    <h4>这份测试怎么读</h4>
+    <div id="home-how"></div>
+  </div>
+  <div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>
+  <div class="center" style="margin-top:14px"><button class="linkbtn" onclick="goSeller()" style="font-size:12px">卖家入口</button></div>
+</section>
+
+<!-- AUTH -->
+<section class="view" id="v-auth">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Authorization</span></div>
+  <div class="authbox">
+    <div class="en">Enter Code</div>
+    <h2>输入授权码</h2>
+    <p class="muted" style="font-size:14px">授权码是购买后收到的 8 位码<br>请勿分享给他人</p>
+    <input class="codeinput" id="codeInput" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="________">
+    <p class="codehint" id="codeHint">8 位字符 · 仅含 A–Z 与 2–9（不含 I、O、1、0）</p>
+    <div class="err" id="authErr"></div>
+    <div class="okmsg" id="authOk"></div>
+    <button class="btn btn-primary" style="margin-top:20px" id="btnVerify" onclick="verifyCode()">验证并开始</button>
+    <p class="small muted center" style="margin-top:14px">验证通过后授权保存在本机，下次自动填入，<br>但每次开始仍需点一次验证。</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <div class="qtop">
+    <button class="back" id="btnBack" onclick="prevQ()" aria-label="上一题">‹</button>
+    <div class="qcount" id="qcount">1 / 42</div>
+    <div class="qround" id="qround"></div>
+    <div class="progress"><i id="qbar" style="width:2%"></i></div>
+  </div>
+  <div class="qcard">
+    <div class="en center" id="qen">Question 01</div>
+    <h2 id="qtext"></h2>
+    <p class="qhint">凭第一感觉选，最像你的那个就好</p>
+    <div class="opts" id="qopts"></div>
+  </div>
+  <p class="small muted center" style="margin-top:26px">答完自动进入下一题 · 可点左上角返回修改</p>
+</section>
+
+<!-- RESULT -->
+<section class="view" id="v-result">
+  <div id="resultBox"></div>
+</section>
+
+<!-- HISTORY -->
+<section class="view" id="v-history">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">History</span></div>
+  <div style="padding:26px 2px 0">
+    <h2>我的历史报告</h2>
+    <p class="muted" style="font-size:14px">只保存在这台设备上，换设备或清缓存会消失。</p>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+<!-- SELLER -->
+<section class="view" id="v-seller">
+  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Seller</span></div>
+  <div style="padding:26px 2px 0">
+    <h2>卖家视图</h2>
+    <p class="muted" style="font-size:14px">生成授权码、查看每码使用次数、导出码表。码表只存在这台设备上，导出后请自行保存。</p>
+    <div class="card" style="margin-top:16px">
+      <h3>生成授权码</h3>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input id="genCount" type="number" min="1" max="200" value="10" style="flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:16px;min-height:48px">
+        <button class="btn btn-primary" style="width:auto;padding:0 22px" onclick="genCodes()">生成</button>
+      </div>
+      <p class="small muted" style="margin-top:10px">每码默认可完成 1 次提交（做完一份报告即用完）。生成后出现在下方码表里。</p>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button class="btn btn-ghost" style="flex:1" onclick="exportCodes()">导出码表 (.txt)</button>
+        <button class="btn btn-ghost" style="flex:1" onclick="copyCodes()">复制全部</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>码表 · 使用情况</h3>
+      <div id="codeTable"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>能力边界（请如实告诉买家）</h3>
+      <p class="small muted" style="margin:0">本站是静态页，没有服务端。授权码校验、次数统计都在买家浏览器本地完成：能拦住随手转发和不懂技术的人，但懂行的人看源码就能绕过。报告链接天生公开，拿到链接就能看完整报告——这是设计如此，报告被分享等于给测试打广告。想做到服务端验码，需要另搭一个小的服务端校验服务。</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+var PACK = {"bands": [{"min": 75, "name": "天生聚宝盆", "text": "你属于天生会攒钱的体质：赚钱有动力，存钱有节奏，花钱有分寸。工资到账先存后花，冲动消费很少得手，闲钱也能稳稳地动起来。别人还在为月底发愁，你的存款已经悄悄上了台阶。继续保持这份清醒，你的钱包会越来越鼓。"}, {"min": 60, "name": "稳健守财型", "text": "你的财运体质很稳：该赚的时候不含糊，该存的时候不手软，花钱也大多在计划内。偶尔会为打折心动、为喜欢的东西破例，但总体上收支有数、心里有底。只要再收一收冲动消费的口子，你的存款速度还能再上一个台阶。"}, {"min": 45, "name": "随性花钱型", "text": "你和钱的关系比较随性：赚得到也花得掉，存钱全凭心情。喜欢的东西忍不住下单，打折一来就想凑单，月底一看账单才想起要存钱。其实你不缺赚钱的能力，缺的是一个“先存后花”的小习惯，改掉这一点，钱包会轻松很多。"}, {"min": 0, "name": "月光快乐型", "text": "你的钱来得快去得也快，工资到账没几天就见了底，存钱计划总是从下个月开始。不是你不会赚钱，是花钱的快乐太直接，存钱的成就感来得太慢。试试发工资先转走一笔再花，给自己设一个小目标，钱包会慢慢学会留住钱。"}], "colors": {"accent": "#e8c15a", "accent2": "#7bc8a4", "bg": "#0f1f16", "bg2": "#16291d", "btnBg": "#f0f7ee", "btnInk": "#0f1f16", "card": "#1a2f22", "ink": "#f0f7ee", "light": "#e8c15a", "line": "#2e4a38", "muted": "#b3c9b8", "shadow": "#7bc8a4"}, "daily": [{"text": "发工资那天的心情，基本能看出你的财运体质：先存一笔的人当天就踏实，先奖励自己的人快乐来得快去得也快。到账先转走要存的部分，剩下的再安心花。", "title": "发工资那天"}, {"text": "逛街是你的财运照妖镜，清单之外多看一眼就想买，试穿一下就舍不得放下。定个规矩：不在清单上的东西先放购物车冷静三天，还想买再说。", "title": "逛街时"}, {"text": "打折对你是省钱还是破财，全看买的是不是本来就需要的东西。凑单前先问自己：没有这个满减，我还会买它吗？答案是否定的，就果断放下。", "title": "看到打折时"}, {"text": "年底算账最容易看出一年下来钱都去哪了。花掉的钱里有多少是真正让你开心的，有多少是冲动买单。把账算清楚，明年的钱就知道该往哪放。", "title": "年底算账时"}], "dimensions": [{"blurb": "你对搞钱是真的上心，工资到账先想怎么让钱变多，刷到赚钱路子就想研究一番。休息日也闲不住，总想把时间换成收入，赚钱对你来说更像一种乐趣。", "en": "Earning Desire", "id": "earning", "low": "你对赚钱这件事比较佛系，够用就行，不太会主动琢磨开源。钱来了就接住，不来也不焦虑。", "name": "赚钱欲", "side": "neutral"}, {"blurb": "你存钱有一套自己的节奏：发工资先存后花，存款数字涨一点都能开心半天。哪怕手头紧也要抠出一点存上，这种自律让钱包越来越有底气。", "en": "Saving Power", "id": "saving", "low": "你存钱比较随缘，有就存一点，没有也不强求。钱在手里才觉得实在，存银行总觉得少了点花钱的快乐。", "name": "存钱力", "side": "neutral"}, {"blurb": "你花钱全凭手感，喜欢的东西先下单再说，逛街总能超预算，打折一来就忍不住凑单。买东西的快乐很直接，就是事后看账单会有点小肉疼。", "en": "Spending Impulse", "id": "spending", "low": "你花钱相当克制，买东西之前先问需不需要，冲动消费很少找上你。购物车能躺很久，钱包在你手里很安全。", "name": "花钱冲动", "side": "neutral"}, {"blurb": "你对投资这件事胆子不小，愿意拿闲钱试水新机会，涨跌面前也稳得住。别人追热点时你反而更冷静，敢下手也懂得看风险。", "en": "Investing Courage", "id": "investing", "low": "你对投资比较谨慎，宁愿钱安安稳稳躺着，也不想冒风险折腾。不懂的东西不碰，安全感比收益更重要。", "name": "投资胆量", "side": "neutral"}, {"blurb": "你对意外之财挺上心的，抽奖、红包、各种活动都愿意参与，图个热闹也盼着惊喜。偶然多得一笔钱，你会认真想想怎么用好它。", "en": "Windfall Mindset", "id": "luck", "low": "你基本不靠运气吃饭，抽奖红包随缘参与，中不中都无所谓。踏实赚钱才是主路线，意外之财来了也只是添头。", "name": "偏财运", "side": "neutral"}, {"blurb": "你是个能等的人：攒钱按年来算，买东西能等降价，做事愿意慢慢磨出结果。慢一点没关系，稳稳当当走到目标才是你的风格。", "en": "Financial Patience", "id": "patience", "low": "你耐心不太够用，赚钱想快一点，买东西想马上拥有，等的过程总觉得煎熬。见效慢的事，你很难坚持到底。", "name": "理财耐心", "side": "neutral"}, {"blurb": "你很容易满足：钱够用、日子舒坦就觉得很好，不会因为别人的新车新房就焦虑。买东西只看自己需不需要，日子过得踏实又自在。", "en": "Contentment", "id": "content", "low": "你对现在的生活总觉得还差点什么，别人的好日子会让你有点坐不住。想要的东西很多，满足感来得慢一些。", "name": "知足度", "side": "neutral"}], "disclaimer": "这是一份自我探索测试，并非经过验证的心理测量，结果仅供娱乐与自我参考。", "en": "MONEY BODY", "id": "money-fortune", "intro": ["每个月工资到账，你是先存一笔再花，还是先奖励自己再说？打折一来就忍不住凑单，还是能淡定等到真正需要？这份测试从赚钱、存钱、花钱、投资等 7 个角度，测测你的搞钱体质。", "28 道题，全部围绕发工资、逛街、打折、红包这些金钱日常，没有说教，没有标准答案。测完你会知道，自己的钱到底都去哪了，以及怎么让它留下来。"], "likert": ["完全不符合", "不太符合", "说不准", "比较符合", "非常符合"], "matrices": [{"rows": [{"dim": "earning", "label": "工资刚到账", "text": "工资一到手就想先奖励自己，赚钱的劲头全花在了消费上。"}, {"dim": "spending", "label": "打折满减一来", "text": "看到满减就忍不住凑单，买了一堆不需要的东西，省下的钱全搭了进去。"}, {"dim": "investing", "label": "看到别人赚钱", "text": "听别人说赚了钱就心痒难耐，不研究清楚就想跟着下手试试。"}, {"dim": "saving", "label": "手头有点闲钱", "text": "存款目标一松动，闲钱就悄悄流向购物车，月底一看又没存下。"}, {"dim": "luck", "label": "抽中一点小奖", "text": "中了点小钱就觉得手气正旺，忍不住想再多试几次看看。"}, {"dim": "patience", "label": "等得不耐烦", "text": "攒钱攒到一半觉得太慢了，一着急就把原来的计划全推翻了。"}], "title": "破财预警矩阵"}, {"rows": [{"dim": "saving", "label": "发工资当天", "text": "发工资先把要存的钱转走，剩下的再安排花销，雷打不动。"}, {"dim": "spending", "label": "逛街之前", "text": "出门前列好清单再逛街，清单之外的东西先放购物车冷静三天。"}, {"dim": "earning", "label": "看到赚钱机会", "text": "看到赚钱机会先研究再动手，搞清楚路子再投入时间和精力。"}, {"dim": "investing", "label": "闲钱没处放", "text": "不懂的投资先不碰，拿小钱试水，边学边做，稳字当头不贪心。"}, {"dim": "luck", "label": "收到意外之财", "text": "红包、退税这些多出来的钱先存一半，剩下的再慢慢花。"}, {"dim": "patience", "label": "年底算总账", "text": "年底回头一看，细水长流攒下来的钱比想象中多得多。"}], "title": "聚财习惯矩阵"}], "meta": ["28 道题", "7 个维度", "约 5 分钟"], "pairs": [{"a": "earning", "b": "saving", "text": "你赚钱的劲头和存钱的习惯配不配，直接决定钱包的厚度。赚得多存不住等于白忙，存得稳赚得慢也难加速。让赚钱的动力配上先存后花的习惯，钱才能真的留下来。", "title": "赚钱 × 存钱"}, {"a": "spending", "b": "investing", "text": "花钱冲动的人往往也敢在投资上下手，胆子大是优点，冲动却是短板。把花钱时的果断留给真正看懂的机会，把一时上头的钱先放一放，胆量才能变成收益。", "title": "花钱 × 投资"}, {"a": "luck", "b": "patience", "text": "你对意外之财的态度和耐心是一对搭档：越是不指望运气，越能沉住气慢慢攒；越是盼着惊喜，越容易心浮气躁。把运气当作添头，把耐心当作主菜，日子会越过越稳。", "title": "偏财 × 耐心"}, {"a": "spending", "b": "content", "text": "花钱的冲动常常来自“别人有我也要有”，而知足感恰恰是它的刹车。越清楚自己真正需要什么，越不容易为别人的生活买单。知足不是不花钱，是把钱花在真正让自己开心的地方。", "title": "花钱 × 知足"}], "questions": [{"dim": "earning", "text": "发工资那天，我第一反应是算这个月能多攒下多少，而不是先想奖励自己什么。", "variants": ["工资到账的短信一响，我脑子里先过一遍这个月的开销账。", "每个月最期待的不是发工资本身，而是看到存款数字往上跳。"]}, {"dim": "earning", "text": "看到别人搞副业赚了钱，我会马上想：这事我能不能也试试。", "variants": ["刷到有人靠副业多赚一份收入，我的第一反应是研究他是怎么做到的。", "听说朋友接了个私活，我会追问他从哪接的、好不好上手。"]}, {"dim": "earning", "text": "休息日闲下来，我宁愿琢磨点能赚钱的事，也不愿意纯躺着刷手机。", "variants": ["周末没事干的时候，我总想找点能变现的活儿干干。", "躺平超过半天我就会坐不住，总觉得时间能换成点什么。"]}, {"dim": "earning", "text": "聊到赚钱的话题我就来劲，能跟人聊半天怎么开源、怎么多挣点。", "variants": ["饭桌上聊起谁谁又涨工资了，我比谁都听得认真。", "一听到新的赚钱路子，我就忍不住打听细节。"]}, {"dim": "saving", "text": "工资一到账，我会先把要存的那部分转走，剩下的才是这个月能花的。", "variants": ["发工资当天我一定先存一笔，剩下的钱花起来才安心。", "我的规矩是先存后花，存完的钱就当它不存在。"]}, {"dim": "saving", "text": "看到存款余额一点点变多，我心里特别踏实，比买了新东西还开心。", "variants": ["存款上的数字涨一格，我能高兴半天。", "比起拆快递，我更喜欢看存款余额慢慢变厚。"]}, {"dim": "saving", "text": "就算这个月手头紧，我也会想办法抠出一点存起来，断了就难受。", "variants": ["哪怕只能存两百块，我也要把这个月的存款打卡续上。", "这个月没存钱，我会觉得浑身不对劲，像少了点什么。"]}, {"dim": "saving", "text": "买东西之前我会先算算：这笔钱花了，这个月的存款目标还保得住吗？", "variants": ["下单前我总会看一眼存款目标，超了就先放购物车冷静几天。", "大件开销之前，我先算存款计划会不会被打乱。"]}, {"dim": "spending", "text": "看到喜欢的东西，我常常是先下单再想需不需要，购物车很少过夜。", "variants": ["刷到心动的东西，我的手比脑子快，经常秒下单。", "喜欢的东西不买下来，我会惦记好几天，干脆买了了事。"]}, {"dim": "spending", "text": "逛街本来只想买一瓶水，结果拎回来一大袋，结账时才发现超了预算。", "variants": ["每次说好只逛不买，最后总会提着几袋东西出来。", "商场里走一圈，我的预算就像没存在过一样。"]}, {"dim": "spending", "text": "打折、满减、限时抢购一出现，我就忍不住凑单，明明不需要也觉得不买就亏了。", "variants": ["看到“再买一件就满减”，我立刻开始找东西凑单。", "限时折扣一弹出来，我的理智就下线了。"]}, {"dim": "spending", "text": "心情不好的时候，我最有效的解压方式就是买点东西，买完心情立马好一半。", "variants": ["工作受了气，我会去下单点好吃的好用的犒劳自己。", "一不开心我就想逛购物软件，买点东西转移注意力。"]}, {"dim": "investing", "text": "听说一个投资机会，我的第一反应是研究它怎么赚钱，而不是先想它会不会亏。", "variants": ["朋友聊起自己投了什么赚了，我会立刻想去了解这个东西。", "看到一个新的投资渠道，我总想先试一小笔看看。"]}, {"dim": "investing", "text": "账户里的钱涨涨跌跌，我能稳住不慌，跌了也不急着割肉跑路。", "variants": ["投资的钱浮亏一截，我能淡定地等它回来，不天天盯着看。", "市场一波动，我的第一反应是想想有没有机会，而不是赶紧跑。"]}, {"dim": "investing", "text": "我愿意拿一部分闲钱去试新的投资方式，哪怕一开始不太懂，边学边做。", "variants": ["手里有点闲钱，我总想让它动起来，而不是只躺在活期里。", "不懂的投资我也敢小额试试水，亏了就当交学费。"]}, {"dim": "investing", "text": "别人都在冲的时候，我反而会冷静下来想想，现在进场是不是太晚了。", "variants": ["大家都在追一个热门投资时，我会先停下来看看风险。", "越是人人都在说赚钱的东西，我越想先搞清楚再说。"]}, {"dim": "luck", "text": "抽奖、红包、刮刮乐这种事，我参与图个开心，中不中都无所谓。", "variants": ["公司年会抽奖，我就是去凑热闹的，中了是惊喜，没中也不失落。", "抢红包我抢得挺起劲，但抢到一分钱也能笑半天。"]}, {"dim": "luck", "text": "偶然多得了一笔钱，比如退税、报销、红包，我会先想怎么用好它，而不是马上花掉。", "variants": ["突然收到一笔意外收入，我会先把它放进存款，再想怎么花。", "多发了一笔奖金，我第一反应是存起来一部分再说。"]}, {"dim": "luck", "text": "我不指望天上掉馅饼，踏实赚钱才是正路，意外之财来了就当是锦上添花。", "variants": ["我不靠抽奖发财，意外得来的钱花起来反而更谨慎。", "对我来说，运气是加分项，不是赚钱的主计划。"]}, {"dim": "luck", "text": "看到别人中奖、捡漏，我会替他高兴，但不会眼红到想自己也去碰运气。", "variants": ["朋友抽中大奖，我真心替他开心，但不会跟着去买一堆彩票。", "别人靠运气赚了一笔，我羡慕一下就过去了，不会改变自己的节奏。"]}, {"dim": "patience", "text": "攒钱这件事，我能接受慢慢来，一年两年地坚持，不指望一夜暴富。", "variants": ["我的存款计划是按年来算的，细水长流才安心。", "让我每个月雷打不动存一笔，我能坚持很久。"]}, {"dim": "patience", "text": "买东西我能等，等降价、等大促、等自己真的需要，不急着立刻拥有。", "variants": ["看中的东西贵，我愿意等它打折，而不是咬牙马上买。", "购物车里的东西放一个月还想买，我才真的下单。"]}, {"dim": "patience", "text": "做一件需要长期投入的事，比如定投、学技能，我能坚持到看到结果。", "variants": ["一件要花很久才能见效的事，我愿意慢慢磨。", "只要方向对，让我坚持一年半载我也愿意。"]}, {"dim": "patience", "text": "赚钱慢一点我不怕，怕的是急功近利把本金折腾没了。", "variants": ["我宁愿赚得慢一点，也不想冒大风险折腾。", "稳稳当当的小步前进，比大起大落更让我安心。"]}, {"dim": "content", "text": "看到别人晒新车新房，我会羡慕一下，但回头还是觉得自己的日子挺好的。", "variants": ["朋友换了新手机新包，我欣赏一下，自己的还能用就继续用。", "别人的好日子我看着开心，但不会因此觉得自己的日子差。"]}, {"dim": "content", "text": "我觉得钱够用就好，能吃好睡好、偶尔犒劳自己，就已经很满足了。", "variants": ["每个月不为钱发愁、手头有点余钱，我就觉得日子挺舒坦。", "对我来说，够花、够存、够安心，就是很好的状态。"]}, {"dim": "content", "text": "别人买什么我就想买什么？不，我买东西只看自己需不需要。", "variants": ["流行什么我就买什么？不存在的，我只买自己真正喜欢的。", "看到别人都在买的东西，我不会跟风，先问自己用不用得上。"]}, {"dim": "content", "text": "回顾这一年，我更在意自己过得开不开心，而不是赚了多少钱。", "variants": ["年底算账，我先想的是今年过得值不值，而不是只看数字。", "钱多钱少我都会过好自己的日子，心态稳才是真的稳。"]}], "quote": "会花钱是一种能力，会留钱是一种本事。", "slug": "money-fortune", "subtitle": "测测你是哪种搞钱体质", "suggestions": [{"text": "发工资当天就把要存的钱转到另一个账户，剩下的才是这个月能花的。金额不用大，关键是每个月都做到，先让存钱变成习惯，再慢慢加码。", "title": "先存后花，雷打不动"}, {"text": "所有不在计划内的东西，先放购物车放满三天。三天后还想买再下单，大部分冲动都会自己冷静下来，一个月能省下不少冤枉钱。", "title": "购物车冷静三天"}, {"text": "每天花完钱随手记一笔，月底标出哪些花得值、哪些是冲动。看清钱的去向，下个月花钱自然就有了分寸，不用刻意节衣缩食。", "title": "记一笔快乐账"}, {"text": "手里长期不动的闲钱，先拿一小部分了解稳健的打理方式，边学边试。不要一次全押，也不要只躺着不动，让钱慢慢学会自己干活。", "title": "给闲钱找个去处"}], "tagline": "工资到账先存还是先花？", "tags": ["财运体质", "搞钱体质", "存钱习惯", "花钱习惯", "月光族", "存钱挑战", "金钱观测试", "工资规划", "冲动消费", "攒钱"], "title": "你的财运体质", "totalLabel": "财运指数", "totalNote": "总分是 7 个维度的平均分，反映你的整体财运体质。", "totalSide": "all"};
+var DEMO_CODES = ["7NMBJK9T", "G9HWD8DF", "PXJ6BRKQ"];
+var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+var LS = function(k){ return "soulab:" + PACK.id + ":" + k;};
+
+function $(id){ return document.getElementById(id);}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function lsGet(k, d){ try{ var v = localStorage.getItem(LS(k)); return v? JSON.parse(v): d;}catch(e){ return d;}}
+function lsSet(k, v){ try{ localStorage.setItem(LS(k), JSON.stringify(v));}catch(e){}}
+function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function b64d(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "="; return decodeURIComponent(escape(atob(s)));}
+function randFrom(alphabet, n){ var out=""; var a=new Uint8Array(n); (window.crypto||{}).getRandomValues? crypto.getRandomValues(a): a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256)}); for(var i=0;i<n;i++) out += alphabet[a[i] % alphabet.length]; return out;}
+function randCode(){ return randFrom(ALPHABET, 8);}
+function randToken(){ return randFrom(ALPHABET, 16);}
+
+/* ---------- code table ---------- */
+function allCodes(){
+var gen = lsGet("codes", []);
+return DEMO_CODES.map(function(c){ return {code:c, maxUses:1, demo:true};})
+.concat(gen.map(function(c){ return {code:c, maxUses:1, demo:false};}));
+}
+function usageMap(){ return lsGet("usage", {});}
+function codeStatus(code){
+var found = null;
+allCodes().forEach(function(c){ if(c.code === code) found = c;});
+if(!found) return {ok:false, reason:"notfound"};
+var used = usageMap()[code] || 0;
+if(used >= found.maxUses) return {ok:false, reason:"usedup", used:used, max:found.maxUses};
+return {ok:true, used:used, max:found.maxUses};
+}
+function fmtCheck(code){
+if(!code || code.length!== 8) return "授权码是 8 位，请检查位数。";
+for(var i=0;i<code.length;i++) if(ALPHABET.indexOf(code[i]) < 0)
+return "授权码含无效字符（不支持 I、O、1、0），请核对。";
+return null;
+}
+
+/* ---------- views ---------- */
+function show(id){
+document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active");});
+$(id).classList.add("active");
+window.scrollTo({top:0});
+}
+function goHome(){ show("v-home");}
+function goAuth(){
+show("v-auth");
+var saved = lsGet("authcode", "");
+if(saved) $("codeInput").value = saved;
+$("authErr").classList.remove("show");
+$("authOk").classList.remove("show");
+setTimeout(function(){ $("codeInput").focus();}, 300);
+}
+function goHistory(){ renderHistory(); show("v-history");}
+function goSeller(){ renderSeller(); show("v-seller");}
+
+function verifyCode(){
+var raw = $("codeInput").value || "";
+var code = raw.trim().toUpperCase().replace(/[\s-]+/g, "");
+$("codeInput").value = code;
+var err = $("authErr"), ok = $("authOk");
+err.classList.remove("show"); ok.classList.remove("show");
+var f = fmtCheck(code);
+if(f){ err.textContent = f; err.classList.add("show"); return;}
+var st = codeStatus(code);
+if(!st.ok && st.reason === "notfound"){ err.textContent = "授权码无效：这个码不在本测试的码表里，请核对后重试。"; err.classList.add("show"); return;}
+if(!st.ok && st.reason === "usedup"){ err.textContent = "这个授权码已用完（已完成 " + st.used + " / " + st.max + " 次），请用新的授权码。"; err.classList.add("show"); return;}
+lsSet("authcode", code);
+window.__activeCode = code;
+ok.textContent = "验证成功，授权已保存到本机。正在进入测试…";
+ok.classList.add("show");
+setTimeout(startQuiz, 450);
+}
+
+/* ---------- quiz ---------- */
+var sessionQs = [], answers = [], cur = 0;
+function pickVariant(q){
+if(q.variants && q.variants.length){
+var pool = [q.text].concat(q.variants);
+return pool[Math.floor(Math.random() * pool.length)];
+}
+return q.text;
+}
+function startQuiz(){
+sessionQs = PACK.questions.map(function(q){ return {dim:q.dim, text:pickVariant(q)};});
+answers = new Array(sessionQs.length).fill(0);
+cur = 0;
+renderQ();
+show("v-quiz");
+}
+function dimOf(q){ for(var i=0;i<PACK.dimensions.length;i++) if(PACK.dimensions[i].id === q.dim) return PACK.dimensions[i]; return null;}
+function renderQ(){
+var q = sessionQs[cur];
+$("qcount").textContent = (cur+1) + " / " + sessionQs.length;
+$("qbar").style.width = ((cur+1)/sessionQs.length*100) + "%";
+$("qen").textContent = "Question " + String(cur+1).padStart(2,"0");
+$("qtext").textContent = q.text;
+$("btnBack").style.visibility = cur === 0? "hidden": "visible";
+var d = dimOf(q);
+if(PACK.roundSize){
+var r = Math.floor(cur / PACK.roundSize) + 1;
+var side = d && d.side === "shadow"? "暗影": (d && d.side === "light"? "光辉": "");
+$("qround").textContent = side? ("第 " + r + " 轮 · " + side): ("第 " + r + " 轮");
+} else {
+$("qround").textContent = d? d.name: "";
+}
+var box = $("qopts"); box.innerHTML = "";
+PACK.likert.forEach(function(label, i){
+var b = document.createElement("button");
+b.className = "opt" + (answers[cur] === i+1? " sel": "");
+b.innerHTML = '<span class="n">' + (i+1) + '</span>' + esc(label);
+b.onclick = function(){ pick(i+1, b);};
+box.appendChild(b);
+});
+}
+function pick(v, btn){
+btn.classList.add("sel");
+answers[cur] = v;
+setTimeout(function(){
+if(cur < sessionQs.length - 1){ cur++; renderQ();}
+else finish();
+}, 200);
+}
+function prevQ(){ if(cur > 0){ cur--; renderQ();}}
+
+/* ---------- scoring ---------- */
+function computeScores(){
+var scores = {};
+PACK.dimensions.forEach(function(d){
+var vals = [];
+sessionQs.forEach(function(q, i){ if(q.dim === d.id && answers[i]) vals.push(answers[i]);});
+var mean = vals.length? vals.reduce(function(a,b){return a+b;},0) / vals.length: 3;
+scores[d.id] = Math.round(20 + (mean - 1) * 20);
+});
+var pool = PACK.dimensions.filter(function(d){
+return PACK.totalSide === "shadow"? d.side === "shadow": true;
+});
+var total = Math.round(pool.reduce(function(a,d){ return a + scores[d.id];}, 0) / pool.length);
+return {scores:scores, total:total};
+}
+function bandFor(total){
+for(var i=0;i<PACK.bands.length;i++) if(total >= PACK.bands[i].min) return PACK.bands[i];
+return PACK.bands[PACK.bands.length-1];
+}
+
+function finish(){
+var r = computeScores();
+var band = bandFor(r.total);
+var token = randToken();
+var payload = {v:1, id:PACK.id, t:token, s:r.scores, total:r.total, band:band.name, d:new Date().toISOString().slice(0,10)};
+var hash = "#r=" + b64e(JSON.stringify(payload));
+/* burn one use of the active code */
+if(window.__activeCode){
+var u = usageMap(); u[window.__activeCode] = (u[window.__activeCode] || 0) + 1; lsSet("usage", u);
+}
+/* save history */
+var h = lsGet("history", []);
+h.unshift({token:token, total:r.total, band:band.name, date:payload.d, hash:hash});
+lsSet("history", h.slice(0, 20));
+history.replaceState(null, "", location.pathname + location.search + hash);
+renderReport(payload, false);
+show("v-result");
+}
+
+/* ---------- report ---------- */
+function sortedDims(scores){
+return PACK.dimensions.slice().sort(function(a,b){ return scores[b.id] - scores[a.id];});
+}
+function pickTags(total){
+var tags = PACK.tags || [];
+if(!tags.length) return [];
+var out = [], seen = {};
+for(var i=0; i<3 && out.length < tags.length; i++){
+var idx = (total + i*5 + i*i) % tags.length;
+if(!seen[idx]){ seen[idx]=1; out.push(tags[idx]);}
+}
+return out;
+}
+function reportText(p){
+var s = sortedDims(p.s), band = bandFor(p.total);
+var lines = [];
+lines.push("");
+lines.push(PACK.totalLabel + "：" + p.total + " 分 · " + band.name);
+lines.push("最高维度：" + s[0].name + " " + p.s[s[0].id] + " 分");
+lines.push("次高维度：" + s[1].name + " " + p.s[s[1].id] + " 分");
+lines.push("—— 灵魂测试局");
+return lines.join("\n");
+}
+function renderReport(p, fromHash){
+var band = bandFor(p.total);
+var s = sortedDims(p.s);
+var top = s[0], second = s[1];
+var tags = pickTags(p.total);
+var url = location.href.split("#")[0] + "#r=" + b64e(JSON.stringify(p));
+var html = "";
+html += '<div class="rcard"><div class="rlabel">' + esc(PACK.totalLabel) + '</div>';
+html += '<div class="rscore">' + p.total + '<small> / 100</small></div>';
+html += '<div class="rname">' + esc(band.name) + '</div><div class="ren">' + esc(PACK.en) + '</div>';
+html += '<div class="rtags">' + tags.map(function(t){ return '<span class="rtag">' + esc(t) + '</span>';}).join("") + '</div>';
+html += '<div class="rsec"><h4>主导倾向</h4><p>' + esc(band.text) + '</p></div>';
+html += '<div class="rsec"><h4>最高维度 · ' + esc(top.name) + ' ' + p.s[top.id] + ' 分</h4><p>' + esc(top.blurb) + '</p></div>';
+html += '<div class="rsec"><h4>次高维度 · ' + esc(second.name) + ' ' + p.s[second.id] + ' 分</h4><p>' + esc(second.blurb) + '</p></div>';
+html += '<div class="rsec"><h4>维度雷达</h4><canvas class="radar" id="radarCv" width="420" height="420"></canvas>';
+html += '<div class="legend"><span><i style="background:var(--accent)"></i>你的得分</span><span><i style="background:var(--line)"></i>满分 100</span></div></div>';
+html += '<div class="rsec"><h4>维度排行</h4>';
+s.forEach(function(d){
+var cls = d.side === "light"? "light": (d.side === "shadow"? "shadowbar": "");
+html += '<div><span class="dimname">' + esc(d.name) + '</span><span class="dimscore">' + p.s[d.id] + '</span><div class="bar ' + cls + '"><i style="width:' + p.s[d.id] + '%"></i></div></div>';
+});
+html += '</div>';
+if(PACK.pairs && PACK.pairs.length){
+html += '<div class="rsec"><h4>对位解读</h4>';
+PACK.pairs.forEach(function(pr){
+var a = dimOf({dim:pr.a}), b = dimOf({dim:pr.b});
+html += '<div class="pairbox"><div class="pt">' + esc(pr.title) + ' <span>' + (a?esc(a.name):"") + ' ' + p.s[pr.a] + ' · ' + (b?esc(b.name):"") + ' ' + p.s[pr.b] + '</span></div><p>' + esc(pr.text) + '</p></div>';
+});
+html += '</div>';
+}
+(PACK.matrices || []).forEach(function(m){
+html += '<div class="rsec"><h4>' + esc(m.title) + '</h4>';
+m.rows.forEach(function(row){
+html += '<div class="mrow"><div class="ml">' + esc(row.label) + '</div><p>' + esc(row.text) + '</p></div>';
+});
+html += '</div>';
+});
+if(PACK.daily && PACK.daily.length){
+html += '<div class="rsec"><h4>日常里的你</h4>';
+PACK.daily.forEach(function(d){ html += '<div class="pairbox"><div class="pt">' + esc(d.title) + '</div><p>' + esc(d.text) + '</p></div>';});
+html += '</div>';
+}
+if(PACK.suggestions && PACK.suggestions.length){
+html += '<div class="rsec"><h4>平衡建议</h4>';
+PACK.suggestions.forEach(function(g){ html += '<div class="pairbox"><div class="pt">' + esc(g.title) + '</div><p>' + esc(g.text) + '</p></div>';});
+html += '</div>';
+}
+html += '<div class="rsec"><h4>写在最后</h4><p style="text-align:center">' + esc(PACK.quote) + '</p></div>';
+html += '</div>';
+html += '<div class="rbtns"><div class="row2"><button class="btn btn-ghost" onclick="copyText()">复制结果</button><button class="btn btn-ghost" onclick="copyLink()">复制报告链接</button></div>';
+html += '<button class="btn btn-primary" onclick="goAuth()">再测一次</button>';
+html += '<button class="btn btn-ghost" onclick="goHome()">回到封面</button></div>';
+html += '<p class="disclaimer">' + esc(PACK.disclaimer) + '<br>报告链接公开，拿到链接即可查看完整报告。</p>';
+html += '<div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>';
+$("resultBox").innerHTML = html;
+window.__reportPayload = p;
+window.__reportUrl = url;
+requestAnimationFrame(function(){ drawRadar(p.s);});
+}
+function drawRadar(scores){
+var cv = $("radarCv"); if(!cv) return;
+var ctx = cv.getContext("2d");
+var W = 420, C = 210, R = 148;
+ctx.clearRect(0, 0, W, W);
+ctx.strokeStyle = "rgba(160,150,190,.28)"; ctx.fillStyle = "#b9aecf";
+ctx.lineWidth = 1;
+var n = PACK.dimensions.length;
+[0.25, 0.5, 0.75, 1].forEach(function(f){
+ctx.beginPath();
+for(var i=0;i<n;i++){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var x = C + Math.cos(a)*R*f, y = C + Math.sin(a)*R*f;
+i===0? ctx.moveTo(x,y): ctx.lineTo(x,y);
+}
+ctx.closePath(); ctx.stroke();
+});
+for(var i=0;i<n;i++){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+ctx.beginPath(); ctx.moveTo(C, C); ctx.lineTo(C + Math.cos(a)*R, C + Math.sin(a)*R); ctx.stroke();
+}
+/* polygon */
+ctx.beginPath();
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var r = (scores[d.id] / 100) * R;
+var x = C + Math.cos(a)*r, y = C + Math.sin(a)*r;
+i===0? ctx.moveTo(x,y): ctx.lineTo(x,y);
+});
+ctx.closePath();
+ctx.fillStyle = "rgba(212,169,78,.28)"; ctx.fill();
+ctx.strokeStyle = "#d4a94e"; ctx.lineWidth = 2; ctx.stroke();
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var r = (scores[d.id] / 100) * R;
+ctx.beginPath(); ctx.arc(C + Math.cos(a)*r, C + Math.sin(a)*r, 3.5, 0, 7); ctx.fillStyle = "#d4a94e"; ctx.fill();
+});
+/* labels */
+ctx.font = "12px sans-serif"; ctx.fillStyle = "#cfc6e2";
+PACK.dimensions.forEach(function(d, i){
+var a = -Math.PI/2 + i * 2*Math.PI/n;
+var x = C + Math.cos(a)*(R+20), y = C + Math.sin(a)*(R+20);
+ctx.textAlign = Math.cos(a) > 0.3? "left": (Math.cos(a) < -0.3? "right": "center");
+ctx.textBaseline = "middle";
+ctx.fillText(d.name, x, y);
+});
+}
+function copyText(){
+var t = reportText(window.__reportPayload || {s:{}, total:0});
+copyStr(t, "结果已复制，去分享吧。");
+}
+function copyLink(){
+copyStr(window.__reportUrl || location.href, "报告链接已复制，任何人打开都能看。");
+}
+function copyStr(t, msg){
+function done(){ alert(msg);}
+if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ fallback();});}
+else fallback();
+function fallback(){
+var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy"); done();}catch(e){ alert("复制失败，请长按手动复制。");}
+document.body.removeChild(ta);
+}
+}
+
+/* ---------- history ---------- */
+function renderHistory(){
+var h = lsGet("history", []);
+var box = $("historyList");
+if(!h.length){ box.innerHTML = '<p class="muted" style="margin-top:16px">还没有历史报告。做完一份测试后，报告会自动出现在这里。</p>'; return;}
+box.innerHTML = "";
+h.forEach(function(it){
+var b = document.createElement("button");
+b.className = "hitem";
+b.innerHTML = '<div class="ht">' + esc(PACK.title) + ' · ' + esc(it.band) + '</div><div class="hm">' + esc(PACK.totalLabel) + ' ' + it.total + ' 分 · ' + esc(it.date) + ' · 编号 ' + esc(it.token.slice(0,8)) + '</div>';
+b.onclick = function(){ location.hash = it.hash;};
+box.appendChild(b);
+});
+}
+
+/* ---------- seller ---------- */
+function renderSeller(){
+var codes = allCodes(), u = usageMap();
+var html = '<table class="codes"><tr><th>授权码</th><th>来源</th><th>已用 / 上限</th><th>状态</th></tr>';
+codes.forEach(function(c){
+var used = u[c.code] || 0;
+var st = used >= c.maxUses? "已用完": "可用";
+html += '<tr><td><code class="c">' + esc(c.code) + '</code></td><td>' + (c.demo? "预置演示": "本机生成") + '</td><td>' + used + ' / ' + c.maxUses + '</td><td>' + st + '</td></tr>';
+});
+html += '</table><p class="small muted" style="margin-top:10px">共 ' + codes.length + ' 个码。预置演示码可直接用于测试购买流程。</p>';
+$("codeTable").innerHTML = html;
+}
+function genCodes(){
+var n = parseInt($("genCount").value || "10", 10);
+if(!(n >= 1 && n <= 200)){ alert("一次生成 1–200 个。"); return;}
+var gen = lsGet("codes", []), have = {};
+allCodes().forEach(function(c){ have[c.code] = 1;});
+var made = 0, guard = 0;
+while(made < n && guard < n*50){ guard++; var c = randCode(); if(!have[c]){ have[c]=1; gen.push(c); made++;}}
+lsSet("codes", gen);
+renderSeller();
+alert("已生成 " + made + " 个授权码。");
+}
+function codesText(){
+var u = usageMap();
+return allCodes().map(function(c){ return c.code + "\t已用 " + (u[c.code]||0) + "/" + c.maxUses;}).join("\n");
+}
+function exportCodes(){
+var blob = new Blob([codesText()], {type:"text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "codes-" + PACK.id + ".txt";
+document.body.appendChild(a); a.click();
+setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove();}, 500);
+}
+function copyCodes(){ copyStr(codesText(), "码表已复制。");}
+
+/* ---------- init / routing ---------- */
+function fillHome(){
+document.title = PACK.title + " · " + PACK.subtitle + " · 灵魂测试局";
+$("home-en").textContent = PACK.en;
+$("home-title").innerHTML = esc(PACK.title) + "<br>" + esc(PACK.subtitle);
+$("home-sub").textContent = PACK.tagline;
+$("home-meta").innerHTML = PACK.meta.map(function(m){ return "<span>" + esc(m) + "</span>";}).join("");
+var how = "";
+how += "<p><b>" + esc(PACK.totalLabel) + "</b>是这份测试的总分，" + esc(PACK.totalNote) + "</p>";
+how += "<p>每道题都没有对错，凭第一感觉选最像你的那一个。做完会得到一份完整报告：总分解读、最高维度、维度雷达、维度排行、对位解读、日常表现和平衡建议。</p>";
+how += "<p>报告可以生成专属链接分享给朋友，朋友打开链接就能直接看你的报告，不需要授权码。</p>";
+$("home-how").innerHTML = how;
+}
+function route(){
+var h = location.hash || "";
+if(h.indexOf("#r=") === 0){
+try{
+var p = JSON.parse(b64d(h.slice(3)));
+if(p && p.id === PACK.id && p.s && typeof p.total === "number"){
+renderReport(p, true);
+show("v-result");
+return;
+}
+}catch(e){}
+alert("报告链接无效或已损坏。");
+}
+var q = new URLSearchParams(location.search);
+if(q.get("seller") === "1"){ goSeller(); return;}
+goHome();
+}
+(function init(){
+var cs = PACK.colors || {};
+var root = document.documentElement.style;
+Object.keys(cs).forEach(function(k){ root.setProperty("--"+k, cs[k]);});
+fillHome();
+route();
+window.addEventListener("hashchange", route);
+})();
+</script>
+</body>
+</html>
