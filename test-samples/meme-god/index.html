@@ -152,8 +152,8 @@ textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid 
     <div class="rule"></div>
     <p class="sub" id="home-sub"></p>
     <div class="meta" id="home-meta" style="margin-top:22px"></div>
-    <button class="btn btn-primary start" onclick="goAuth()">开始测试 →</button>
-    <p class="small muted center" style="margin-top:10px">需要授权码进入 · 购买后凭码作答</p>
+    <button class="btn btn-primary start" onclick="startQuiz()">开始测试 →</button>
+    <p class="small muted center" style="margin-top:10px">免费开放 · 点开始直接做</p>
     <div class="homelinks">
       <button class="linkbtn" onclick="goHistory()">查看我的历史报告</button>
     </div>
@@ -163,24 +163,8 @@ textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid 
     <div id="home-how"></div>
   </div>
   <div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>
-  <div class="center" style="margin-top:14px"><button class="linkbtn" onclick="goSeller()" style="font-size:12px">卖家入口</button></div>
 </section>
 
-<!-- AUTH -->
-<section class="view" id="v-auth">
-  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Authorization</span></div>
-  <div class="authbox">
-    <div class="en">Enter Code</div>
-    <h2>输入授权码</h2>
-    <p class="muted" style="font-size:14px">授权码是购买后收到的 8 位码<br>请勿分享给他人</p>
-    <input class="codeinput" id="codeInput" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="________">
-    <p class="codehint" id="codeHint">8 位字符 · 仅含 A–Z 与 2–9（不含 I、O、1、0）</p>
-    <div class="err" id="authErr"></div>
-    <div class="okmsg" id="authOk"></div>
-    <button class="btn btn-primary" style="margin-top:20px" id="btnVerify" onclick="verifyCode()">验证并开始</button>
-    <p class="small muted center" style="margin-top:14px">验证通过后授权保存在本机，下次自动填入，<br>但每次开始仍需点一次验证。</p>
-  </div>
-</section>
 
 <!-- QUIZ -->
 <section class="view" id="v-quiz">
@@ -214,39 +198,10 @@ textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid 
   </div>
 </section>
 
-<!-- SELLER -->
-<section class="view" id="v-seller">
-  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Seller</span></div>
-  <div style="padding:26px 2px 0">
-    <h2>卖家视图</h2>
-    <p class="muted" style="font-size:14px">生成授权码、查看每码使用次数、导出码表。码表只存在这台设备上，导出后请自行保存。</p>
-    <div class="card" style="margin-top:16px">
-      <h3>生成授权码</h3>
-      <div style="display:flex;gap:10px;align-items:center">
-        <input id="genCount" type="number" min="1" max="200" value="10" style="flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:16px;min-height:48px">
-        <button class="btn btn-primary" style="width:auto;padding:0 22px" onclick="genCodes()">生成</button>
-      </div>
-      <p class="small muted" style="margin-top:10px">每码默认可完成 1 次提交（做完一份报告即用完）。生成后出现在下方码表里。</p>
-      <div style="display:flex;gap:10px;margin-top:6px">
-        <button class="btn btn-ghost" style="flex:1" onclick="exportCodes()">导出码表 (.txt)</button>
-        <button class="btn btn-ghost" style="flex:1" onclick="copyCodes()">复制全部</button>
-      </div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3>码表 · 使用情况</h3>
-      <div id="codeTable"></div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3>能力边界（请如实告诉买家）</h3>
-      <p class="small muted" style="margin:0">本站是静态页，没有服务端。授权码校验、次数统计都在买家浏览器本地完成：能拦住随手转发和不懂技术的人，但懂行的人看源码就能绕过。报告链接天生公开，拿到链接就能看完整报告——这是设计如此，报告被分享等于给测试打广告。想做到服务端验码，需要另搭一个小的服务端校验服务。</p>
-    </div>
-  </div>
-</section>
 </div>
 
 <script>
 var PACK = {"bands": [{"min": 75, "name": "天庭在编神仙", "text": "神格浓度爆表，天庭已经给你留了编制。摸鱼、嘴替、发疯、干饭，你样样拿手，朋友圈里你就是行走的梗本人。建议直接把结果截图发出去，让大家认领一下自家神仙，顺便收一波“这不就是你”的评论。"}, {"min": 60, "name": "神格初显", "text": "你身上的神格已经藏不住了，几位神明轮流在你身上值班：上班摸鱼、群里嘴替、深夜熬夜，总有一款是你的日常。离正式封神只差一点火候，再练练，你的专属神位就真的彻底稳了。"}, {"min": 45, "name": "实习小神", "text": "你是天庭的实习生，神格时有时无：偶尔摸个鱼、偶尔回怼一句、偶尔熬个夜，但还没形成固定人设。好消息是实习期表现不错，继续保持这个节奏，说不定哪天就能真的转正封神了。"}, {"min": 0, "name": "凡人观察员", "text": "神格浓度偏低，你是天庭派来人间观察的神明实习生——或者说，你就是个作息规律、情绪稳定、消息秒回的正常人。别灰心，观察员也是编制的一种，偶尔放纵一次，神格马上就涨。"}], "colors": {"accent": "#f2c94c", "accent2": "#a78bfa", "bg": "#171226", "bg2": "#221a38", "btnBg": "#f5efff", "btnInk": "#171226", "card": "#251c40", "ink": "#f5efff", "light": "#f2c94c", "line": "#453a6e", "muted": "#c3b3e6", "shadow": "#a78bfa"}, "daily": [{"text": "你的工位自带摸鱼结界：工作软件最小化，摸鱼网站随时待命。领导一走椅子往后一靠，快乐立刻上线，活照样干完，快乐一点没少。", "title": "上班时"}, {"text": "群里你有两个状态：要么一句吐槽点燃全场，要么已读不回装作不在。离谱言论你第一个回怼，99+消息你一眼扫过，全凭心情切换模式。", "title": "群聊里"}, {"text": "一到深夜，你的神格集体上线：熬夜刷手机、emo想剪头发、饿了爬起来做夜宵。白天那个困得睁不开眼的人，和深夜的你完全是两个人。", "title": "深夜"}, {"text": "饭点是你的高光时刻：新店必探、招牌必点，外卖到了百米冲刺下楼。别人吃饭是为了填饱肚子，你吃饭是为了完成今天最重要的仪式。", "title": "饭点"}], "dimensions": [{"blurb": "你就是摸鱼神本神。工位是你的道场，摸鱼是你的修行：工作软件最小化、摸鱼网站全开，领导一走椅子立刻往后靠。你不是不干活，你只是把精力精准分配给了快乐。", "en": "Slacking", "id": "slacking", "low": "摸鱼神在你身上不太显灵。你坐下就想干活，摸鱼对你来说比加班还难受，工位对你就是纯粹的干活地盘。", "name": "摸鱼神", "side": "neutral"}, {"blurb": "你就是嘴替神。别人憋了半天不敢说的话，你一句话就替全场说了出来：群里离谱言论你直接回怼，朋友圈装腔作势你当场拆穿。你不是毒舌，你是大家的发言人。", "en": "Blunt", "id": "blunt", "low": "嘴替神离你有点远。你习惯把话在心里过三遍再说，宁愿憋着也不愿当众拆台，吵架都吵得很有礼貌。", "name": "嘴替神", "side": "neutral"}, {"blurb": "你就是破防神。一条阴阳怪气的评论能让你复盘到半夜，排队被插队内心已经写了八百字小作文。你不是玻璃心，你只是感受力太强，情绪来得比别人快一步。", "en": "Triggered", "id": "triggered", "low": "破防神拿你没办法。阴阳怪气到你这里自动消音，别人的白眼你看一眼就忘了，情绪稳得像开了勿扰模式。", "name": "破防神", "side": "neutral"}, {"blurb": "你就是发疯神。压力一上来，你能在房间里跳一段没人看得懂的舞，半夜emo就想剪头发、重装房间。别人走套路，你走心血来潮，快乐全靠即兴发挥。", "en": "Chaotic", "id": "chaotic", "low": "发疯神在你身上没什么戏份。你情绪稳定得像台老空调，疯也疯得很有分寸感，别人发疯你只负责围观。", "name": "发疯神", "side": "neutral"}, {"blurb": "你就是社交神。饭局冷场三秒你就自动接话，刚认识的人十分钟就能加微信，拼桌吃饭也能聊得像认识三年。你不是话多，你是行走的气氛制造机。", "en": "Social", "id": "social", "low": "社交神在你这里是节能模式。聚会你负责安静地吃，聊天你负责微笑点头，存在感全靠低调。", "name": "社交神", "side": "neutral"}, {"blurb": "你就是已读不回神。消息明明读了，就是不想回，红点再多也不慌，等想回了再统一处理。你不是冷漠，你只是在用沉默守护自己的电量。", "en": "Ghosting", "id": "ghosting", "low": "已读不回神跟你不熟。你看到消息就想马上回完，红点留着过夜会让你浑身难受，回消息比回血还快。", "name": "已读不回神", "side": "neutral"}, {"blurb": "你就是熬夜神。凌晨一点你的眼睛还亮得像刚充完电，越到深夜脑子越清醒，白天反而像没开机。“再看一集就睡”是你每天都会破功的flag。", "en": "Nightowl", "id": "nightowl", "low": "熬夜神在你身上显不了灵。十点一过你就开始打哈欠，夜猫子生活对你来说纯属传说，早睡才是你的主场。", "name": "熬夜神", "side": "neutral"}, {"blurb": "你就是干饭神。新开的店你的脚会自己走进去，干饭时的专注力能超过开会三倍，外卖到了能百米冲刺下楼取餐。吃，是你最认真的事业。", "en": "Foodie", "id": "foodie", "low": "干饭神在你身上比较低调。吃饭对你来说就是补充能量，排队一小时只为一口吃的想都不敢想。", "name": "干饭神", "side": "neutral"}], "disclaimer": "这是一份自我探索测试，并非经过验证的心理测量，结果仅供娱乐与自我参考。", "en": "GOD OF TODAY", "id": "meme-god", "intro": ["天庭最近新招了一批神仙，岗位都很接地气：有人管摸鱼，有人管干饭，有人专治已读不回。8 位当代神明，总有一位长得像你。", "24 道题，聊聊你上班、群聊、深夜和饭点的真实样子，看看你身上哪位神格最浓。"], "likert": ["完全不符合", "不太符合", "说不准", "比较符合", "非常符合"], "matrices": [{"rows": [{"dim": "slacking", "label": "摸鱼神", "text": "周一下午三点，领导开会不在工位，整个办公室都是你的道场，摸鱼快乐直接拉满。"}, {"dim": "blunt", "label": "嘴替神", "text": "群里有人开始装腔作势，你的手指已经按捺不住，要替大家把实话说出来了。"}, {"dim": "triggered", "label": "破防神", "text": "深夜刷到一条阴阳怪气的评论，瞬间睡意全无，开始逐字逐句认真复盘。"}, {"dim": "chaotic", "label": "发疯神", "text": "连续加班第三天，突然想在房间里跳一段没人看得懂的舞来好好解压。"}, {"dim": "social", "label": "社交神", "text": "饭局冷场刚满三秒，你自动接话救场，气氛瞬间就重新热起来了，全场都松了口气。"}, {"dim": "ghosting", "label": "已读不回神", "text": "周末早上醒来看到 99+ 消息，果断点已读，然后若无其事放下手机。"}, {"dim": "nightowl", "label": "熬夜神", "text": "凌晨一点全世界都睡了，只有你越刷手机越精神，越夜越清醒，根本停不下来。"}, {"dim": "foodie", "label": "干饭神", "text": "新店开业第一天，你已经坐在里面对着菜单认真做功课，比上班还投入。"}], "title": "封神时刻矩阵"}], "meta": ["24 道题", "8 个维度", "约 3 分钟"], "pairs": [{"a": "slacking", "b": "nightowl", "text": "白天摸鱼、晚上熬夜，你的时间管理堪称“白天省电、晚上放电”。白天靠摸鱼回血，深夜靠熬夜续命，作息全靠快乐撑着，别人靠咖啡续命，你靠快乐续命。", "title": "摸鱼 × 熬夜"}, {"a": "blunt", "b": "triggered", "text": "你怼别人的时候快如闪电，轮到自己被怼却破防得比谁都快。嘴替神和破防神在你身上轮流上班，一个负责输出金句，一个负责半夜复盘，分工明确，绝不加班。", "title": "嘴替 × 破防"}, {"a": "social", "b": "ghosting", "text": "饭局上你是气氛担当，回到手机前你就是已读不回本尊。线下社交拉满，线上回消息全靠缘分，反差大得像两个人，朋友都怀疑你的手机是不是有两个主人。", "title": "社交 × 已读不回"}, {"a": "chaotic", "b": "foodie", "text": "你发疯靠干饭治愈，干饭靠发疯助兴。压力一来先吃一顿，吃完再疯一会儿，快乐闭环了属于是，钱包和体重一起见证你的神格，缺一不可。", "title": "发疯 × 干饭"}], "questions": [{"dim": "slacking", "text": "上班打开电脑第一件事，是先把工作软件最小化、把摸鱼网站打开。", "variants": ["工位上，我的浏览器永远有几个和工作无关的标签页随时待命。", "早上到公司，我总要先刷一会儿手机才算正式开机。"]}, {"dim": "slacking", "text": "开会的时候，我表面上在认真记笔记，脑子里已经在想中午吃什么。", "variants": ["视频会议一开，我就悄悄把摄像头角度调到只剩半张脸。"]}, {"dim": "slacking", "text": "领导一走，我的椅子立刻往后一靠，快乐摸鱼时间开始。", "variants": ["只要没人盯着，我的手速能从赶工模式瞬间切换到养生模式。"]}, {"dim": "blunt", "text": "群里有人说了句离谱的话，我的手比脑子快，直接回怼过去了。", "variants": ["看到朋友圈有人发很装的文案，我忍不住想在评论区说句大实话。"]}, {"dim": "blunt", "text": "别人拐弯抹角半天没说到重点，我一句话就把窗户纸捅破了。", "variants": ["聚会冷场的时候，我总能一句吐槽把气氛重新点燃。"]}, {"dim": "blunt", "text": "有人问我“这件衣服好看吗”，不好看我真的会说不好看。", "variants": ["朋友让我评价他的新发型，我从来不说违心的好话。"]}, {"dim": "triggered", "text": "一条阴阳怪气的评论，能让我在床上翻来覆去复盘到半夜。", "variants": ["别人随口一句玩笑，我能记在心里好几天。"]}, {"dim": "triggered", "text": "排队时有人插队，我表面上没说话，内心已经写了八百字小作文。", "variants": ["看到有人在我面前炫耀，我嘴上说着恭喜，心里已经开始较劲。"]}, {"dim": "triggered", "text": "游戏里被队友坑了，我能气到把手机扣在桌上冷静三分钟。", "variants": ["别人迟到还一副理所当然的样子，我当场就想把白眼翻上天。"]}, {"dim": "chaotic", "text": "压力大的时候，我会突然在房间里跳一段没人看得懂的舞。", "variants": ["心情一上头，我能对着空气自言自语演完整场戏。"]}, {"dim": "chaotic", "text": "深夜emo一来，我就想把头发剪了、把房间重新布置一遍。", "variants": ["我经常突发奇想，半夜起来收拾东西或者学一门新技能。"]}, {"dim": "chaotic", "text": "别人眼里的“正常操作”，我总能玩出点不按套路的版本。", "variants": ["走在路上听到喜欢的歌，我会忍不住跟着节奏晃两下。"]}, {"dim": "social", "text": "饭局上冷场三秒，我就自动接过话头，把气氛重新炒热。", "variants": ["刚认识的人，我聊上十分钟就能加上微信。"]}, {"dim": "social", "text": "朋友聚会，我是那个负责组局、点菜、拍照、收尾的全能选手。", "variants": ["群里没人说话的时候，我总能甩出一个话题让大家都冒泡。"]}, {"dim": "social", "text": "跟陌生人拼桌吃饭，我也能聊得像认识了三年。", "variants": ["电梯里遇到邻居，我能自然地聊上两句不尴尬。"]}, {"dim": "ghosting", "text": "看到消息我明明读了，就是不想回，先晾它一会儿再说。", "variants": ["红点再多我也不慌，等我想回的时候再统一处理。"]}, {"dim": "ghosting", "text": "别人发来长语音，我先看一眼时长，心里默默叹了口气。", "variants": ["群消息99+的时候，我直接点已读，然后假装什么都没发生。"]}, {"dim": "ghosting", "text": "有人秒回我，我反而不知道回什么，只好先放着。", "variants": ["周末的我，手机经常处于“已读不回但人还活着”的状态。"]}, {"dim": "nightowl", "text": "凌晨一点，我的眼睛还亮得像刚充完电。", "variants": ["越到深夜我的脑子越清醒，白天反而像没开机。"]}, {"dim": "nightowl", "text": "明明困得不行，我还是要把手机再刷最后十分钟——结果刷到两点。", "variants": ["“再看一集就睡”是我每天晚上都会破功的flag。"]}, {"dim": "nightowl", "text": "半夜饿了，我能爬起来给自己整一顿夜宵再继续熬。", "variants": ["深夜是我的主场，白天只是用来补觉的。"]}, {"dim": "foodie", "text": "看到新开的店，我的脚会自己先走进去再说。", "variants": ["为了吃一口好吃的，我愿意排队一小时。"]}, {"dim": "foodie", "text": "干饭的时候，我的专注力能超过开会三倍。", "variants": ["别人拍照先吃，我是先吃一口再想起来拍照。"]}, {"dim": "foodie", "text": "外卖到了，我能以百米冲刺的速度冲到门口取餐。", "variants": ["菜单上写着“招牌必点”，我就一定会点一份试试。"]}], "quote": "神仙也要打卡上班，只不过有人打卡摸鱼，有人打卡干饭。", "slug": "meme-god", "subtitle": "8 位当代神明，总有一位是你本人", "suggestions": [{"text": "测完直接把最高分的那位神截图发朋友圈，配一句“官方认证，本人就是这位神”，评论区很快就会有人来认领自己的神位。", "title": "把结果截图发圈"}, {"text": "看看你最高的两个维度，给它们排个值班表：比如上班摸鱼神值白班，深夜熬夜神值夜班，各司其职，神格不打架。", "title": "给神位排个值班表"}, {"text": "把测试发给最熟的三个朋友，比一比谁的神格最浓。赢的人请客吃饭，输的人负责下次组局，快乐直接翻倍，顺便摸清朋友们的真实人设。", "title": "拉朋友一起测"}, {"text": "得分最低的那位神也别冷落，偶尔试一次它的活法：比如已读不回惯了，试试秒回一次，看看世界会不会有什么不同，说不定有惊喜。", "title": "给低分神留个位置"}], "tagline": "测测你是哪位当代神明，截图发圈准没错", "tags": ["当代神明", "梗味测试", "摸鱼神", "嘴替神", "发疯文学", "已读不回", "熬夜冠军", "干饭人", "社交牛人", "截图发圈"], "title": "你是掌管什么的神", "totalLabel": "神格浓度", "totalNote": "神格浓度是 8 位神明在你身上的平均浓度，越浓越接近封神。", "totalSide": "all"};
-var DEMO_CODES = ["W5T4W3CY", "2QNH8TYG", "SK6B3854"];
 var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 var LS = function(k){ return "soulab:" + PACK.id + ":" + k;};
 
@@ -257,30 +212,7 @@ function lsSet(k, v){ try{ localStorage.setItem(LS(k), JSON.stringify(v));}catch
 function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function b64d(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "="; return decodeURIComponent(escape(atob(s)));}
 function randFrom(alphabet, n){ var out=""; var a=new Uint8Array(n); (window.crypto||{}).getRandomValues? crypto.getRandomValues(a): a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256)}); for(var i=0;i<n;i++) out += alphabet[a[i] % alphabet.length]; return out;}
-function randCode(){ return randFrom(ALPHABET, 8);}
 function randToken(){ return randFrom(ALPHABET, 16);}
-
-/* ---------- code table ---------- */
-function allCodes(){
-var gen = lsGet("codes", []);
-return DEMO_CODES.map(function(c){ return {code:c, maxUses:1, demo:true};})
-.concat(gen.map(function(c){ return {code:c, maxUses:1, demo:false};}));
-}
-function usageMap(){ return lsGet("usage", {});}
-function codeStatus(code){
-var found = null;
-allCodes().forEach(function(c){ if(c.code === code) found = c;});
-if(!found) return {ok:false, reason:"notfound"};
-var used = usageMap()[code] || 0;
-if(used >= found.maxUses) return {ok:false, reason:"usedup", used:used, max:found.maxUses};
-return {ok:true, used:used, max:found.maxUses};
-}
-function fmtCheck(code){
-if(!code || code.length!== 8) return "授权码是 8 位，请检查位数。";
-for(var i=0;i<code.length;i++) if(ALPHABET.indexOf(code[i]) < 0)
-return "授权码含无效字符（不支持 I、O、1、0），请核对。";
-return null;
-}
 
 /* ---------- views ---------- */
 function show(id){
@@ -289,34 +221,7 @@ $(id).classList.add("active");
 window.scrollTo({top:0});
 }
 function goHome(){ show("v-home");}
-function goAuth(){
-show("v-auth");
-var saved = lsGet("authcode", "");
-if(saved) $("codeInput").value = saved;
-$("authErr").classList.remove("show");
-$("authOk").classList.remove("show");
-setTimeout(function(){ $("codeInput").focus();}, 300);
-}
 function goHistory(){ renderHistory(); show("v-history");}
-function goSeller(){ renderSeller(); show("v-seller");}
-
-function verifyCode(){
-var raw = $("codeInput").value || "";
-var code = raw.trim().toUpperCase().replace(/[\s-]+/g, "");
-$("codeInput").value = code;
-var err = $("authErr"), ok = $("authOk");
-err.classList.remove("show"); ok.classList.remove("show");
-var f = fmtCheck(code);
-if(f){ err.textContent = f; err.classList.add("show"); return;}
-var st = codeStatus(code);
-if(!st.ok && st.reason === "notfound"){ err.textContent = "授权码无效：这个码不在本测试的码表里，请核对后重试。"; err.classList.add("show"); return;}
-if(!st.ok && st.reason === "usedup"){ err.textContent = "这个授权码已用完（已完成 " + st.used + " / " + st.max + " 次），请用新的授权码。"; err.classList.add("show"); return;}
-lsSet("authcode", code);
-window.__activeCode = code;
-ok.textContent = "验证成功，授权已保存到本机。正在进入测试…";
-ok.classList.add("show");
-setTimeout(startQuiz, 450);
-}
 
 /* ---------- quiz ---------- */
 var sessionQs = [], answers = [], cur = 0;
@@ -395,10 +300,6 @@ var band = bandFor(r.total);
 var token = randToken();
 var payload = {v:1, id:PACK.id, t:token, s:r.scores, total:r.total, band:band.name, d:new Date().toISOString().slice(0,10)};
 var hash = "#r=" + b64e(JSON.stringify(payload));
-/* burn one use of the active code */
-if(window.__activeCode){
-var u = usageMap(); u[window.__activeCode] = (u[window.__activeCode] || 0) + 1; lsSet("usage", u);
-}
 /* save history */
 var h = lsGet("history", []);
 h.unshift({token:token, total:r.total, band:band.name, date:payload.d, hash:hash});
@@ -482,7 +383,7 @@ html += '</div>';
 html += '<div class="rsec"><h4>写在最后</h4><p style="text-align:center">' + esc(PACK.quote) + '</p></div>';
 html += '</div>';
 html += '<div class="rbtns"><div class="row2"><button class="btn btn-ghost" onclick="copyText()">复制结果</button><button class="btn btn-ghost" onclick="copyLink()">复制报告链接</button></div>';
-html += '<button class="btn btn-primary" onclick="goAuth()">再测一次</button>';
+html += '<button class="btn btn-primary" onclick="startQuiz()">再测一次</button>';
 html += '<button class="btn btn-ghost" onclick="goHome()">回到封面</button></div>';
 html += '<p class="disclaimer">' + esc(PACK.disclaimer) + '<br>报告链接公开，拿到链接即可查看完整报告。</p>';
 html += '<div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>';
@@ -572,43 +473,6 @@ box.appendChild(b);
 });
 }
 
-/* ---------- seller ---------- */
-function renderSeller(){
-var codes = allCodes(), u = usageMap();
-var html = '<table class="codes"><tr><th>授权码</th><th>来源</th><th>已用 / 上限</th><th>状态</th></tr>';
-codes.forEach(function(c){
-var used = u[c.code] || 0;
-var st = used >= c.maxUses? "已用完": "可用";
-html += '<tr><td><code class="c">' + esc(c.code) + '</code></td><td>' + (c.demo? "预置演示": "本机生成") + '</td><td>' + used + ' / ' + c.maxUses + '</td><td>' + st + '</td></tr>';
-});
-html += '</table><p class="small muted" style="margin-top:10px">共 ' + codes.length + ' 个码。预置演示码可直接用于测试购买流程。</p>';
-$("codeTable").innerHTML = html;
-}
-function genCodes(){
-var n = parseInt($("genCount").value || "10", 10);
-if(!(n >= 1 && n <= 200)){ alert("一次生成 1–200 个。"); return;}
-var gen = lsGet("codes", []), have = {};
-allCodes().forEach(function(c){ have[c.code] = 1;});
-var made = 0, guard = 0;
-while(made < n && guard < n*50){ guard++; var c = randCode(); if(!have[c]){ have[c]=1; gen.push(c); made++;}}
-lsSet("codes", gen);
-renderSeller();
-alert("已生成 " + made + " 个授权码。");
-}
-function codesText(){
-var u = usageMap();
-return allCodes().map(function(c){ return c.code + "\t已用 " + (u[c.code]||0) + "/" + c.maxUses;}).join("\n");
-}
-function exportCodes(){
-var blob = new Blob([codesText()], {type:"text/plain;charset=utf-8"});
-var a = document.createElement("a");
-a.href = URL.createObjectURL(blob);
-a.download = "codes-" + PACK.id + ".txt";
-document.body.appendChild(a); a.click();
-setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove();}, 500);
-}
-function copyCodes(){ copyStr(codesText(), "码表已复制。");}
-
 /* ---------- init / routing ---------- */
 function fillHome(){
 document.title = PACK.title + " · " + PACK.subtitle + " · 灵魂测试局";
@@ -619,7 +483,7 @@ $("home-meta").innerHTML = PACK.meta.map(function(m){ return "<span>" + esc(m) +
 var how = "";
 how += "<p><b>" + esc(PACK.totalLabel) + "</b>是这份测试的总分，" + esc(PACK.totalNote) + "</p>";
 how += "<p>每道题都没有对错，凭第一感觉选最像你的那一个。做完会得到一份完整报告：总分解读、最高维度、维度雷达、维度排行、对位解读、日常表现和平衡建议。</p>";
-how += "<p>报告可以生成专属链接分享给朋友，朋友打开链接就能直接看你的报告，不需要授权码。</p>";
+how += "<p>报告可以生成专属链接分享给朋友，朋友打开链接就能直接看你的报告。</p>";
 $("home-how").innerHTML = how;
 }
 function route(){
@@ -635,8 +499,6 @@ return;
 }catch(e){}
 alert("报告链接无效或已损坏。");
 }
-var q = new URLSearchParams(location.search);
-if(q.get("seller") === "1"){ goSeller(); return;}
 goHome();
 }
 (function init(){

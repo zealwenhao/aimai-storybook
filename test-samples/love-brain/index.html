@@ -152,8 +152,8 @@ textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid 
     <div class="rule"></div>
     <p class="sub" id="home-sub"></p>
     <div class="meta" id="home-meta" style="margin-top:22px"></div>
-    <button class="btn btn-primary start" onclick="goAuth()">开始测试 →</button>
-    <p class="small muted center" style="margin-top:10px">需要授权码进入 · 购买后凭码作答</p>
+    <button class="btn btn-primary start" onclick="startQuiz()">开始测试 →</button>
+    <p class="small muted center" style="margin-top:10px">免费开放 · 点开始直接做</p>
     <div class="homelinks">
       <button class="linkbtn" onclick="goHistory()">查看我的历史报告</button>
     </div>
@@ -163,24 +163,8 @@ textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid 
     <div id="home-how"></div>
   </div>
   <div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>
-  <div class="center" style="margin-top:14px"><button class="linkbtn" onclick="goSeller()" style="font-size:12px">卖家入口</button></div>
 </section>
 
-<!-- AUTH -->
-<section class="view" id="v-auth">
-  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Authorization</span></div>
-  <div class="authbox">
-    <div class="en">Enter Code</div>
-    <h2>输入授权码</h2>
-    <p class="muted" style="font-size:14px">授权码是购买后收到的 8 位码<br>请勿分享给他人</p>
-    <input class="codeinput" id="codeInput" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="________">
-    <p class="codehint" id="codeHint">8 位字符 · 仅含 A–Z 与 2–9（不含 I、O、1、0）</p>
-    <div class="err" id="authErr"></div>
-    <div class="okmsg" id="authOk"></div>
-    <button class="btn btn-primary" style="margin-top:20px" id="btnVerify" onclick="verifyCode()">验证并开始</button>
-    <p class="small muted center" style="margin-top:14px">验证通过后授权保存在本机，下次自动填入，<br>但每次开始仍需点一次验证。</p>
-  </div>
-</section>
 
 <!-- QUIZ -->
 <section class="view" id="v-quiz">
@@ -214,39 +198,10 @@ textarea.ta{width:100%;min-height:120px;background:var(--card);border:1px solid 
   </div>
 </section>
 
-<!-- SELLER -->
-<section class="view" id="v-seller">
-  <div class="topbar"><button class="linkbtn" onclick="goHome()">‹ 回到封面</button><span class="en">Seller</span></div>
-  <div style="padding:26px 2px 0">
-    <h2>卖家视图</h2>
-    <p class="muted" style="font-size:14px">生成授权码、查看每码使用次数、导出码表。码表只存在这台设备上，导出后请自行保存。</p>
-    <div class="card" style="margin-top:16px">
-      <h3>生成授权码</h3>
-      <div style="display:flex;gap:10px;align-items:center">
-        <input id="genCount" type="number" min="1" max="200" value="10" style="flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font-size:16px;min-height:48px">
-        <button class="btn btn-primary" style="width:auto;padding:0 22px" onclick="genCodes()">生成</button>
-      </div>
-      <p class="small muted" style="margin-top:10px">每码默认可完成 1 次提交（做完一份报告即用完）。生成后出现在下方码表里。</p>
-      <div style="display:flex;gap:10px;margin-top:6px">
-        <button class="btn btn-ghost" style="flex:1" onclick="exportCodes()">导出码表 (.txt)</button>
-        <button class="btn btn-ghost" style="flex:1" onclick="copyCodes()">复制全部</button>
-      </div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3>码表 · 使用情况</h3>
-      <div id="codeTable"></div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3>能力边界（请如实告诉买家）</h3>
-      <p class="small muted" style="margin:0">本站是静态页，没有服务端。授权码校验、次数统计都在买家浏览器本地完成：能拦住随手转发和不懂技术的人，但懂行的人看源码就能绕过。报告链接天生公开，拿到链接就能看完整报告——这是设计如此，报告被分享等于给测试打广告。想做到服务端验码，需要另搭一个小的服务端校验服务。</p>
-    </div>
-  </div>
-</section>
 </div>
 
 <script>
 var PACK = {"bands": [{"min": 75, "name": "晚期恋爱脑", "text": "你的脑子里已经住满了他，连做梦都是他的专场。消息秒回、吃醋秒到、幻想秒开，朋友都说你谈恋爱之后像换了一个人。好消息是你的爱真诚又热烈，坏消息是快乐全系在他一个人身上。先留一点点时间给自己，恋爱是两个人的事，但生活首先是你自己的。"}, {"min": 60, "name": "重度上头", "text": "你已经明显上头了：他的消息比闹钟还管用，他的一句话能左右你一整天的心情，朋友圈里十条有八条和他有关。身边人都看得出来你陷进去了，你自己也知道，就是停不下来。这份投入本身没什么错，只是记得给自己留个出口，爱他的时候也别把自己的生活全押上。"}, {"min": 45, "name": "轻度心动过载", "text": "你正处在刚刚好又有点过头的阶段：喜欢他是真的，偶尔胡思乱想也是真的。他回消息慢了你会多看两眼手机，他夸别人你会酸一下，但转头又能该干嘛干嘛。这种浓度其实挺甜的，只要别让脑补跑得比现实快，你完全可以一边好好恋爱一边好好生活，甜而不腻刚刚好。"}, {"min": 0, "name": "清醒观察员", "text": "你的恋爱脑浓度相当低，脑子大部分时间都归自己管。他回不回消息你不太在意，一个人吃饭追剧也挺香，谈恋爱对你来说是生活的加分项而不是全部。朋友都羡慕你的定力，不过偶尔也可以允许自己上头一下，毕竟爱情里那点不理智的甜，才是让人心跳加速的部分。"}], "colors": {"accent": "#ff8fab", "accent2": "#ffb3c1", "bg": "#2a1218", "bg2": "#3a1820", "btnBg": "#fff0f2", "btnInk": "#2a1218", "card": "#3d1a24", "ink": "#fff0f2", "light": "#ffd166", "line": "#5c2a36", "muted": "#e8b9c0", "shadow": "#ff5c8a"}, "daily": [{"text": "和他聊天你总是秒回，表情包发得比谁都快，生怕冷场一秒。可一旦他回得慢了，你的脑子就开始加班，翻记录、找原因，一条消息能琢磨出八百个意思。", "title": "聊天时"}, {"text": "约会前你能准备一整天，穿什么、说什么都在脑子里排练过。见了面却总忍不住想靠他近一点，牵手、挽胳膊，怎么贴都不够，分别的时候还要一步三回头。", "title": "约会时"}, {"text": "吵架之后最煎熬的是你：明明气得不行，脑子里想的却是他会不会不理你了。冷战每多一小时，你的脑补就多一集，恨不得立刻冲过去和好。", "title": "吵架后"}, {"text": "想他的时候你什么都干不进去，刷着手机全是他的影子，听到一首情歌都能对号入座。最严重的时候，连路过他爱吃的店，都想打包一份送过去。", "title": "想他/她时"}], "dimensions": [{"blurb": "你恋爱时像块小磁铁，总想贴着对方。一个人吃饭觉得没滋味，逛街总想着他要是在就好了，连加班都盼着他来接。不是你不会独立生活，是有他在的日子太好过。", "en": "Clingy", "id": "clingy", "low": "你挺能享受一个人的时光，有对象也没丢掉自己的节奏，独处对你来说是充电不是惩罚，这一点很难得。", "name": "黏人依赖", "side": "neutral"}, {"blurb": "你对他的社交圈有种天然雷达，别人多看他一眼你都记在心里。他和异性多聊两句，你表面云淡风轻，内心已经开始逐字分析。吃醋不是小心眼，是在乎得太用力。", "en": "Jealous", "id": "jealous", "low": "你对他的社交挺放心的，不会因为他和别人多说两句话就胡思乱想，安全感来自信任而不是盯梢。", "name": "吃醋占有", "side": "neutral"}, {"blurb": "你爱一个人的方式就是不停地给：他随口提过的东西你默默记下，他生病你比他还着急，他加班你拎着夜宵就去了。你的付出常常不求回报，甚至他还没开口你已经办好了。", "en": "Giving", "id": "giving", "low": "你付出之前会先掂量一下值不值得，讲究有来有往，不会一个人把两个人的活全干了，边界感很清楚。", "name": "付出型", "side": "neutral"}, {"blurb": "你的脑子里住着一个编剧，恋爱刚开场就已经写好了结局。他一个普通的笑容，在你眼里能自动加上柔光；他随手发的一条朋友圈，你能解读出三层意思。", "en": "Fantasy", "id": "fantasy", "low": "你看人挺实在的，不会因为喜欢就给对方自动加滤镜，优点和缺点都看得清楚，脑子一直很清醒。", "name": "幻想滤镜", "side": "neutral"}, {"blurb": "你谈恋爱像捧着一杯满到快溢出来的水，走一步都怕洒。他今天语气淡了一点，你能想一晚上是不是自己说错了话；他晚回半小时，你脑子里已经上演了十种可能。", "en": "Anxious", "id": "anxious", "low": "你心态挺稳的，不会因为他一句话、一个表情就反复琢磨，感情里的风吹草动吓不倒你，稳得很。", "name": "患得患失", "side": "neutral"}, {"blurb": "你的手机永远为他保持在线，他发来的消息你几乎秒回，看到“对方正在输入”能盯着屏幕等到天荒地老。他半小时没回，你能把聊天记录翻三遍，检查自己哪句话说得不妥。", "en": "Reply", "id": "reply", "low": "你对回消息的速度没那么敏感，该忙就忙，不会因为他晚回一会儿就坐立不安，这一点很难得。", "name": "秒回执着", "side": "neutral"}, {"blurb": "你很容易被自己的付出感动到：半夜给他煮了碗面，自己先红了眼眶；下雨天跑半个城市给他送伞，路上觉得自己简直是爱情电影女主角。每件小事在你心里都是一枚勋章。", "en": "Self-Moved", "id": "moved", "low": "你做事比较清醒，为对方付出时不会先把自己感动一遍，更在意这件事到底有没有用，这一点很难得。", "name": "自我感动", "side": "neutral"}, {"blurb": "他已经长进了你的生活里，像手机里的常用软件，缺了他哪儿都不对劲。出差三天你觉得像过了三个月，他不在家连饭都懒得好好吃。你离不开的不是某个人，是有他在的那种踏实感。", "en": "Attached", "id": "attached", "low": "你分得清喜欢和依赖，就算他不在身边，你的生活照样转得挺顺溜，不会觉得缺了谁就不完整。", "name": "离不开", "side": "neutral"}], "disclaimer": "这是一份自我探索测试，并非经过验证的心理测量，结果仅供娱乐与自我参考。", "en": "LOVE BRAIN", "id": "love-brain", "intro": ["谈恋爱的时候，你的脑子还归自己管吗？消息一响就心跳加速，吵个架能脑补出一整部连续剧，朋友圈里全是他的影子。", "这份测试从黏人、吃醋、幻想、秒回等 8 个维度，测一测你的恋爱脑浓度。32 道题，边笑边对号入座，测完记得发给闺蜜或者对象一起对答案。"], "likert": ["完全不符合", "不太符合", "说不准", "比较符合", "非常符合"], "matrices": [{"rows": [{"dim": "reply", "label": "他回消息慢", "text": "超过半小时没回，你就开始翻聊天记录，找自己哪句话说得不妥，越想越慌。"}, {"dim": "jealous", "label": "他夸别人", "text": "他随口夸一句别的女生，你能酸到连晚饭都吃不下，还要装没事，还要装作没事。"}, {"dim": "clingy", "label": "他要独处", "text": "他说想一个人待会儿，你立刻觉得自己是不是被嫌弃了，心里一下就慌了。"}, {"dim": "anxious", "label": "他语气变淡", "text": "他今天话少了一点，你一晚上都在想，感情是不是出问题了，越想越觉得不对劲。"}, {"dim": "giving", "label": "他不领情", "text": "你精心准备的东西他反应平平，你会难过一整天，越想越委屈，越想越觉得委屈。"}, {"dim": "fantasy", "label": "现实打脸", "text": "他做的事和你想的不一样，滤镜碎了一地，心里一下空落落的，心里一下空落落的。"}], "title": "恋爱雷区矩阵"}, {"rows": [{"dim": "attached", "label": "想他的时候", "text": "先去做一件自己的事，跑步、追剧或者约朋友，思念会自己降温，效果出奇地好。"}, {"dim": "jealous", "label": "想吃醋的时候", "text": "先问自己一句：这件事真的值得生气吗？多数时候其实不值得，多数时候其实不值得。"}, {"dim": "reply", "label": "等回复的时候", "text": "把手机扣过去，定个半小时后再看，世界不会因为晚回而塌掉，焦虑自然就散了。"}, {"dim": "fantasy", "label": "脑补的时候", "text": "把想象写下来，第二天再看，你会发现很多担忧都是自己吓自己，回头看会觉得好笑。"}, {"dim": "giving", "label": "想付出的时候", "text": "先问一句他需不需要，没开口的帮助有时候只是自我感动而已，别白白感动自己。"}, {"dim": "moved", "label": "感动自己的时候", "text": "把这份感动存起来，等他真的需要时再拿出来，效果反而会翻倍，效果反而会翻倍。"}], "title": "清醒护盾矩阵"}], "meta": ["32 道题", "8 个维度", "约 5 分钟"], "pairs": [{"a": "clingy", "b": "attached", "text": "你黏他不只是喜欢待在一起，是真的离不开有他在的日子。他一出门你就开始倒计时，他一回来你的世界立刻恢复出厂设置。这份依赖很甜，但偶尔也练习一个人把日子过好。", "title": "黏人 × 离不开"}, {"a": "jealous", "b": "reply", "text": "你的在乎写在两个地方：他和谁说话你都记着，他回不回消息你都盯着。吃醋是怕他被别人抢走，秒回是怕他觉得你不在乎。其实他早就知道你的心意了，放松一点。", "title": "吃醋 × 秒回"}, {"a": "fantasy", "b": "moved", "text": "你的脑子里同时住着编剧和女主角：一边把这段感情想得无比美好，一边为自己的付出感动得稀里哗啦。戏好看是好看，但别只顾着演给自己看，也抬头看看他真实的反应。", "title": "幻想 × 自我感动"}, {"a": "giving", "b": "anxious", "text": "你一边不停地为他付出，一边又害怕这些付出换不来同样的回应。给得越多越怕失去，越怕失去就给得更多，像个停不下来的循环。其实他需要的可能不是更多，而是你偶尔停下来好好睡一觉。", "title": "付出 × 患得患失"}], "questions": [{"dim": "jealous", "text": "他出门和朋友吃饭，我会忍不住想知道都有谁在场。", "variants": ["他跟别人聊得热火朝天，我心里会有点酸酸的。", "看到他给异性朋友点赞，我会多看两眼那条动态。"]}, {"dim": "reply", "text": "他回消息慢了，我会把聊天记录翻出来重新看一遍。", "variants": ["他半小时没回我，我就开始琢磨是不是自己说错话了。", "看到“对方正在输入”又消失，我会盯着屏幕等他重新打字。"]}, {"dim": "fantasy", "text": "约会前一天晚上，我会因为太期待而睡不着。", "variants": ["和他约会前，我会在脑子里把明天的场景排练好几遍。", "他约我出去，我能高兴得一整天都哼着歌。"]}, {"dim": "giving", "text": "他随口提过想要的东西，我会默默记下来找机会买给他。", "variants": ["他说过一次想吃的东西，我下次见面就会带给他。", "逛街看到适合他的东西，我第一反应就是买下来。"]}, {"dim": "clingy", "text": "一个人吃饭的时候，我会觉得饭菜都没什么味道。", "variants": ["他不在身边，我连追剧都觉得少了点意思。", "周末他没空陪我，我会觉得这一天白过了。"]}, {"dim": "anxious", "text": "他今天语气淡了一点，我能想一晚上是不是自己哪里做错了。", "variants": ["他回消息只发了个“嗯”，我能琢磨半天他是不是生气了。", "他说“没事”的时候，我总觉得事情没那么简单。"]}, {"dim": "moved", "text": "下雨天我会跑半个城市给他送伞，路上觉得自己特别浪漫。", "variants": ["半夜给他煮碗面，我自己先感动得不行。", "为他做一件小事，我能回味一整天。"]}, {"dim": "attached", "text": "他出差几天，我会觉得时间过得特别慢。", "variants": ["他不在家，我连睡觉都觉得床空了一大半。", "分开超过三天，我就开始数着日子等他回来。"]}, {"dim": "clingy", "text": "他发朋友圈，我总是第一个点赞评论的人。", "variants": ["他发了新动态，我会反复点开看他有没有回我。", "他的朋友圈我每条都看过，连三年前的都翻完了。"]}, {"dim": "jealous", "text": "他和别的异性单独吃饭，我心里会打翻醋坛子。", "variants": ["听说他前任的消息，我会忍不住多问两句。", "他手机里出现一个陌生的异性名字，我会很好奇那是谁。"]}, {"dim": "giving", "text": "他生病的时候，我比他本人还要着急。", "variants": ["他加班到很晚，我会拎着夜宵去接他。", "他说自己累了，我立刻就想帮他把事情都揽过来。"]}, {"dim": "fantasy", "text": "他一个普通的笑容，在我眼里都自带柔光滤镜。", "variants": ["他随手发的一条消息，我能解读出好几层意思。", "刚认识不久，我就已经想过我们以后的生活会是什么样。"]}, {"dim": "anxious", "text": "吵架之后，我会反复回想每一句话，担心他是不是不喜欢我了。", "variants": ["吵完架他不理我，我会越想越慌，生怕这段关系就这么凉了。", "冷战的时候，我满脑子都是“他是不是想分手”。"]}, {"dim": "reply", "text": "他的消息我基本都是秒回，手机从来不敢静音。", "variants": ["洗澡我都要把手机放在旁边，生怕错过他的消息。", "他发来消息时，我正在忙也会先回一句再说。"]}, {"dim": "moved", "text": "我为他做过的事，自己回想起来都会觉得很感动。", "variants": ["朋友说我为他付出太多了，我反而觉得这就是爱的证明。", "我熬夜给他准备惊喜，困归困，心里却美滋滋的。"]}, {"dim": "attached", "text": "没有他在身边，我连好好吃饭的动力都没有。", "variants": ["他不在，我的生活节奏全乱了，连几点睡觉都变得随意。", "习惯了两个人之后，一个人待着总觉得家里空荡荡的。"]}, {"dim": "clingy", "text": "他说要加班，我会立刻问能不能去陪他。", "variants": ["他去哪儿我都想跟着，哪怕只是去楼下买个东西。", "他出门超过两小时没联系我，我就开始想他了。"]}, {"dim": "jealous", "text": "他夸别的女生好看，我嘴上说没事，心里已经记下了。", "variants": ["他看别的女生多看了一眼，我当天的心情都会受影响。", "他和女同事走得近一点，我就会竖起耳朵听他们聊什么。"]}, {"dim": "giving", "text": "他的喜好我全都记得清清楚楚，比记得自己的还牢。", "variants": ["他爱吃什么、不爱吃什么，我比他自己记得还清楚。", "他的生日、纪念日，我提前一个月就开始准备了。"]}, {"dim": "fantasy", "text": "我经常幻想和他以后的生活，连孩子的名字都想过。", "variants": ["听到一首情歌，我第一反应就是想到他。", "路过婚纱店，我会忍不住想象他站在我身边的样子。"]}, {"dim": "anxious", "text": "他出门晚回了半小时，我脑子里已经上演了十种可能。", "variants": ["他说今晚要晚点回，我会隔一会儿就看一次手机。", "他突然不接电话，我的心跳能瞬间提到嗓子眼。"]}, {"dim": "reply", "text": "他发消息过来，我总是放下手里的事第一时间回复。", "variants": ["开会的时候看到他的消息，我也会偷偷瞄一眼。", "他的消息提示音一响，我立刻就会去拿手机。"]}, {"dim": "moved", "text": "我觉得自己为这段感情付出得越多，就越证明我爱他。", "variants": ["为他熬过的夜、跑过的路，在我心里都是一枚枚勋章。", "别人觉得我傻，我却觉得这份傻就是深情。"]}, {"dim": "attached", "text": "和他分开一天，我就开始想念他的声音和味道。", "variants": ["他不在身边，我会抱着他的衣服睡觉。", "分开的每一天，我都要和他视频才睡得着。"]}, {"dim": "clingy", "text": "他不在的时候，我会反复看我们的聊天记录和合照。", "variants": ["想他的时候，我会把我们一起去过的地方在地图上翻一遍。", "他不在家，我会把他的照片设成手机壁纸天天看。"]}, {"dim": "jealous", "text": "他对别人笑得特别开心，我会有点不是滋味。", "variants": ["他和别人聊得投机，我会有种被冷落的感觉。", "他对别人比对我还热情，我心里会酸一下。"]}, {"dim": "giving", "text": "他还没开口，我就已经把他想做的事安排好了。", "variants": ["他遇到麻烦，我第一反应就是冲上去替他解决。", "他的事在我这里永远排第一位，自己的事可以往后放。"]}, {"dim": "fantasy", "text": "刚在一起没多久，我就觉得他就是我想找的那个人。", "variants": ["他一个小举动，就能让我觉得这段感情特别美好。", "我总觉得我们之间有种说不清的默契，别人都比不了。"]}, {"dim": "anxious", "text": "他说“我们谈谈”，我的心会立刻沉到谷底。", "variants": ["他说“你先睡吧”，我反而更睡不着了。", "他语气一变，我就开始担心是不是感情出了问题。"]}, {"dim": "reply", "text": "他不回消息，我会忍不住又发一条问他在干嘛。", "variants": ["他超过一小时没回，我就会打电话过去确认他没事。", "发完消息等不到回复，我会一遍遍点开聊天框看他有没有上线。"]}, {"dim": "moved", "text": "我愿意为他改变自己的生活习惯，哪怕很不方便。", "variants": ["为了迁就他的作息，我硬是把自己的生物钟都改了。", "他喜欢的东西，我也会努力去喜欢，哪怕一开始并不感兴趣。"]}, {"dim": "attached", "text": "如果他要离开我，我完全不知道自己的生活该怎么办。", "variants": ["想到有一天可能失去他，我会觉得整个世界都暗了下来。", "我的未来规划里，每一页都有他的名字。"]}], "quote": "爱一个人最好的样子，是心里装着他，日子也过得像自己。", "slug": "love-brain", "subtitle": "测测你的爱情上头指数", "suggestions": [{"text": "他没回消息时，把手机扣过去定个 30 分钟闹钟，闹钟响之前不许看聊天框。你会发现大多数消息半小时后自己就回来了，焦虑纯属自己吓自己。", "title": "给手机设个冷静期"}, {"text": "固定每周半天不约会，去见朋友、做运动或者一个人逛街。有自己的生活打底，再黏人的恋爱也不会让你觉得离了他就活不下去。", "title": "每周留半天给自己"}, {"text": "想为他做一件事之前，先问一句“你需要吗”。他点头再去做，你的付出才能落到实处，也不会一边累一边委屈。", "title": "先问再付出"}, {"text": "心里开始胡思乱想时，拿张纸把担心的事一条条写下来，第二天再回头看。十有八九你会发现，那些担忧没有一件真的发生过。", "title": "把脑补写下来"}], "tagline": "一测就知道，你的脑子里装了多少个他", "tags": ["恋爱脑", "爱情测试", "上头指数", "情侣必测", "闺蜜一起测", "吃醋体质", "秒回星人", "恋爱日常", "甜蜜暴击", "自我探索"], "title": "恋爱脑浓度测试", "totalLabel": "恋爱脑浓度", "totalNote": "总分越高，恋爱时越容易把对方放在自己前面。", "totalSide": "all"};
-var DEMO_CODES = ["V88RK4VU", "GZJL6DER", "7GX28A22"];
 var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 var LS = function(k){ return "soulab:" + PACK.id + ":" + k;};
 
@@ -257,30 +212,7 @@ function lsSet(k, v){ try{ localStorage.setItem(LS(k), JSON.stringify(v));}catch
 function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
 function b64d(s){ s = s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length % 4) s += "="; return decodeURIComponent(escape(atob(s)));}
 function randFrom(alphabet, n){ var out=""; var a=new Uint8Array(n); (window.crypto||{}).getRandomValues? crypto.getRandomValues(a): a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256)}); for(var i=0;i<n;i++) out += alphabet[a[i] % alphabet.length]; return out;}
-function randCode(){ return randFrom(ALPHABET, 8);}
 function randToken(){ return randFrom(ALPHABET, 16);}
-
-/* ---------- code table ---------- */
-function allCodes(){
-var gen = lsGet("codes", []);
-return DEMO_CODES.map(function(c){ return {code:c, maxUses:1, demo:true};})
-.concat(gen.map(function(c){ return {code:c, maxUses:1, demo:false};}));
-}
-function usageMap(){ return lsGet("usage", {});}
-function codeStatus(code){
-var found = null;
-allCodes().forEach(function(c){ if(c.code === code) found = c;});
-if(!found) return {ok:false, reason:"notfound"};
-var used = usageMap()[code] || 0;
-if(used >= found.maxUses) return {ok:false, reason:"usedup", used:used, max:found.maxUses};
-return {ok:true, used:used, max:found.maxUses};
-}
-function fmtCheck(code){
-if(!code || code.length!== 8) return "授权码是 8 位，请检查位数。";
-for(var i=0;i<code.length;i++) if(ALPHABET.indexOf(code[i]) < 0)
-return "授权码含无效字符（不支持 I、O、1、0），请核对。";
-return null;
-}
 
 /* ---------- views ---------- */
 function show(id){
@@ -289,34 +221,7 @@ $(id).classList.add("active");
 window.scrollTo({top:0});
 }
 function goHome(){ show("v-home");}
-function goAuth(){
-show("v-auth");
-var saved = lsGet("authcode", "");
-if(saved) $("codeInput").value = saved;
-$("authErr").classList.remove("show");
-$("authOk").classList.remove("show");
-setTimeout(function(){ $("codeInput").focus();}, 300);
-}
 function goHistory(){ renderHistory(); show("v-history");}
-function goSeller(){ renderSeller(); show("v-seller");}
-
-function verifyCode(){
-var raw = $("codeInput").value || "";
-var code = raw.trim().toUpperCase().replace(/[\s-]+/g, "");
-$("codeInput").value = code;
-var err = $("authErr"), ok = $("authOk");
-err.classList.remove("show"); ok.classList.remove("show");
-var f = fmtCheck(code);
-if(f){ err.textContent = f; err.classList.add("show"); return;}
-var st = codeStatus(code);
-if(!st.ok && st.reason === "notfound"){ err.textContent = "授权码无效：这个码不在本测试的码表里，请核对后重试。"; err.classList.add("show"); return;}
-if(!st.ok && st.reason === "usedup"){ err.textContent = "这个授权码已用完（已完成 " + st.used + " / " + st.max + " 次），请用新的授权码。"; err.classList.add("show"); return;}
-lsSet("authcode", code);
-window.__activeCode = code;
-ok.textContent = "验证成功，授权已保存到本机。正在进入测试…";
-ok.classList.add("show");
-setTimeout(startQuiz, 450);
-}
 
 /* ---------- quiz ---------- */
 var sessionQs = [], answers = [], cur = 0;
@@ -395,10 +300,6 @@ var band = bandFor(r.total);
 var token = randToken();
 var payload = {v:1, id:PACK.id, t:token, s:r.scores, total:r.total, band:band.name, d:new Date().toISOString().slice(0,10)};
 var hash = "#r=" + b64e(JSON.stringify(payload));
-/* burn one use of the active code */
-if(window.__activeCode){
-var u = usageMap(); u[window.__activeCode] = (u[window.__activeCode] || 0) + 1; lsSet("usage", u);
-}
 /* save history */
 var h = lsGet("history", []);
 h.unshift({token:token, total:r.total, band:band.name, date:payload.d, hash:hash});
@@ -482,7 +383,7 @@ html += '</div>';
 html += '<div class="rsec"><h4>写在最后</h4><p style="text-align:center">' + esc(PACK.quote) + '</p></div>';
 html += '</div>';
 html += '<div class="rbtns"><div class="row2"><button class="btn btn-ghost" onclick="copyText()">复制结果</button><button class="btn btn-ghost" onclick="copyLink()">复制报告链接</button></div>';
-html += '<button class="btn btn-primary" onclick="goAuth()">再测一次</button>';
+html += '<button class="btn btn-primary" onclick="startQuiz()">再测一次</button>';
 html += '<button class="btn btn-ghost" onclick="goHome()">回到封面</button></div>';
 html += '<p class="disclaimer">' + esc(PACK.disclaimer) + '<br>报告链接公开，拿到链接即可查看完整报告。</p>';
 html += '<div class="brandfoot">灵魂测试局 · SOUL TEST LAB</div>';
@@ -572,43 +473,6 @@ box.appendChild(b);
 });
 }
 
-/* ---------- seller ---------- */
-function renderSeller(){
-var codes = allCodes(), u = usageMap();
-var html = '<table class="codes"><tr><th>授权码</th><th>来源</th><th>已用 / 上限</th><th>状态</th></tr>';
-codes.forEach(function(c){
-var used = u[c.code] || 0;
-var st = used >= c.maxUses? "已用完": "可用";
-html += '<tr><td><code class="c">' + esc(c.code) + '</code></td><td>' + (c.demo? "预置演示": "本机生成") + '</td><td>' + used + ' / ' + c.maxUses + '</td><td>' + st + '</td></tr>';
-});
-html += '</table><p class="small muted" style="margin-top:10px">共 ' + codes.length + ' 个码。预置演示码可直接用于测试购买流程。</p>';
-$("codeTable").innerHTML = html;
-}
-function genCodes(){
-var n = parseInt($("genCount").value || "10", 10);
-if(!(n >= 1 && n <= 200)){ alert("一次生成 1–200 个。"); return;}
-var gen = lsGet("codes", []), have = {};
-allCodes().forEach(function(c){ have[c.code] = 1;});
-var made = 0, guard = 0;
-while(made < n && guard < n*50){ guard++; var c = randCode(); if(!have[c]){ have[c]=1; gen.push(c); made++;}}
-lsSet("codes", gen);
-renderSeller();
-alert("已生成 " + made + " 个授权码。");
-}
-function codesText(){
-var u = usageMap();
-return allCodes().map(function(c){ return c.code + "\t已用 " + (u[c.code]||0) + "/" + c.maxUses;}).join("\n");
-}
-function exportCodes(){
-var blob = new Blob([codesText()], {type:"text/plain;charset=utf-8"});
-var a = document.createElement("a");
-a.href = URL.createObjectURL(blob);
-a.download = "codes-" + PACK.id + ".txt";
-document.body.appendChild(a); a.click();
-setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove();}, 500);
-}
-function copyCodes(){ copyStr(codesText(), "码表已复制。");}
-
 /* ---------- init / routing ---------- */
 function fillHome(){
 document.title = PACK.title + " · " + PACK.subtitle + " · 灵魂测试局";
@@ -619,7 +483,7 @@ $("home-meta").innerHTML = PACK.meta.map(function(m){ return "<span>" + esc(m) +
 var how = "";
 how += "<p><b>" + esc(PACK.totalLabel) + "</b>是这份测试的总分，" + esc(PACK.totalNote) + "</p>";
 how += "<p>每道题都没有对错，凭第一感觉选最像你的那一个。做完会得到一份完整报告：总分解读、最高维度、维度雷达、维度排行、对位解读、日常表现和平衡建议。</p>";
-how += "<p>报告可以生成专属链接分享给朋友，朋友打开链接就能直接看你的报告，不需要授权码。</p>";
+how += "<p>报告可以生成专属链接分享给朋友，朋友打开链接就能直接看你的报告。</p>";
 $("home-how").innerHTML = how;
 }
 function route(){
@@ -635,8 +499,6 @@ return;
 }catch(e){}
 alert("报告链接无效或已损坏。");
 }
-var q = new URLSearchParams(location.search);
-if(q.get("seller") === "1"){ goSeller(); return;}
 goHome();
 }
 (function init(){
